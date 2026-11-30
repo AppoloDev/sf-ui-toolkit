@@ -5,3 +5,4 @@
 # Local notes and IDE files
 /CLAUDE.local.md
 /.idea/
+__pycache__/
