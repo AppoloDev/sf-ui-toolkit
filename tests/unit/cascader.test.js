@@ -159,7 +159,7 @@ describe('selectable any', () => {
 
     // Found in the visual review: with columns on a narrow screen the mode falls back to drill-down, where hover and
     // the right arrow do not exist, so a branch that can be chosen can no longer be opened by a tap. This is the
-    // wanted behavior, so the test fails until the controller is fixed.
+    // wanted behavior (the row that chooses the branch is tested in the next block).
     it('lets a tap open a selectable branch in drill-down mode', async () => {
         const { controller } = await mount({ inline: false, attrs: { selectable: 'any' } }, { narrow: true });
         controller.render();
@@ -167,7 +167,88 @@ describe('selectable any', () => {
         row('sport').click();
         await tick();
 
-        expect(rows()).toEqual(['football', 'tennis', 'golf']);
+        expect(rows()).toContain('tennis');
+        expect(rows()).not.toContain('news');
+    });
+});
+
+describe('drill-down with branches that can be chosen', () => {
+    const anyDrill = { inline: false, attrs: { selectable: 'any' } };
+    const selectRow = () => document.querySelector('[data-cascader-target=columns] [data-select]');
+
+    it('opens a branch on tap and offers a row to choose it at the top of its level', async () => {
+        await mount(anyDrill, { narrow: true });
+
+        row('sport').click();
+        await tick();
+
+        expect(selectRow().textContent).toContain('Select Sport');
+        expect(rows()).toEqual(['sport', 'football', 'tennis', 'golf']);
+    });
+
+    it('chooses the branch from that row, and not by tapping the branch', async () => {
+        const { controller, element } = await mount(anyDrill, { narrow: true });
+        const calls = changes(element);
+
+        row('sport').click();
+        await tick();
+        expect([...controller.chosen]).toEqual([]);
+        selectRow().click();
+
+        expect([...controller.chosen]).toEqual(['sport']);
+        expect(calls).toEqual([['sport']]);
+    });
+
+    it('lets a leaf be chosen as usual once inside', async () => {
+        const { controller } = await mount(anyDrill, { narrow: true });
+
+        row('sport').click();
+        await tick();
+        row('tennis').click();
+
+        expect([...controller.chosen]).toEqual(['tennis']);
+    });
+
+    it('has no such row when branches cannot be chosen', async () => {
+        await mount({ inline: false }, { narrow: true });
+
+        row('sport').click();
+        await tick();
+
+        expect(selectRow()).toBeNull();
+    });
+
+    it('chooses with Enter on that row', async () => {
+        const { controller } = await mount(anyDrill, { narrow: true });
+
+        row('sport').click();
+        await tick();
+        selectRow().focus();
+        controller.panelKey(new KeyboardEvent('keydown', { key: 'Enter' }));
+
+        expect([...controller.chosen]).toEqual(['sport']);
+    });
+
+    it('with cascade, opens on tap and toggles every leaf from the row at the top', async () => {
+        const { controller } = await mount({ inline: false, attrs: { multiple: true, cascade: true } }, { narrow: true });
+
+        row('sport').click();
+        await tick();
+        expect([...controller.chosen]).toEqual([]);
+        selectRow().click();
+        expect([...controller.chosen].sort()).toEqual(['football', 'tennis']);
+        expect(selectRow().getAttribute('aria-checked')).toBe('true');
+        selectRow().click();
+        expect([...controller.chosen]).toEqual([]);
+    });
+
+    it('still chooses the branch on click in columns (wide screens)', async () => {
+        const { controller } = await mount({ inline: false, attrs: { selectable: 'any' } });
+
+        row('sport').click();
+
+        expect([...controller.chosen]).toEqual(['sport']);
+        expect(selectRow()).toBeNull();
     });
 });
 

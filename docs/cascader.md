@@ -112,7 +112,7 @@ With `cascade`, choosing a branch chooses all of its leaves, and a partly chosen
 
 ### Branches are selectable
 
-`selectable="any"` lets a branch be chosen: a click chooses it, and the right arrow (or hovering, in columns mode) opens it.
+`selectable="any"` lets a branch be chosen. In columns, a click chooses it, and the right arrow or hovering opens it. In drill-down (the columns fall back to it on a narrow screen, where there is no hover), a tap opens the branch, and the row at the top of its level (`Select Documents`, text of `selectBranchLabel`) chooses it. `cascade` with `multiple` behaves the same: the row at the top chooses or clears every leaf of the branch.
 
 <!-- height: 340 -->
 
@@ -758,6 +758,7 @@ Columns of more than 150 rows only render the rows around the viewport, so a lis
 | `selectedLabel` | string | `{count} selected` | Trigger text with several choices (`{count}` is replaced). |
 | `loadingLabel` | string | `Loading…` | Text shown while the children of a `lazy` branch load. |
 | `removeLabel` | string | `Remove {label}` | Accessible name of a chip's remove button (`{label}` is replaced). |
+| `selectBranchLabel` | string | `Select {label}` | Text of the row that chooses a branch at the top of its level in drill-down mode (`{label}` is replaced). |
 | `label` | string | `Options` | Accessible name of the popover. |
 
 | Block | Description |

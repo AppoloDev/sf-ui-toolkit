@@ -15,12 +15,12 @@
     mode           columns | drill | tree (drill replaces the level as you go deeper, tree unfolds branches in one indented column)
     separator      text between the levels of a displayed path
     required, disabled
-    placeholder, searchLabel, emptyLabel, backLabel, selectedLabel ({count}), loadingLabel, removeLabel ({label}), label   texts
+    placeholder, searchLabel, emptyLabel, backLabel, selectBranchLabel ({label}), selectedLabel ({count}), loadingLabel, removeLabel ({label}), label   texts
     id             id of the trigger (for an external <label for>)
 
   Requires the shadcn recipes popover, button and input (installed from the shadcn kit).
 #}
-{%- props name = null, value = null, multiple = false, max = null, selectable = 'leaf', cascade = false, mode = 'columns', separator = ' / ', required = false, disabled = false, placeholder = 'Select…', searchLabel = 'Search', emptyLabel = 'No results.', backLabel = 'Back', selectedLabel = '{count} selected', loadingLabel = 'Loading…', removeLabel = 'Remove {label}', inline = false, chips = false, items = [], label = 'Options', id = null -%}
+{%- props name = null, value = null, multiple = false, max = null, selectable = 'leaf', cascade = false, mode = 'columns', separator = ' / ', required = false, disabled = false, placeholder = 'Select…', searchLabel = 'Search', emptyLabel = 'No results.', backLabel = 'Back', selectedLabel = '{count} selected', loadingLabel = 'Loading…', removeLabel = 'Remove {label}', selectBranchLabel = 'Select {label}', inline = false, chips = false, items = [], label = 'Options', id = null -%}
 {%- set data = {
     class: 'w-64',
     'data-controller': 'cascader',
@@ -38,6 +38,7 @@
     'data-cascader-selected-label-value': selectedLabel,
     'data-cascader-loading-label-value': loadingLabel,
     'data-cascader-remove-label-value': removeLabel,
+    'data-cascader-select-branch-label-value': selectBranchLabel,
     'data-cascader-inline-value': inline ? 'true' : 'false',
     'data-cascader-chips-value': chips ? 'true' : 'false',
     'data-cascader-items-value': items|json_encode,

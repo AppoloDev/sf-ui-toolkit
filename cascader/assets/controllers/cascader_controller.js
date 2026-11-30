@@ -25,6 +25,7 @@ export default class extends Controller {
         selectedLabel: { type: String, default: '{count} selected' },
         loadingLabel: { type: String, default: 'Loading…' },
         removeLabel: { type: String, default: 'Remove {label}' },
+        selectBranchLabel: { type: String, default: 'Select {label}' },
         inline: Boolean,
         chips: Boolean,
         items: Array,
@@ -249,6 +250,8 @@ export default class extends Controller {
             back.textContent = `‹ ${this.backLabelValue}`;
             back.addEventListener('click', () => this.back());
             list.append(back);
+            // A tap on a branch opens it, so the branch itself is chosen from the row at the top of its level.
+            if (parent && (this.canChoose(parent) || (this.multiple && this.cascadeValue))) list.append(this.selectRow(parent));
         }
         if (!nodes.length) {
             const empty = document.createElement('p');
@@ -327,6 +330,39 @@ export default class extends Controller {
         if (at * ROW < list.scrollTop) list.scrollTop = at * ROW;
         else if ((at + 1) * ROW > list.scrollTop + height) list.scrollTop = (at + 1) * ROW - height;
         list.paint();
+    }
+
+    // The row at the top of a drill-down level that chooses the branch whose children are shown ("Select Documents").
+    selectRow(node) {
+        const state = this.state(node);
+        const row = document.createElement('div');
+        row.setAttribute('role', 'option');
+        row.tabIndex = -1;
+        row.dataset.value = node.value;
+        row.dataset.branch = 'false';
+        row.dataset.select = 'true';
+        row.setAttribute('aria-selected', String('true' === state));
+        if (this.multiple) row.setAttribute('aria-checked', state);
+        row.className = 'mb-1 flex cursor-pointer items-center gap-2 rounded-sm border-b border-border px-2 py-1.5 text-sm font-medium outline-none hover:bg-muted focus-visible:bg-muted';
+        if (this.multiple) {
+            const box = document.createElement('span');
+            box.className = 'flex size-4 shrink-0 items-center justify-center rounded border border-border text-[10px] leading-none ' + ('false' === state ? '' : 'bg-primary text-primary-foreground');
+            box.textContent = 'true' === state ? '✓' : 'mixed' === state ? '–' : '';
+            row.append(box);
+        }
+        const text = document.createElement('span');
+        text.className = 'flex-1 truncate';
+        text.textContent = this.selectBranchLabelValue.replace('{label}', node.label);
+        row.append(text);
+        if (!this.multiple && 'true' === state) row.append(Object.assign(document.createElement('span'), { textContent: '✓' }));
+        row.addEventListener('click', () => this.chooseBranch(node));
+
+        return row;
+    }
+
+    chooseBranch(node) {
+        if (this.multiple && this.cascadeValue) this.toggleBranch(node);
+        else this.choose(node);
     }
 
     item(node, flat, depth = 0) {
@@ -458,7 +494,9 @@ export default class extends Controller {
     activate(node, flat) {
         if (node.disabled) return;
         if (this.isBranch(node) && !flat) {
-            if (this.multiple && this.cascadeValue) this.toggleBranch(node);
+            // Drill-down has no hover and no right arrow: a tap always opens the branch (the row at the top of its level chooses it).
+            if ('drill' === this.mode) this.openBranch(node);
+            else if (this.multiple && this.cascadeValue) this.toggleBranch(node);
             else if (this.canChoose(node)) this.choose(node);
             else if ('tree' === this.mode) this.toggleNode(node);
             else this.openBranch(node);
@@ -542,7 +580,8 @@ export default class extends Controller {
             this.back();
         } else if ('Enter' === event.key || ' ' === event.key) {
             event.preventDefault();
-            this.activate(node, searching);
+            if ('true' === row.dataset.select) this.chooseBranch(node);
+            else this.activate(node, searching);
         }
     }
 
