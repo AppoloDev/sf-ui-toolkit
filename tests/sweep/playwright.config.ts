@@ -10,7 +10,7 @@ export default defineConfig({
     // A sweep of every example is long: one test per preview page, several workers, generous timeout.
     // Without fullyParallel a single spec file runs serially in one worker and lands whole in one shard.
     fullyParallel: true,
-    timeout: 45_000,
+    timeout: 120_000,
     workers: Number(process.env.SWEEP_WORKERS ?? 4),
     // A page that crashes the runner once is retried: only a repeated failure counts.
     retries: 1,

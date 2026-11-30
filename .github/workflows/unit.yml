@@ -1,0 +1,27 @@
+name: Unit tests
+
+# Tests of the Stimulus controllers in jsdom, one file per recipe (tests/unit/<recipe>.test.js).
+on:
+  push:
+    branches: [main]
+    paths: ['tests/unit/**', '*/assets/controllers/**', '.github/workflows/unit.yml']
+  pull_request:
+    paths: ['tests/unit/**', '*/assets/controllers/**', '.github/workflows/unit.yml']
+  workflow_dispatch:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/unit/package-lock.json
+      - name: Install
+        working-directory: tests/unit
+        run: npm ci
+      - name: Test
+        working-directory: tests/unit
+        run: npm test

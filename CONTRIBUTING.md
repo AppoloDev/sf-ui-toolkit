@@ -46,6 +46,16 @@ Locally: `cd docs-site && composer install && php bin/console app:build-docs`, t
 
 A recipe that needs a JavaScript package lists it, pinned, in `dependencies.npm` of its `manifest.json` (`"name@version"`). The docs build adds each of them to the import map of the previews (loaded from esm.sh) and shows the matching `importmap:require` command on the component page. Load such packages with a dynamic `import()` inside the Stimulus controller, so pages without the component never download them.
 
+## Unit tests
+
+`tests/unit` tests the Stimulus controllers in jsdom with Vitest, one file per recipe (`tests/unit/<recipe>.test.js`). A test mounts the controller on markup written like the Twig component renders it, then clicks, types and reads the DOM. The workflow `Unit tests` runs them when a controller or a test changes.
+
+```bash
+cd tests/unit && npm install && npm test
+```
+
+When a behavior problem is found by hand, write the test first. A known problem that is not fixed yet is written with `it.fails(...)`: it passes while the problem exists and turns red when it is fixed, which is the signal to remove `.fails`.
+
 ## Browser sweep
 
 `tests/sweep` opens every docs example (`dist/preview/*.html`) in Chromium at mobile (375 px, touch), tablet and desktop sizes and reports: horizontal overflow, overlays (popover, menu, tooltip, dialog) that leave the screen or open far from their trigger, triggers that do nothing when tapped or clicked, touch targets under 24 px, and console errors.
