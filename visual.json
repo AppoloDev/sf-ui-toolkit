@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T19:54:11.675Z",
+ "updated": "2026-11-30T19:56:45.757Z",
  "commit": "f9f25dd",
  "recipes": {
   "password-toggle": {
@@ -31,26 +31,26 @@
     {
      "suite": "desktop-light",
      "name": "password-toggle-1.html: look",
-     "status": "failed",
-     "error": "Error: A snapshot doesn't exist at /home/runner/work/_temp/status/visual/password-toggle.spec.ts/desktop-light/password-toggle-1-html-hidden.png, writing actual."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "desktop-dark",
      "name": "password-toggle-1.html: look",
-     "status": "failed",
-     "error": "Error: A snapshot doesn't exist at /home/runner/work/_temp/status/visual/password-toggle.spec.ts/desktop-dark/password-toggle-1-html-hidden.png, writing actual."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "mobile-light",
      "name": "password-toggle-1.html: look",
-     "status": "failed",
-     "error": "Error: A snapshot doesn't exist at /home/runner/work/_temp/status/visual/password-toggle.spec.ts/mobile-light/password-toggle-1-html-hidden.png, writing actual."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "mobile-dark",
      "name": "password-toggle-1.html: look",
-     "status": "failed",
-     "error": "Error: A snapshot doesn't exist at /home/runner/work/_temp/status/visual/password-toggle.spec.ts/mobile-dark/password-toggle-1-html-hidden.png, writing actual."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "desktop-light",
@@ -79,26 +79,26 @@
     {
      "suite": "desktop-light",
      "name": "password-toggle-2.html: look",
-     "status": "failed",
-     "error": "Error: A snapshot doesn't exist at /home/runner/work/_temp/status/visual/password-toggle.spec.ts/desktop-light/password-toggle-2-html-hidden.png, writing actual."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "desktop-dark",
      "name": "password-toggle-2.html: look",
-     "status": "failed",
-     "error": "Error: A snapshot doesn't exist at /home/runner/work/_temp/status/visual/password-toggle.spec.ts/desktop-dark/password-toggle-2-html-hidden.png, writing actual."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "mobile-light",
      "name": "password-toggle-2.html: look",
-     "status": "failed",
-     "error": "Error: A snapshot doesn't exist at /home/runner/work/_temp/status/visual/password-toggle.spec.ts/mobile-light/password-toggle-2-html-hidden.png, writing actual."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "mobile-dark",
      "name": "password-toggle-2.html: look",
-     "status": "failed",
-     "error": "Error: A snapshot doesn't exist at /home/runner/work/_temp/status/visual/password-toggle.spec.ts/mobile-dark/password-toggle-2-html-hidden.png, writing actual."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "desktop-light",
@@ -127,32 +127,32 @@
     {
      "suite": "desktop-light",
      "name": "password-toggle-3.html: look",
-     "status": "failed",
-     "error": "Error: A snapshot doesn't exist at /home/runner/work/_temp/status/visual/password-toggle.spec.ts/desktop-light/password-toggle-3-html-hidden.png, writing actual."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "desktop-dark",
      "name": "password-toggle-3.html: look",
-     "status": "failed",
-     "error": "Error: A snapshot doesn't exist at /home/runner/work/_temp/status/visual/password-toggle.spec.ts/desktop-dark/password-toggle-3-html-hidden.png, writing actual."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "mobile-light",
      "name": "password-toggle-3.html: look",
-     "status": "failed",
-     "error": "Error: A snapshot doesn't exist at /home/runner/work/_temp/status/visual/password-toggle.spec.ts/mobile-light/password-toggle-3-html-hidden.png, writing actual."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "mobile-dark",
      "name": "password-toggle-3.html: look",
-     "status": "failed",
-     "error": "Error: A snapshot doesn't exist at /home/runner/work/_temp/status/visual/password-toggle.spec.ts/mobile-dark/password-toggle-3-html-hidden.png, writing actual."
+     "status": "passed",
+     "error": null
     }
    ],
-   "failed": 12,
-   "passed": 12,
+   "failed": 0,
+   "passed": 24,
    "total": 24,
-   "status": "failed"
+   "status": "passed"
   }
  }
 }
