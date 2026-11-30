@@ -35,22 +35,35 @@ for (const file of previews('cascader')) {
 }
 
 // Behavior of the main examples. Below 640px the columns mode becomes a drill-down, tested apart.
+// Rows are found by CSS: the popup is not always in the accessibility tree, so getByRole would not see it.
+const row = (page: Page, text: string) => page.locator(rows, { hasText: text }).first();
+
 test('columns: choosing through the columns shows the full path', async ({ page }, info) => {
     test.skip(info.project.name.startsWith('mobile'), 'drill-down on narrow screens');
     await show(page, 'cascader-1.html');
-    await page.getByRole('option', { name: 'Americas' }).click();
-    await page.getByRole('option', { name: 'United States' }).click();
-    await page.getByRole('option', { name: 'California' }).click();
-    await expect(page.locator('[data-cascader-target=display]').first()).toContainText('California');
-    await expect(page.locator('[data-cascader-target=display]').first()).toContainText('Americas');
+    await row(page, 'Americas').click();
+    await row(page, 'United States').click();
+    await row(page, 'California').click();
+    const display = page.locator('[data-cascader-target=display]').first();
+    await expect(display).toContainText('California');
+    await expect(display).toContainText('Americas');
 });
 
-test('drill down: a tap on a branch opens it and a "Select" row chooses it', async ({ page }) => {
+test('drill down: a tap on a branch shows its children', async ({ page }) => {
     await show(page, 'cascader-2.html');
-    await page.getByRole('option', { name: 'Development' }).click();
-    await expect(page.getByRole('option', { name: 'PHP' })).toBeVisible();
-    await page.locator('[role=option][data-select=true]').click();
-    await expect(page.locator('[data-cascader-target=display]').first()).toContainText('Development');
+    await row(page, 'Development').click();
+    await expect(row(page, 'PHP')).toBeVisible();
+    await row(page, 'PHP').click();
+    await expect(page.locator('[data-cascader-target=display]').first()).toContainText('PHP');
+});
+
+test('selectable branches: a tap opens the branch, the "Select" row chooses it', async ({ page }) => {
+    await show(page, 'cascader-5.html');
+    // Columns (desktop) choose the branch with a click; drill-down (mobile) opens it and offers a row to choose it.
+    await row(page, 'Documents').click();
+    const select = page.locator('[role=option][data-select=true]');
+    if (await select.count()) await select.click();
+    await expect(page.locator('[data-cascader-target=display]').first()).toContainText('Documents');
 });
 
 test('Escape closes the popup', async ({ page }) => {
