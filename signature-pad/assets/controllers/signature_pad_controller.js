@@ -74,7 +74,7 @@ export default class extends Controller {
         this.strokes.push(this.current);
         this.redone = [];
         this.draw();
-        this.placeholderTarget?.classList.add('opacity-0');
+        this.placeholderTargets[0]?.classList.add('opacity-0');
     }
 
     move(event) {
@@ -302,7 +302,7 @@ export default class extends Controller {
 
     sync(notify) {
         const empty = this.isEmpty();
-        this.placeholderTarget?.classList.toggle('opacity-0', !empty);
+        this.placeholderTargets[0]?.classList.toggle('opacity-0', !empty);
         if (this.hasUndoTarget) this.undoTarget.disabled = 0 === this.strokes.length;
         if (this.hasRedoTarget) this.redoTarget.disabled = 0 === this.redone.length;
         if (this.hasClearTarget) this.clearTarget.disabled = empty && 0 === this.redone.length;
