@@ -1,6 +1,7 @@
 # Speech Input
 
 > A microphone button that types what you say into a field using the browser's speech recognition: start and stop, live partial results, a language, and a clear message when the browser cannot do it.
+<!-- category: Chat and AI -->
 
 ## Installation
 

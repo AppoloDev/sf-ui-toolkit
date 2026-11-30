@@ -1,6 +1,7 @@
 # Breadcrumbs
 
 > A breadcrumb trail written as data: a list of links and the current page, on the official Breadcrumb.
+<!-- category: Navigation -->
 
 ## Installation
 

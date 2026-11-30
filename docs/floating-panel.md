@@ -1,6 +1,7 @@
 # Floating Panel
 
 > A small window that floats above the page: draggable by its header, movable with the keyboard, with minimize and close buttons, a position that stays on screen, and opened from any button.
+<!-- category: Layout -->
 
 ## Installation
 

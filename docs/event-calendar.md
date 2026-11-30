@@ -1,6 +1,7 @@
 # Event Calendar
 
 > A calendar of events with month, week, day and agenda views, rooms as columns, drag and drop to reschedule, drag to book a slot, and custom event chips.
+<!-- category: Date and time -->
 
 ## Installation
 

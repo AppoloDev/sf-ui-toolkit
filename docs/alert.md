@@ -1,6 +1,7 @@
 # Alert
 
 > The shadcn Alert with info, success, warning and invert variants, in solid or light appearance.
+<!-- category: Feedback and status -->
 
 <!-- order: Default, Basic, Title and Description, Leading Icon, Destructive, Info, Success, Warning, Invert, Solid, Light, All variants, Action, Icon and Actions, Title and Actions, Pro upsell, Payment Failure, Direct Message, Urgent Billing, Service Status, Custom Colors -->
 

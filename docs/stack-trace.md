@@ -1,6 +1,7 @@
 # Stack Trace
 
 > A readable PHP-style stack trace: the exception class and message, frames with file, line and function, vendor frames dimmed or folded, a copy button, and a plain text export.
+<!-- category: Developer tools -->
 
 ## Usage
 

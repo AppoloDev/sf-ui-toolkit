@@ -1,6 +1,7 @@
 # Comparison
 
 > Two images or panels on top of each other with a draggable divider to compare them, horizontal or vertical, with keyboard support.
+<!-- category: Media and effects -->
 
 ## Usage
 

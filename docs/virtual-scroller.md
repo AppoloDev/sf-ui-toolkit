@@ -1,6 +1,7 @@
 # Virtual Scroller
 
 > Scrolls very long lists (and grids) without slowing the page: only the rows in view are in the DOM, with horizontal and grid layouts, lazy loading by chunks and a placeholder while a chunk loads.
+<!-- category: Data and lists -->
 
 ## Installation
 

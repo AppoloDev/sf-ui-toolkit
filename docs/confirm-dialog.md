@@ -1,6 +1,7 @@
 # Confirm Dialog
 
 > A confirmation dialog shared by the whole page: a trigger button (or any element) fills its title and text, then confirming posts to a URL, with an optional CSRF token and a destructive style.
+<!-- category: Buttons and actions -->
 
 ## Installation
 

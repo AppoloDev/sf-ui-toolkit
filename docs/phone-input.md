@@ -1,6 +1,7 @@
 # Phone Input
 
 > International phone field with a searchable country selector and an E.164 value.
+<!-- category: Form fields -->
 
 ## Installation
 

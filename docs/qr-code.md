@@ -1,6 +1,7 @@
 # QR Code
 
 > Draws a QR code in the browser from a text or a URL, as an SVG that follows the theme colors, with error correction levels, a logo slot, live updates and an optional download button.
+<!-- category: Media and effects -->
 
 ## Installation
 

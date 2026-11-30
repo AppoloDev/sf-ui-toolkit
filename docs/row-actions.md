@@ -1,6 +1,7 @@
 # Row Actions
 
 > A menu of actions for a row, a card or a page, written as data: links, downloads, POST forms with a CSRF token and actions that ask for a confirmation first. Built on the official DropdownMenu.
+<!-- category: Buttons and actions -->
 
 ## Installation
 

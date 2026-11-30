@@ -1,6 +1,7 @@
 # Environment Variables
 
 > A table of environment variables or settings with secret values masked: reveal one or all, copy a value, and a plain list for non secret values.
+<!-- category: Developer tools -->
 
 ## Usage
 

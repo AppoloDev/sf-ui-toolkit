@@ -32,8 +32,11 @@
                 {% endfor %}
             </twig:AppShell:PanelGroup>
             <twig:AppShell:PanelGroup group="components" title="Components" :active="'components' == activeGroup" class="grid gap-0.5">
-                {% for slug, item in pages|filter(item => item.kind == 'component') %}
-                    <a href="{{ slug }}.html" class="{{ linkClass }}{{ slug == here ? activeClass : '' }}" {% if slug == here %}aria-current="page"{% endif %}>{{ item.title }}</a>
+                {% for category, items in categories %}
+                    <p class="mt-3 px-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground first:mt-0">{{ category }}</p>
+                    {% for slug, item in items %}
+                        <a href="{{ slug }}.html" class="{{ linkClass }}{{ slug == here ? activeClass : '' }}" {% if slug == here %}aria-current="page"{% endif %}>{{ item.title }}</a>
+                    {% endfor %}
                 {% endfor %}
             </twig:AppShell:PanelGroup>
             <twig:AppShell:PanelGroup group="blocks" title="Blocks" :active="'blocks' == activeGroup" class="grid gap-0.5">

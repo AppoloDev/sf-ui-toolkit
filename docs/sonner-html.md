@@ -1,6 +1,7 @@
 # Sonner Html
 
 > A Sonner whose toasts can hold any markup, taken from a template, and that can follow a request from a loading toast to its result.
+<!-- category: Feedback and status -->
 
 ## Installation
 

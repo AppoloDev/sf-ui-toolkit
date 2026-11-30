@@ -1,6 +1,7 @@
 # Toolbar
 
 > A bar of actions with start, center and end areas and arrow-key navigation (Toolbar), and a floating bar that appears with the number of selected rows and their actions (ActionBar).
+<!-- category: Buttons and actions -->
 
 ## Installation
 

@@ -1,6 +1,7 @@
 # Stepper
 
 > Multi-step navigation with indicators, states, vertical layout, panels and cancelable step changes (per-step validation).
+<!-- category: Navigation -->
 
 ## Usage
 

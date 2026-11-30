@@ -1,6 +1,7 @@
 # Bottom Navigation
 
 > Icon navigation bar for the bottom of a mobile screen, with four looks: tab bar, floating pill, macOS-style dock with magnification, and limelight highlight.
+<!-- category: Navigation -->
 
 ## Usage
 

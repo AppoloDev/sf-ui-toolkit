@@ -1,6 +1,7 @@
 # Scrollable Tabs
 
 > Adds scroll arrows to a row of tabs that is wider than its container: the arrows show only when needed, and the selected tab scrolls into view.
+<!-- category: Navigation -->
 
 ## Installation
 

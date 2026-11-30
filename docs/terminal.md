@@ -1,6 +1,7 @@
 # Terminal
 
 > A terminal window for commands and their output: prompts, command lines with a copy button, output, errors and success lines, and an optional typing animation that respects reduced motion.
+<!-- category: Developer tools -->
 
 ## Usage
 

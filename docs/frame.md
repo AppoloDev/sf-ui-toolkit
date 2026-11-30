@@ -1,6 +1,7 @@
 # Frame
 
 > Bounded container that groups page regions into bordered panels: settings pages, dashboard sections, status lists.
+<!-- category: Layout -->
 
 ## Usage
 

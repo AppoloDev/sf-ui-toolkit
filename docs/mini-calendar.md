@@ -1,6 +1,7 @@
 # Mini Calendar
 
 > A strip of consecutive days to pick a date: five or seven days around the chosen one, arrows to page, today and event counts, min and max dates, and a value for the form.
+<!-- category: Date and time -->
 
 ## Installation
 

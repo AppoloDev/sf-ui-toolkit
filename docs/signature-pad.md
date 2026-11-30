@@ -1,6 +1,7 @@
 # Signature Pad
 
 > Handwritten signature captured with a mouse, a finger or a stylus, exported as PNG, JPEG, SVG or JSON.
+<!-- category: Form fields -->
 
 ## Installation
 

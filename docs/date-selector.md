@@ -1,6 +1,7 @@
 # Date Selector
 
 > One control to pick a day, a week, a month, a year or a custom period: previous and next arrows, a mode switcher, a readable label, and hidden start and end dates for a form.
+<!-- category: Date and time -->
 
 ## Installation
 

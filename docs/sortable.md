@@ -1,6 +1,7 @@
 # Sortable
 
 > Reorderable list or grid: drag and drop on a handle, full keyboard reordering, and the order submitted with the form.
+<!-- category: Data and lists -->
 
 ## Usage
 

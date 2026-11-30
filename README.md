@@ -38,90 +38,137 @@ The props of each component are listed in its documentation.
 
 ## Components
 
+### Form fields
+
 | Component | Description | Docs |
 |---|---|---|
-| `alert` | The shadcn Alert with info, success, warning and invert variants, in solid or light appearance. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/alert.html) |
-| `audio-player` | A styled player over the native audio element: play and pause, a seek bar, current time and duration, volume and mute, playback speed, and a title, all keyboard friendly. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/audio-player.html) |
-| `badge` | The shadcn Badge with success, info and warning colors, solid, outline and light appearances, sizes and radius. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/badge.html) |
-| `banner` | A full-width banner for an announcement or a notice: variants, an icon, an action, a dismiss button that can remember the choice, and an optional sticky position. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/banner.html) |
-| `block-ui` | Covers a region with a translucent layer and a spinner while something loads: blocked from a prop, from code, or automatically while a form inside it is submitted. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/block-ui.html) |
-| `bottom-navigation` | Icon navigation bar for the bottom of a mobile screen, with four looks: tab bar, floating pill, macOS-style dock with magnification, and limelight highlight. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/bottom-navigation.html) |
-| `breadcrumbs` | A breadcrumb trail written as data: a list of links and the current page, on the official Breadcrumb. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/breadcrumbs.html) |
-| `button-feedback` | A button that shows a pending, a done and a failed state around an action: copying a text, or waiting for a request. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/button-feedback.html) |
 | `cascader` | Pick a value in a hierarchy through columns or one level at a time, with search, single or multiple choice. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/cascader.html) |
 | `char-counter` | Shows how many characters an input or a textarea holds, against an optional limit, with a warning near the limit and a spoken update. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/char-counter.html) |
 | `checkbox-tree` | Checkboxes arranged in a tree: a parent checkbox checks and unchecks its children, and shows a mixed state when only some of them are checked. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/checkbox-tree.html) |
-| `circular-progress` | A circular progress ring or a half-circle gauge: determinate or indeterminate, sizes, thickness, colors by threshold, and any content in the middle. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/circular-progress.html) |
-| `citation` | Numbered source references for generated or researched text: an inline citation chip that opens its source, and a collapsible list of sources. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/citation.html) |
 | `clearable` | Wraps a field (input, textarea or Select) and shows a clear button while it holds a value; clearing empties the field, fires input and change and refocuses it. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/clearable.html) |
-| `code-highlight` | Server-side syntax highlighting for code blocks: a Twig filter and a component with a language prop, no JavaScript in the browser. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/code-highlight.html) |
 | `color-picker` | Color field with a popover: saturation/brightness area, hue and opacity sliders, typed CSS colors, swatches and eye dropper. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/color-picker.html) |
-| `comparison` | Two images or panels on top of each other with a draggable divider to compare them, horizontal or vertical, with keyboard support. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/comparison.html) |
-| `confirm-dialog` | A confirmation dialog shared by the whole page: a trigger button (or any element) fills its title and text, then confirming posts to a URL, with an optional CSRF token and a destructive style. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/confirm-dialog.html) |
-| `confirm-popup` | A confirmation popup anchored to the button that asks for it: a message, an accept and a reject button, events for both, and the option to submit a form on accept. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/confirm-popup.html) |
-| `contribution-graph` | A calendar heatmap like the contribution graph of a code host: one square per day over a year, intensity levels, month labels, a legend, and a tooltip text for every day. Twig and CSS only. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/contribution-graph.html) |
-| `count-up` | A number that counts up (or down) to its value when it comes into view: decimals, prefix and suffix, locale formatting, duration, and a quiet version for people who prefer reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/count-up.html) |
-| `credit-card` | A bank card illustration: number, holder, expiry and brand detected from the number, a flip to the back for the CVC, and optional live binding to the fields of a payment form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/credit-card.html) |
-| `date-selector` | One control to pick a day, a week, a month, a year or a custom period: previous and next arrows, a mode switcher, a readable label, and hidden start and end dates for a form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/date-selector.html) |
-| `device-frame` | Frames for screenshots and live previews: a phone (iOS or Android style), a tablet, a laptop and a browser window with an address bar. CSS only. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/device-frame.html) |
 | `emoji-picker` | Searchable emoji grid in a popover or inline, with categories, skin tones and recents. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/emoji-picker.html) |
-| `environment-variables` | A table of environment variables or settings with secret values masked: reveal one or all, copy a value, and a plain list for non secret values. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/environment-variables.html) |
-| `event-calendar` | A calendar of events with month, week, day and agenda views, rooms as columns, drag and drop to reschedule, drag to book a slot, and custom event chips. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/event-calendar.html) |
-| `file-type` | File icon with a colored extension label for documents, spreadsheets, images, archives and code, in four variants and six sizes. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/file-type.html) |
-| `filters` | Schema-driven filter bar: chips with operator and value editors, add and clear, state carried in the URL query. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/filters.html) |
 | `float-label` | Label that sits inside a field and floats to the top on focus or when the field has a value, in four styles: over, in, on and ifta. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/float-label.html) |
-| `floating-panel` | A small window that floats above the page: draggable by its header, movable with the keyboard, with minimize and close buttons, a position that stays on screen, and opened from any button. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/floating-panel.html) |
 | `form-actions` | The action bar at the bottom of a form: a dashed rule, submit and reset buttons tied to the form by id, and a slot for an action on the other side such as a delete. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/form-actions.html) |
-| `frame` | Bounded container that groups page regions into bordered panels: settings pages, dashboard sections, status lists. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/frame.html) |
-| `icon-stack` | Layered isometric tile that holds an icon, for empty states and feature highlights. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/icon-stack.html) |
-| `icon-tile` | Square or circular tile giving an icon a fixed size, radius and surface: outline, elevated or frame. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/icon-tile.html) |
-| `image-zoom` | An image that opens in a full-screen viewer on click: zoom in and out, move around, Escape to close, and previous and next buttons to browse a group of images. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/image-zoom.html) |
 | `inline-edit` | A text that turns into an input when clicked, and back to a text when saved or cancelled. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/inline-edit.html) |
 | `input-mask` | Wraps an input to force a format as the user types (phone, date, serial number, with optional parts), or to filter the characters it accepts (digits, letters, hexadecimal, a custom pattern). | [Documentation](https://appolodev.github.io/sf-ui-toolkit/input-mask.html) |
-| `kanban` | Board of columns with draggable cards, moved by pointer or keyboard, with the board carried by the form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/kanban.html) |
 | `knob` | A rotary input: drag around the ring, use the keyboard or the wheel, a value in the middle, min, max and step, and a hidden field for forms. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/knob.html) |
-| `marquee` | Content that scrolls in a loop: logos, quotes, badges. Direction, speed, pause on hover, soft fading edges, vertical mode, and a still version for people who prefer reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/marquee.html) |
-| `mini-calendar` | A strip of consecutive days to pick a date: five or seven days around the chosen one, arrows to page, today and event counts, min and max dates, and a value for the form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/mini-calendar.html) |
 | `number-field` | Numeric input with decrement and increment buttons, keyboard steps, press-and-hold repeat and min/max clamping. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/number-field.html) |
-| `org-chart` | An organization chart drawn with nested nodes: connectors in CSS, cards with a title and a subtitle, custom card content, and no JavaScript. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/org-chart.html) |
 | `password-strength` | A strength meter for the password typed in a field, with an optional list of the requirements it meets. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/password-strength.html) |
 | `password-toggle` | A button that shows or hides the password typed in an input, for use in an input group or next to any field. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/password-toggle.html) |
 | `phone-input` | International phone field with a searchable country selector and an E.164 value. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/phone-input.html) |
 | `pick-list` | Two lists to move items between: available on the left, chosen on the right, buttons to move the selection or everything, optional up and down buttons to order the chosen ones, and hidden inputs for a form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/pick-list.html) |
-| `prompt-input` | A message box with an auto-growing textarea: Enter sends, Shift+Enter adds a line, a send button that stays disabled while empty, a stop state for a running answer, and slots for attachments and tools. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/prompt-input.html) |
-| `qr-code` | Draws a QR code in the browser from a text or a URL, as an SVG that follows the theme colors, with error correction levels, a logo slot, live updates and an optional download button. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/qr-code.html) |
 | `rating` | Star rating: read-only display (partial stars) or input with radio buttons, half stars and hover preview. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/rating.html) |
-| `relative-time` | A date shown as a relative time such as "3 minutes ago", kept up to date while the page stays open. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/relative-time.html) |
-| `reveal` | Reveals content as it scrolls into view: fade, slide or zoom, a delay for staggering, a one-time or repeating effect, and no animation at all for people who prefer reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/reveal.html) |
 | `rich-text-editor` | Rich text field built on TipTap with a configurable toolbar, links and an HTML value for the form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/rich-text-editor.html) |
-| `ripple` | Two ripple effects: concentric rings that pulse behind a centered element (a hero, a call to action), and a click ripple on any button or card. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/ripple.html) |
-| `row-actions` | A menu of actions for a row, a card or a page, written as data: links, downloads, POST forms with a CSRF token and actions that ask for a confirmation first. Built on the official DropdownMenu. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/row-actions.html) |
-| `scroll-top` | A button that appears after the page (or a scrolling box) has been scrolled and brings it back to the top, with a smooth scroll that respects reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/scroll-top.html) |
-| `scrollable-tabs` | Adds scroll arrows to a row of tabs that is wider than its container: the arrows show only when needed, and the selected tab scrolls into view. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/scrollable-tabs.html) |
-| `scrollspy` | Table-of-contents navigation that highlights the section currently in view. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/scrollspy.html) |
 | `signature-pad` | Handwritten signature captured with a mouse, a finger or a stylus, exported as PNG, JPEG, SVG or JSON. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/signature-pad.html) |
-| `skip-nav` | Skip links for keyboard and screen reader users: hidden until focused, they jump over the navigation to the main content. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/skip-nav.html) |
-| `sonner-html` | A Sonner whose toasts can hold any markup, and that can follow a request from a loading toast to its result. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/sonner-html.html) |
-| `sortable` | Reorderable list or grid: drag and drop on a handle, full keyboard reordering, and the order submitted with the form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/sortable.html) |
-| `speech-input` | A microphone button that types what you say into a field using the browser's speech recognition: start and stop, live partial results, a language, and a clear message when the browser cannot do it. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/speech-input.html) |
-| `speed-dial` | A floating action button that fans out a few actions: direction up, down, left or right, icons with labels, closes on Escape or an outside click, and can be fixed to a corner of the page. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/speed-dial.html) |
-| `spinner` | The shadcn Spinner with an icon prop to swap the spinning icon. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/spinner.html) |
-| `stack-trace` | A readable PHP-style stack trace: the exception class and message, frames with file, line and function, vendor frames dimmed or folded, a copy button, and a plain text export. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/stack-trace.html) |
-| `step-tour` | Content in steps, shown one at a time with a counter, dots and previous and next buttons: a guided tour, release notes, a short onboarding. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/step-tour.html) |
-| `stepper` | Multi-step navigation with indicators, states, vertical layout, panels and cancelable step changes (per-step validation). | [Documentation](https://appolodev.github.io/sf-ui-toolkit/stepper.html) |
-| `table` | Rows that expand to show a detail panel under them, for the Table component of the shadcn kit. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/table.html) |
-| `terminal` | A terminal window for commands and their output: prompts, command lines with a copy button, output, errors and success lines, and an optional typing animation that respects reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/terminal.html) |
-| `test-results` | A test run summary: passed, failed and skipped counts with a segmented bar, the duration, and suites that open to show each test with its status, time and failure message. Twig and native details, no JavaScript. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/test-results.html) |
-| `theme-toggle` | Light, dark and system theme: an icon or labeled button that toggles, a three-way switcher, or a bare controller for your own menu. The choice is stored and applied as the dark class. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/theme-toggle.html) |
-| `tilt-card` | A wrapper that tilts its content in 3D toward the pointer, with an optional glare, scale on hover, a smooth return, and no movement for people who prefer reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/tilt-card.html) |
-| `time-picker` | Typed time field with a popover of scrollable columns (hours, minutes, seconds, AM/PM), steps, min/max and 12/24h display. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/time-picker.html) |
-| `timeline` | Chronological list of events (activity feed, milestones, roadmap), vertical or horizontal, with completed and active states. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/timeline.html) |
-| `timer` | A countdown or a stopwatch with start, pause and reset: a formatted display, optional controls, events on every second and at the end, and a live region that announces only the end. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/timer.html) |
-| `toolbar` | A bar of actions with start, center and end areas and arrow-key navigation (Toolbar), and a floating bar that appears with the number of selected rows and their actions (ActionBar). | [Documentation](https://appolodev.github.io/sf-ui-toolkit/toolbar.html) |
-| `tree` | Expandable hierarchy with WAI-ARIA tree keyboard navigation (arrows, Home/End, typeahead), selection and optional guide lines. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/tree.html) |
 | `tree-select` | A select whose options are a tree: a button that opens a popup with the Tree, one or several nodes chosen, hidden inputs for the form, and an optional search field. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/tree-select.html) |
 | `value-sync` | Mirrors the value of a slider or a field into texts, an emoji, a progress bar, a bubble that follows the thumb and a number field, while it changes; buttons can step, set or reset it. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/value-sync.html) |
+
+### Date and time
+
+| Component | Description | Docs |
+|---|---|---|
+| `date-selector` | One control to pick a day, a week, a month, a year or a custom period: previous and next arrows, a mode switcher, a readable label, and hidden start and end dates for a form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/date-selector.html) |
+| `event-calendar` | A calendar of events with month, week, day and agenda views, rooms as columns, drag and drop to reschedule, drag to book a slot, and custom event chips. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/event-calendar.html) |
+| `mini-calendar` | A strip of consecutive days to pick a date: five or seven days around the chosen one, arrows to page, today and event counts, min and max dates, and a value for the form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/mini-calendar.html) |
+| `relative-time` | A date shown as a relative time such as "3 minutes ago", kept up to date while the page stays open. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/relative-time.html) |
+| `time-picker` | Typed time field with a popover of scrollable columns (hours, minutes, seconds, AM/PM), steps, min/max and 12/24h display. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/time-picker.html) |
+| `timer` | A countdown or a stopwatch with start, pause and reset: a formatted display, optional controls, events on every second and at the end, and a live region that announces only the end. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/timer.html) |
+
+### Buttons and actions
+
+| Component | Description | Docs |
+|---|---|---|
+| `button-feedback` | A button that shows a pending, a done and a failed state around an action: copying a text, or waiting for a request. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/button-feedback.html) |
+| `confirm-dialog` | A confirmation dialog shared by the whole page: a trigger button (or any element) fills its title and text, then confirming posts to a URL, with an optional CSRF token and a destructive style. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/confirm-dialog.html) |
+| `confirm-popup` | A confirmation popup anchored to the button that asks for it: a message, an accept and a reject button, events for both, and the option to submit a form on accept. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/confirm-popup.html) |
+| `row-actions` | A menu of actions for a row, a card or a page, written as data: links, downloads, POST forms with a CSRF token and actions that ask for a confirmation first. Built on the official DropdownMenu. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/row-actions.html) |
+| `scroll-top` | A button that appears after the page (or a scrolling box) has been scrolled and brings it back to the top, with a smooth scroll that respects reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/scroll-top.html) |
+| `speed-dial` | A floating action button that fans out a few actions: direction up, down, left or right, icons with labels, closes on Escape or an outside click, and can be fixed to a corner of the page. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/speed-dial.html) |
+| `theme-toggle` | Light, dark and system theme: an icon or labeled button that toggles, a three-way switcher, or a bare controller for your own menu. The choice is stored and applied as the dark class. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/theme-toggle.html) |
+| `toolbar` | A bar of actions with start, center and end areas and arrow-key navigation (Toolbar), and a floating bar that appears with the number of selected rows and their actions (ActionBar). | [Documentation](https://appolodev.github.io/sf-ui-toolkit/toolbar.html) |
+
+### Navigation
+
+| Component | Description | Docs |
+|---|---|---|
+| `bottom-navigation` | Icon navigation bar for the bottom of a mobile screen, with four looks: tab bar, floating pill, macOS-style dock with magnification, and limelight highlight. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/bottom-navigation.html) |
+| `breadcrumbs` | A breadcrumb trail written as data: a list of links and the current page, on the official Breadcrumb. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/breadcrumbs.html) |
+| `scrollable-tabs` | Adds scroll arrows to a row of tabs that is wider than its container: the arrows show only when needed, and the selected tab scrolls into view. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/scrollable-tabs.html) |
+| `scrollspy` | Table-of-contents navigation that highlights the section currently in view. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/scrollspy.html) |
+| `skip-nav` | Skip links for keyboard and screen reader users: hidden until focused, they jump over the navigation to the main content. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/skip-nav.html) |
+| `step-tour` | Content in steps, shown one at a time with a counter, dots and previous and next buttons: a guided tour, release notes, a short onboarding. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/step-tour.html) |
+| `stepper` | Multi-step navigation with indicators, states, vertical layout, panels and cancelable step changes (per-step validation). | [Documentation](https://appolodev.github.io/sf-ui-toolkit/stepper.html) |
+
+### Feedback and status
+
+| Component | Description | Docs |
+|---|---|---|
+| `alert` | The shadcn Alert with info, success, warning and invert variants, in solid or light appearance. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/alert.html) |
+| `badge` | The shadcn Badge with success, info and warning colors, solid, outline and light appearances, sizes and radius. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/badge.html) |
+| `banner` | A full-width banner for an announcement or a notice: variants, an icon, an action, a dismiss button that can remember the choice, and an optional sticky position. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/banner.html) |
+| `block-ui` | Covers a region with a translucent layer and a spinner while something loads: blocked from a prop, from code, or automatically while a form inside it is submitted. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/block-ui.html) |
+| `circular-progress` | A circular progress ring or a half-circle gauge: determinate or indeterminate, sizes, thickness, colors by threshold, and any content in the middle. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/circular-progress.html) |
+| `count-up` | A number that counts up (or down) to its value when it comes into view: decimals, prefix and suffix, locale formatting, duration, and a quiet version for people who prefer reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/count-up.html) |
+| `sonner-html` | A Sonner whose toasts can hold any markup, and that can follow a request from a loading toast to its result. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/sonner-html.html) |
+| `spinner` | The shadcn Spinner with an icon prop to swap the spinning icon. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/spinner.html) |
+
+### Data and lists
+
+| Component | Description | Docs |
+|---|---|---|
+| `contribution-graph` | A calendar heatmap like the contribution graph of a code host: one square per day over a year, intensity levels, month labels, a legend, and a tooltip text for every day. Twig and CSS only. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/contribution-graph.html) |
+| `file-type` | File icon with a colored extension label for documents, spreadsheets, images, archives and code, in four variants and six sizes. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/file-type.html) |
+| `filters` | Schema-driven filter bar: chips with operator and value editors, add and clear, state carried in the URL query. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/filters.html) |
+| `icon-stack` | Layered isometric tile that holds an icon, for empty states and feature highlights. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/icon-stack.html) |
+| `icon-tile` | Square or circular tile giving an icon a fixed size, radius and surface: outline, elevated or frame. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/icon-tile.html) |
+| `kanban` | Board of columns with draggable cards, moved by pointer or keyboard, with the board carried by the form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/kanban.html) |
+| `org-chart` | An organization chart drawn with nested nodes: connectors in CSS, cards with a title and a subtitle, custom card content, and no JavaScript. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/org-chart.html) |
+| `sortable` | Reorderable list or grid: drag and drop on a handle, full keyboard reordering, and the order submitted with the form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/sortable.html) |
+| `table` | Rows that expand to show a detail panel under them, for the Table component of the shadcn kit. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/table.html) |
+| `timeline` | Chronological list of events (activity feed, milestones, roadmap), vertical or horizontal, with completed and active states. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/timeline.html) |
+| `tree` | Expandable hierarchy with WAI-ARIA tree keyboard navigation (arrows, Home/End, typeahead), selection and optional guide lines. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/tree.html) |
 | `virtual-scroller` | Scrolls very long lists (and grids) without slowing the page: only the rows in view are in the DOM, with horizontal and grid layouts, lazy loading by chunks and a placeholder while a chunk loads. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/virtual-scroller.html) |
+
+### Media and effects
+
+| Component | Description | Docs |
+|---|---|---|
+| `audio-player` | A styled player over the native audio element: play and pause, a seek bar, current time and duration, volume and mute, playback speed, and a title, all keyboard friendly. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/audio-player.html) |
+| `comparison` | Two images or panels on top of each other with a draggable divider to compare them, horizontal or vertical, with keyboard support. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/comparison.html) |
+| `credit-card` | A bank card illustration: number, holder, expiry and brand detected from the number, a flip to the back for the CVC, and optional live binding to the fields of a payment form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/credit-card.html) |
+| `device-frame` | Frames for screenshots and live previews: a phone (iOS or Android style), a tablet, a laptop and a browser window with an address bar. CSS only. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/device-frame.html) |
+| `image-zoom` | An image that opens in a full-screen viewer on click: zoom in and out, move around, Escape to close, and previous and next buttons to browse a group of images. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/image-zoom.html) |
+| `marquee` | Content that scrolls in a loop: logos, quotes, badges. Direction, speed, pause on hover, soft fading edges, vertical mode, and a still version for people who prefer reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/marquee.html) |
+| `qr-code` | Draws a QR code in the browser from a text or a URL, as an SVG that follows the theme colors, with error correction levels, a logo slot, live updates and an optional download button. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/qr-code.html) |
+| `reveal` | Reveals content as it scrolls into view: fade, slide or zoom, a delay for staggering, a one-time or repeating effect, and no animation at all for people who prefer reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/reveal.html) |
+| `ripple` | Two ripple effects: concentric rings that pulse behind a centered element (a hero, a call to action), and a click ripple on any button or card. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/ripple.html) |
+| `tilt-card` | A wrapper that tilts its content in 3D toward the pointer, with an optional glare, scale on hover, a smooth return, and no movement for people who prefer reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/tilt-card.html) |
+
+### Layout
+
+| Component | Description | Docs |
+|---|---|---|
+| `floating-panel` | A small window that floats above the page: draggable by its header, movable with the keyboard, with minimize and close buttons, a position that stays on screen, and opened from any button. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/floating-panel.html) |
+| `frame` | Bounded container that groups page regions into bordered panels: settings pages, dashboard sections, status lists. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/frame.html) |
+
+### Chat and AI
+
+| Component | Description | Docs |
+|---|---|---|
+| `citation` | Numbered source references for generated or researched text: an inline citation chip that opens its source, and a collapsible list of sources. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/citation.html) |
+| `prompt-input` | A message box with an auto-growing textarea: Enter sends, Shift+Enter adds a line, a send button that stays disabled while empty, a stop state for a running answer, and slots for attachments and tools. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/prompt-input.html) |
+| `speech-input` | A microphone button that types what you say into a field using the browser's speech recognition: start and stop, live partial results, a language, and a clear message when the browser cannot do it. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/speech-input.html) |
+
+### Developer tools
+
+| Component | Description | Docs |
+|---|---|---|
+| `code-highlight` | Server-side syntax highlighting for code blocks: a Twig filter and a component with a language prop, no JavaScript in the browser. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/code-highlight.html) |
+| `environment-variables` | A table of environment variables or settings with secret values masked: reveal one or all, copy a value, and a plain list for non secret values. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/environment-variables.html) |
+| `stack-trace` | A readable PHP-style stack trace: the exception class and message, frames with file, line and function, vendor frames dimmed or folded, a copy button, and a plain text export. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/stack-trace.html) |
+| `terminal` | A terminal window for commands and their output: prompts, command lines with a copy button, output, errors and success lines, and an optional typing animation that respects reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/terminal.html) |
+| `test-results` | A test run summary: passed, failed and skipped counts with a segmented bar, the duration, and suites that open to show each test with its status, time and failure message. Twig and native details, no JavaScript. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/test-results.html) |
 
 ## Blocks
 

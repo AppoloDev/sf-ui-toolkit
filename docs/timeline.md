@@ -1,6 +1,7 @@
 # Timeline
 
 > Chronological list of events (activity feed, milestones, roadmap), vertical or horizontal, with completed and active states.
+<!-- category: Data and lists -->
 
 ## Usage
 

@@ -1,6 +1,7 @@
 # Spinner
 
 > The shadcn Spinner with an icon prop to swap the spinning icon.
+<!-- category: Feedback and status -->
 
 <!-- order: Default, Size, Icons, Color Variants, Label, Button, Pending Buttons, Badge, In Badges, Input Group, In Input Group, Empty, Inline Text, Loading Dots, Card Overlay, Overlay With Caption, Full Page -->
 

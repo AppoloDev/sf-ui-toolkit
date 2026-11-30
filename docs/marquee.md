@@ -1,6 +1,7 @@
 # Marquee
 
 > Content that scrolls in a loop: logos, quotes, badges. Direction, speed, pause on hover, soft fading edges, vertical mode, and a still version for people who prefer reduced motion.
+<!-- category: Media and effects -->
 
 ## Installation
 

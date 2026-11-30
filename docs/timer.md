@@ -1,6 +1,7 @@
 # Timer
 
 > A countdown or a stopwatch with start, pause and reset: a formatted display, optional controls, events on every second and at the end, and a live region that announces only the end.
+<!-- category: Date and time -->
 
 ## Installation
 

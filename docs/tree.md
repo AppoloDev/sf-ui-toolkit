@@ -1,6 +1,7 @@
 # Tree
 
 > Expandable hierarchy with WAI-ARIA tree keyboard navigation (arrows, Home/End, typeahead), selection and optional guide lines.
+<!-- category: Data and lists -->
 
 ## Usage
 

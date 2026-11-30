@@ -1,6 +1,7 @@
 # Confirm Popup
 
 > A confirmation popup anchored to the button that asks for it: a message, an accept and a reject button, events for both, and the option to submit a form on accept.
+<!-- category: Buttons and actions -->
 
 ## Installation
 

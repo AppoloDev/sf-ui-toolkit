@@ -1,6 +1,7 @@
 # File Type
 
 > File icon with a colored extension label for documents, spreadsheets, images, archives and code, in four variants and six sizes.
+<!-- category: Data and lists -->
 
 ## Usage
 

@@ -1,6 +1,7 @@
 # Contribution Graph
 
 > A calendar heatmap like the contribution graph of a code host: one square per day over a year, intensity levels, month labels, a legend, and a tooltip text for every day. Twig and CSS only.
+<!-- category: Data and lists -->
 
 ## Installation
 

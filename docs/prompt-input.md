@@ -1,6 +1,7 @@
 # Prompt Input
 
 > A message box with an auto-growing textarea: Enter sends, Shift+Enter adds a line, a send button that stays disabled while empty, a stop state for a running answer, and slots for attachments and tools.
+<!-- category: Chat and AI -->
 
 ## Installation
 

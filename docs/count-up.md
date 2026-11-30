@@ -1,6 +1,7 @@
 # Count Up
 
 > A number that counts up (or down) to its value when it comes into view: decimals, prefix and suffix, locale formatting, duration, and a quiet version for people who prefer reduced motion.
+<!-- category: Feedback and status -->
 
 ## Installation
 

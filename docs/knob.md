@@ -1,6 +1,7 @@
 # Knob
 
 > A rotary input: drag around the ring, use the keyboard or the wheel, a value in the middle, min, max and step, and a hidden field for forms.
+<!-- category: Form fields -->
 
 ## Installation
 

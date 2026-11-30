@@ -1,6 +1,7 @@
 # Pick List
 
 > Two lists to move items between: available on the left, chosen on the right, buttons to move the selection or everything, optional up and down buttons to order the chosen ones, and hidden inputs for a form.
+<!-- category: Form fields -->
 
 ## Installation
 

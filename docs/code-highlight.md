@@ -1,6 +1,7 @@
 # Code Highlight
 
 > Server-side syntax highlighting for code blocks: a Twig filter and a component with a `language` prop, no JavaScript in the browser.
+<!-- category: Developer tools -->
 
 ## Installation
 

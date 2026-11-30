@@ -1,6 +1,7 @@
 # Theme Toggle
 
 > Light, dark and system theme: an icon or labeled button that toggles, a three-way switcher, or a bare controller for your own menu. The choice is stored and applied as the `dark` class.
+<!-- category: Buttons and actions -->
 
 ## Installation
 

@@ -1,6 +1,7 @@
 # Citation
 
 > Numbered source references for generated or researched text: an inline citation chip that opens its source, and a collapsible list of sources.
+<!-- category: Chat and AI -->
 
 ## Installation
 

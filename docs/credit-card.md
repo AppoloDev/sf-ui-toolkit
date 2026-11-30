@@ -1,6 +1,7 @@
 # Credit Card
 
 > A bank card illustration: number, holder, expiry and brand detected from the number, a flip to the back for the CVC, and optional live binding to the fields of a payment form.
+<!-- category: Media and effects -->
 
 ## Installation
 

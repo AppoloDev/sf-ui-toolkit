@@ -1,6 +1,7 @@
 # Banner
 
 > A full-width banner for an announcement or a notice: variants, an icon, an action, a dismiss button that can remember the choice, and an optional sticky position.
+<!-- category: Feedback and status -->
 
 ## Installation
 

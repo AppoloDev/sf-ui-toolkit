@@ -1,6 +1,7 @@
 # Circular Progress
 
 > A circular progress ring or a half-circle gauge: determinate or indeterminate, sizes, thickness, colors by threshold, and any content in the middle.
+<!-- category: Feedback and status -->
 
 ## Installation
 

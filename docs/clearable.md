@@ -1,6 +1,7 @@
 # Clearable
 
 > Wraps a field (input, textarea or Select) and shows a clear button while it holds a value; clearing empties the field, fires input and change and refocuses it.
+<!-- category: Form fields -->
 
 ## Installation
 

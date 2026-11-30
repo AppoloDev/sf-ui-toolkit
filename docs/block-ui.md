@@ -1,6 +1,7 @@
 # Block UI
 
 > Covers a region with a translucent layer and a spinner while something loads: blocked from a prop, from code, or automatically while a form inside it is submitted.
+<!-- category: Feedback and status -->
 
 ## Installation
 

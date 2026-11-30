@@ -1,6 +1,7 @@
 # Rich Text Editor
 
 > Rich text field built on TipTap with a configurable toolbar, links and an HTML value for the form.
+<!-- category: Form fields -->
 
 ## Installation
 

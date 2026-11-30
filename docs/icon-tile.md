@@ -1,6 +1,7 @@
 # Icon Tile
 
 > Square or circular tile giving an icon a fixed size, radius and surface: outline, elevated or frame.
+<!-- category: Data and lists -->
 
 ## Usage
 

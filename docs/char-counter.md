@@ -1,6 +1,7 @@
 # Char Counter
 
 > Shows how many characters an input or a textarea holds, against an optional limit, with a warning near the limit and a spoken update.
+<!-- category: Form fields -->
 
 ## Installation
 

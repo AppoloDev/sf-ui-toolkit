@@ -1,6 +1,7 @@
 # Button Feedback
 
 > A button that shows a pending, a done and a failed state around an action: copying a text, or waiting for a request.
+<!-- category: Buttons and actions -->
 
 ## Installation
 

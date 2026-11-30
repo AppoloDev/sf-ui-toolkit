@@ -20,6 +20,9 @@ use Twig\Environment;
 #[AsCommand(name: 'app:build-docs', description: 'Builds the static documentation site into dist/')]
 final class BuildDocsCommand extends Command
 {
+    /** The groups of the components, in the order shown in the sidebar and in the list. */
+    private const CATEGORIES = ['Form fields', 'Date and time', 'Buttons and actions', 'Navigation', 'Feedback and status', 'Data and lists', 'Media and effects', 'Layout', 'Chat and AI', 'Developer tools'];
+
     public function __construct(
         private readonly Environment $twig,
         #[Autowire('%kernel.project_dir%')]
@@ -66,6 +69,7 @@ final class BuildDocsCommand extends Command
             $pages[$slug] = $page;
         }
         ksort($pages);
+        $this->twig->addGlobal('categories', $this->categories($pages));
         foreach ($this->kitPages($root) as $slug => $page) {
             $pages[$slug] = $page;
         }
@@ -141,6 +145,30 @@ final class BuildDocsCommand extends Command
         $output->writeln(sprintf('<info>%d components documented in %s</info>', count($pages), $outDir));
 
         return Command::SUCCESS;
+    }
+
+    /**
+     * The components grouped by category, in the order of CATEGORIES.
+     *
+     * @param array<string, array<string, mixed>> $pages
+     *
+     * @return array<string, array<string, array<string, mixed>>> category => slug => page
+     */
+    private function categories(array $pages): array
+    {
+        $groups = array_fill_keys(self::CATEGORIES, []);
+        foreach ($pages as $slug => $page) {
+            if ('component' !== $page['kind']) {
+                continue;
+            }
+            $category = $page['category'] ?? null;
+            if (null === $category || !isset($groups[$category])) {
+                throw new \RuntimeException(\sprintf('The page "%s" needs a known category: add `<!-- category: ... -->` under its description, one of: %s.', $slug, implode(', ', self::CATEGORIES)));
+            }
+            $groups[$category][$slug] = $page;
+        }
+
+        return array_filter($groups);
     }
 
     /**
@@ -377,6 +405,10 @@ final class BuildDocsCommand extends Command
                 $page['title'] = $heading;
                 preg_match_all('/^> ?(.*)$/m', $body, $quote);
                 $page['description'] = trim(implode(' ', $quote[1]));
+                // <!-- category: Form fields --> puts a component in a group of the sidebar and of the list.
+                if (preg_match('/<!--\s*category:\s*(.+?)\s*-->/s', $body, $category)) {
+                    $page['category'] = trim($category[1]);
+                }
                 // <!-- order: Default, Variants, ... --> sets the order of the examples, official ones included.
                 if (preg_match('/<!--\s*order:\s*(.+?)\s*-->/s', $body, $order)) {
                     $page['order'] = array_map('trim', explode(',', $order[1]));

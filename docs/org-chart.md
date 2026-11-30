@@ -1,6 +1,7 @@
 # Org Chart
 
 > An organization chart drawn with nested nodes: connectors in CSS, cards with a title and a subtitle, custom card content, and no JavaScript.
+<!-- category: Data and lists -->
 
 ## Installation
 

@@ -1,6 +1,7 @@
 # Rating
 
 > Star rating: read-only display (partial stars) or input with radio buttons, half stars and hover preview.
+<!-- category: Form fields -->
 
 ## Usage
 

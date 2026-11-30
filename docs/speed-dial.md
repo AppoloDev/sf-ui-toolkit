@@ -1,6 +1,7 @@
 # Speed Dial
 
 > A floating action button that fans out a few actions: direction up, down, left or right, icons with labels, closes on Escape or an outside click, and can be fixed to a corner of the page.
+<!-- category: Buttons and actions -->
 
 ## Usage
 

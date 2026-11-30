@@ -1,6 +1,7 @@
 # Tree Select
 
 > A select whose options are a tree: a button that opens a popup with the Tree, one or several nodes chosen, hidden inputs for the form, and an optional search field.
+<!-- category: Form fields -->
 
 ## Installation
 

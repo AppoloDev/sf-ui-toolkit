@@ -1,6 +1,7 @@
 # Scroll Top
 
 > A button that appears after the page (or a scrolling box) has been scrolled and brings it back to the top, with a smooth scroll that respects reduced motion.
+<!-- category: Buttons and actions -->
 
 ## Installation
 

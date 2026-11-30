@@ -1,6 +1,7 @@
 # Badge
 
 > The shadcn Badge with success, info and warning colors, solid, outline and light appearances, sizes and radius.
+<!-- category: Feedback and status -->
 
 <!-- order: Default, Variants, Colors, Outline, Light, Sizes, Radius, Counts, With Icon, With Spinner, Status Dot, Dismiss Button, With Avatar, With Flag, Link, As Link, Custom Colors -->
 

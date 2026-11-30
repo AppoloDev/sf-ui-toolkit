@@ -1,6 +1,7 @@
 # Icon Stack
 
 > Layered isometric tile that holds an icon, for empty states and feature highlights.
+<!-- category: Data and lists -->
 
 ## Usage
 

@@ -1,6 +1,7 @@
 # Test Results
 
 > A test run summary: passed, failed and skipped counts with a segmented bar, the duration, and suites that open to show each test with its status, time and failure message. Twig and native details, no JavaScript.
+<!-- category: Developer tools -->
 
 ## Usage
 

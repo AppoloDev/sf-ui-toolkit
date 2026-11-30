@@ -1,6 +1,7 @@
 # Table
 
 > Rows that expand to show a detail panel under them, and the examples of the Table component of the shadcn kit that its own documentation does not have.
+<!-- category: Data and lists -->
 
 ## Installation
 

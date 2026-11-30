@@ -1,6 +1,7 @@
 # Step Tour
 
 > Content in steps, shown one at a time with a counter, dots and previous and next buttons: a guided tour, release notes, a short onboarding.
+<!-- category: Navigation -->
 
 ## Installation
 

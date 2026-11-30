@@ -1,6 +1,7 @@
 # Scrollspy
 
 > Table-of-contents navigation that highlights the section currently in view.
+<!-- category: Navigation -->
 
 ## Usage
 

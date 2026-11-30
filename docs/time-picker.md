@@ -1,6 +1,7 @@
 # Time Picker
 
 > Typed time field with a popover of scrollable columns (hours, minutes, seconds, AM/PM), steps, min/max and 12/24h display.
+<!-- category: Date and time -->
 
 ## Installation
 

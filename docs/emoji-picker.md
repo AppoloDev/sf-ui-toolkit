@@ -1,6 +1,7 @@
 # Emoji Picker
 
 > Searchable emoji grid in a popover or inline, with categories, skin tones and recents.
+<!-- category: Form fields -->
 
 ## Installation
 

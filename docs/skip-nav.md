@@ -1,6 +1,7 @@
 # Skip Nav
 
 > Skip links for keyboard and screen reader users: hidden until focused, they jump over the navigation to the main content.
+<!-- category: Navigation -->
 
 ## Usage
 

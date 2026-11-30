@@ -1,6 +1,7 @@
 # Checkbox Tree
 
 > Checkboxes arranged in a tree: a parent checkbox checks and unchecks its children, and shows a mixed state when only some of them are checked.
+<!-- category: Form fields -->
 
 ## Installation
 

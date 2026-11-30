@@ -1,6 +1,7 @@
 # Relative Time
 
 > A date shown as a relative time such as "3 minutes ago", kept up to date while the page stays open.
+<!-- category: Date and time -->
 
 ## Installation
 

@@ -1,6 +1,7 @@
 # Filters
 
 > Schema-driven filter bar: chips with operator and value editors, add and clear, state carried in the URL query.
+<!-- category: Data and lists -->
 
 ## Installation
 
