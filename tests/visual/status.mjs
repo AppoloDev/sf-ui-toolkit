@@ -16,12 +16,13 @@ const walk = (suite) => {
         recipes[slug] ??= { tests: [] };
         for (const test of spec.tests) {
             const last = test.results.at(-1);
+            const skipped = 'skipped' === test.status;
             const passed = 'expected' === test.status || 'flaky' === test.status;
             recipes[slug].tests.push({
                 suite: test.projectName,
                 name: spec.title,
-                status: passed ? 'passed' : 'failed',
-                error: passed ? null : clean(last?.error?.message ?? last?.errors?.[0]?.message ?? test.status),
+                status: skipped ? 'skipped' : (passed ? 'passed' : 'failed'),
+                error: passed || skipped ? null : clean(last?.error?.message ?? last?.errors?.[0]?.message ?? test.status),
             });
         }
     }
@@ -31,7 +32,7 @@ const walk = (suite) => {
 
 for (const recipe of Object.values(recipes)) {
     recipe.failed = recipe.tests.filter((test) => 'failed' === test.status).length;
-    recipe.passed = recipe.tests.length - recipe.failed;
+    recipe.passed = recipe.tests.filter((test) => 'passed' === test.status).length;
     recipe.total = recipe.tests.length;
     recipe.status = recipe.failed ? 'failed' : 'passed';
 }
