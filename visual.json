@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T20:18:35.350Z",
- "commit": "5b9b81c",
+ "updated": "2026-11-30T20:25:05.555Z",
+ "commit": "6e32afc",
  "recipes": {
   "password-toggle": {
    "tests": [
@@ -1334,27 +1334,51 @@
     },
     {
      "suite": "desktop-light",
-     "name": "drill down: a tap on a branch opens it and a \"Select\" row chooses it",
-     "status": "failed",
-     "error": "Test timeout of 60000ms exceeded."
+     "name": "drill down: a tap on a branch shows its children",
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "desktop-dark",
-     "name": "drill down: a tap on a branch opens it and a \"Select\" row chooses it",
-     "status": "failed",
-     "error": "Test timeout of 60000ms exceeded."
+     "name": "drill down: a tap on a branch shows its children",
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "mobile-light",
-     "name": "drill down: a tap on a branch opens it and a \"Select\" row chooses it",
-     "status": "failed",
-     "error": "Test timeout of 60000ms exceeded."
+     "name": "drill down: a tap on a branch shows its children",
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "mobile-dark",
-     "name": "drill down: a tap on a branch opens it and a \"Select\" row chooses it",
+     "name": "drill down: a tap on a branch shows its children",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "selectable branches: a tap opens the branch, the \"Select\" row chooses it",
      "status": "failed",
-     "error": "Test timeout of 60000ms exceeded."
+     "error": "Error: Timed out 5000ms waiting for expect(locator).toContainText(expected)\nLocator: locator('[data-cascader-target=display]').first()\nExpected string: \"Documents\"\nReceived string: \"Choose a folder\"\nCall log:\n  - expect.toContainText with timeout 5000ms"
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "selectable branches: a tap opens the branch, the \"Select\" row chooses it",
+     "status": "failed",
+     "error": "Error: Timed out 5000ms waiting for expect(locator).toContainText(expected)\nLocator: locator('[data-cascader-target=display]').first()\nExpected string: \"Documents\"\nReceived string: \"Choose a folder\"\nCall log:\n  - expect.toContainText with timeout 5000ms"
+    },
+    {
+     "suite": "mobile-light",
+     "name": "selectable branches: a tap opens the branch, the \"Select\" row chooses it",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "selectable branches: a tap opens the branch, the \"Select\" row chooses it",
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "desktop-light",
@@ -1381,9 +1405,9 @@
      "error": null
     }
    ],
-   "failed": 8,
-   "passed": 196,
-   "total": 204,
+   "failed": 6,
+   "passed": 202,
+   "total": 208,
    "status": "failed"
   }
  }
