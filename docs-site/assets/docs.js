@@ -187,4 +187,60 @@ document.addEventListener('click', (event) => {
     };
     addEventListener('load', () => { land(); setTimeout(land, 500); setTimeout(land, 1500); });
     addEventListener('hashchange', land);
+    // Test status: the CI publishes the result of the tests of each component to the `test-status` branch. The sidebar
+    // and the page of a component show it; a component without test shows nothing.
+    const STATUS_URL = 'https://raw.githubusercontent.com/AppoloDev/sf-ui-toolkit/test-status/unit.json';
+    const element = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (undefined !== text) node.textContent = text;
+
+        return node;
+    };
+    const icon = (status) => ('passed' === status ? '✅' : '❌');
+    const paintStatus = (data) => {
+        document.querySelectorAll('[data-test-status]').forEach((node) => {
+            const recipe = data.recipes[node.dataset.testStatus];
+            if (!recipe) return;
+            node.textContent = icon(recipe.status);
+            node.title = 'failed' === recipe.status ? `${recipe.failed} of ${recipe.total} tests fail` : `${recipe.total} tests pass`;
+        });
+        document.querySelectorAll('[data-test-badge]').forEach((node) => {
+            const recipe = data.recipes[node.dataset.testBadge];
+            if (!recipe) return;
+            node.textContent = 'failed' === recipe.status ? `❌ ${recipe.failed} of ${recipe.total} tests fail` : `✅ ${recipe.total} tests pass`;
+            node.className = 'rounded-full border px-2.5 py-0.5 text-sm font-medium ' + ('failed' === recipe.status ? 'border-destructive/40 text-destructive' : 'border-border text-muted-foreground');
+        });
+        document.querySelectorAll('[data-test-details]').forEach((section) => {
+            const recipe = data.recipes[section.dataset.testDetails];
+            if (!recipe) return;
+            const when = data.updated ? new Date(data.updated).toLocaleString() : '';
+            section.replaceChildren(
+                element('h2', 'mt-12 text-xl font-semibold', 'Tests'),
+                element('p', 'mt-2 text-sm text-muted-foreground', `${icon(recipe.status)} ${recipe.passed} passed, ${recipe.failed} failed. Unit tests of the controller, run by the CI${data.commit ? ` on ${data.commit}` : ''}${when ? `, ${when}` : ''}.`),
+            );
+            const suites = new Map();
+            recipe.tests.forEach((test) => suites.set(test.suite, [...(suites.get(test.suite) ?? []), test]));
+            suites.forEach((tests, suite) => {
+                const failed = tests.some((test) => 'failed' === test.status);
+                const group = element('details', 'mt-3 rounded-lg border border-border');
+                if (failed) group.open = true;
+                group.append(element('summary', 'cursor-pointer px-3 py-2 text-sm font-medium', `${failed ? '❌' : '✅'} ${suite || 'Tests'} (${tests.length})`));
+                const list = element('ul', 'space-y-1.5 border-t border-border px-3 py-2 text-sm');
+                tests.forEach((test) => {
+                    const item = element('li', '', `${icon(test.status)} ${test.name}`);
+                    if (test.error) item.append(element('pre', 'mt-1 overflow-x-auto rounded-md bg-muted p-2 text-xs text-destructive', test.error));
+                    list.append(item);
+                });
+                group.append(list);
+                section.append(group);
+            });
+            section.hidden = false;
+        });
+        // The link of the badge opens the section, and a link to /#tests lands on it once it exists.
+        if ('#tests' === location.hash) document.getElementById('tests')?.scrollIntoView({ block: 'start' });
+    };
+    if (document.querySelector('[data-test-status], [data-test-badge], [data-test-details]')) {
+        fetch(STATUS_URL, { cache: 'no-cache' }).then((response) => (response.ok ? response.json() : null)).then((data) => data && paintStatus(data)).catch(() => {});
+    }
 })();

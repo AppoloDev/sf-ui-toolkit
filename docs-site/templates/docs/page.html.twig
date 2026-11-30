@@ -9,7 +9,7 @@
         <span class="text-foreground">{{ page.title }}</span>
     </nav>
 
-    <h1 class="text-3xl font-bold tracking-tight">{{ page.title }}</h1>
+    <h1 class="flex items-center gap-3 text-3xl font-bold tracking-tight">{{ page.title }}<a href="#tests" data-test-badge="{{ page.slug }}" class="text-base font-normal empty:hidden"></a></h1>
     <p class="mt-2 text-muted-foreground">{{ page.description_html|raw }}</p>
 
     {# Hero preview: the first example #}
@@ -114,6 +114,9 @@
             {% endfor %}
         {% endfor %}
     {% endif %}
+
+    {# Filled from the test status published by the CI (see docs.js); stays hidden when the component has no test. #}
+    <section id="tests" data-test-details="{{ page.slug }}" class="scroll-mt-20" hidden></section>
 
     {% if page.accessibility %}
         <h2 class="mt-12 text-xl font-semibold">Accessibility</h2>

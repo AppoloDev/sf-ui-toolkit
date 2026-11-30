@@ -1,6 +1,8 @@
 name: Unit tests
 
 # Tests of the Stimulus controllers in jsdom, one file per recipe (tests/unit/<recipe>.test.js).
+# On main, the result of every recipe is published to the `test-status` branch (unit.json), which the docs site reads
+# to show a check or a cross in the sidebar and the detail of the tests on the page of the component.
 on:
   push:
     branches: [main]
@@ -8,6 +10,13 @@ on:
   pull_request:
     paths: ['tests/unit/**', '*/assets/controllers/**', '.github/workflows/unit.yml']
   workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unit-status
+  cancel-in-progress: false
 
 jobs:
   unit:
@@ -23,5 +32,34 @@ jobs:
         working-directory: tests/unit
         run: npm ci
       - name: Test
+        id: test
         working-directory: tests/unit
-        run: npm test
+        run: npx vitest run --reporter=default --reporter=json --outputFile.json=results.json
+        continue-on-error: true
+      - name: Build the status file
+        if: always()
+        working-directory: tests/unit
+        run: node status.mjs results.json "$RUNNER_TEMP/unit.json" "${GITHUB_SHA::7}"
+      - name: Publish the status
+        if: always() && github.event_name != 'pull_request'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          remote="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$remote" test-status >/dev/null 2>&1; then
+            git clone --quiet --depth 1 --branch test-status "$remote" "$RUNNER_TEMP/status"
+          else
+            git init --quiet -b test-status "$RUNNER_TEMP/status"
+            git -C "$RUNNER_TEMP/status" remote add origin "$remote"
+          fi
+          cp "$RUNNER_TEMP/unit.json" "$RUNNER_TEMP/status/unit.json"
+          cd "$RUNNER_TEMP/status"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add unit.json
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Unit tests status for ${GITHUB_SHA::7}"
+          git push --quiet origin test-status
+      - name: Fail when a test failed
+        if: steps.test.outcome == 'failure'
+        run: exit 1

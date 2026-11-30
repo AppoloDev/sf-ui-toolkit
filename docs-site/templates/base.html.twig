@@ -43,7 +43,7 @@
                         </summary>
                         <div class="mt-0.5 mb-2 grid gap-0.5">
                             {% for slug, item in items %}
-                                <a href="{{ slug }}.html" class="{{ linkClass }}{{ slug == here ? activeClass : '' }}" {% if slug == here %}aria-current="page"{% endif %}>{{ item.title }}</a>
+                                <a href="{{ slug }}.html" class="{{ linkClass }}{{ slug == here ? activeClass : '' }}" {% if slug == here %}aria-current="page"{% endif %}><span data-test-status="{{ slug }}" class="mr-1.5 empty:hidden"></span>{{ item.title }}</a>
                             {% endfor %}
                         </div>
                     </details>
