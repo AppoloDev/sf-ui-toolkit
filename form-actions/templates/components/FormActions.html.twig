@@ -1,0 +1,28 @@
+{#
+ # The action bar under a form. The buttons use the `form` attribute, so the bar can sit outside the <form>.
+ #
+ # Slot `default`: more buttons after Reset. Slot `end`: what goes on the other side (a delete, a link).
+ #}
+{%- props
+    ## string The id of the form the buttons act on.
+    formId,
+    ## string The text of the submit button.
+    submitLabel = 'Save',
+    ## string The text of the reset button.
+    resetLabel = 'Reset',
+    ## bool Show the reset button.
+    showReset = true,
+    ## bool Draw the dashed rule above the bar.
+    rule = true
+-%}
+{%- set before %}{% block content %}{% endblock %}{% endset -%}
+{%- set after %}{% block end %}{% endblock %}{% endset -%}
+{%- if rule %}<div class="my-8 border-t border-dashed border-border"></div>{% endif %}
+<div data-slot="form-actions" {{ attributes.defaults({class: 'flex flex-col justify-between gap-3 sm:flex-row'|tailwind_classes}) }}>
+    <div class="flex flex-col gap-2 sm:flex-row">
+        <twig:Button type="submit" form="{{ formId }}">{{ submitLabel }}</twig:Button>
+        {%- if showReset %}<twig:Button type="reset" variant="secondary" form="{{ formId }}">{{ resetLabel }}</twig:Button>{% endif %}
+        {{- before|raw -}}
+    </div>
+    {%- if after|trim is not empty %}<div class="flex flex-col gap-2 sm:flex-row">{{ after|raw }}</div>{% endif %}
+</div>
