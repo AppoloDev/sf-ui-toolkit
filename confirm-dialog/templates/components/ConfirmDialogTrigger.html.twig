@@ -1,0 +1,32 @@
+{#
+ # A button that opens the shared ConfirmDialog with its own title, text and URL.
+ #
+ # Slot `default`: the label of the button. Any other attribute goes to the Button.
+ #}
+{%- props
+    ## string The title of the dialog.
+    title,
+    ## string The text of the dialog.
+    text = '',
+    ## string The URL the form posts to when the action is confirmed.
+    url,
+    ## string The Button variant. `destructive` also makes the confirm button destructive.
+    variant = 'ghost',
+    ## string The Button size.
+    size = 'default'
+-%}
+{%- set label %}{% block content %}{% endblock %}{% endset -%}
+<twig:Button
+    as="button"
+    variant="{{ variant }}"
+    size="{{ size }}"
+    type="button"
+    data-controller="confirm-dialog-trigger"
+    data-action="click->confirm-dialog-trigger#open"
+    data-confirm-dialog-trigger-title-value="{{ title }}"
+    data-confirm-dialog-trigger-text-value="{{ text }}"
+    data-confirm-dialog-trigger-url-value="{{ url }}"
+    data-confirm-dialog-trigger-destructive-value="{{ variant == 'destructive' ? 'true' : 'false' }}"
+    aria-haspopup="dialog"
+    {{ ...attributes }}
+>{{ label|raw }}</twig:Button>
