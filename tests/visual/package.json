@@ -1,0 +1,11 @@
+{
+    "name": "sf-ui-toolkit-visual",
+    "private": true,
+    "description": "Visual and behavior tests of the docs examples in a real browser, one spec per recipe.",
+    "scripts": {
+        "test": "playwright test"
+    },
+    "devDependencies": {
+        "@playwright/test": "1.49.1"
+    }
+}

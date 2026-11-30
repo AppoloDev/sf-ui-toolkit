@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: unit-status
+  group: test-status
   cancel-in-progress: false
 
 jobs:

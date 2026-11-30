@@ -1,0 +1,155 @@
+name: Visual tests
+
+# Real-browser tests of the docs examples, one spec per recipe (tests/visual/<recipe>.spec.ts): behavior, then screenshots
+# compared with the references. The references and the result of every recipe live on the `test-status` branch
+# (visual/ and visual.json); the docs site shows the result in its sidebar and on the page of the component.
+#
+# - On a push to main: only the recipes that changed (and have a spec) run; a change of the docs site or of the test
+#   setup runs them all. A recipe without references fails until they are made.
+# - By hand: pick the recipes, and tick `update` to make or replace their references (after checking the look).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tests/visual/**'
+      - 'docs-site/**'
+      - '*/templates/**'
+      - '*/assets/**'
+      - '*/src/**'
+      - 'docs/*.md'
+      - '.github/workflows/visual.yml'
+  workflow_dispatch:
+    inputs:
+      recipes:
+        description: 'Recipes to test, separated by spaces (empty = every recipe that has a spec)'
+        required: false
+        default: ''
+      update:
+        description: 'Make or replace the references of these recipes'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: test-status
+  cancel-in-progress: false
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Which recipes
+        id: which
+        env:
+          INPUT: ${{ github.event.inputs.recipes }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          all=$(ls tests/visual/*.spec.ts 2>/dev/null | xargs -n1 basename | sed 's/\.spec\.ts$//' | tr '\n' ' ')
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            list="${INPUT:-$all}"
+          else
+            changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null || echo "docs-site/")
+            if echo "$changed" | grep -q -E '^(docs-site/|tests/visual/(helpers|playwright|package|status))|^\.github/workflows/visual\.yml'; then
+              list="$all"
+            else
+              list=""
+              for slug in $all; do
+                if echo "$changed" | grep -q -E "^($slug/|docs/$slug\.md|tests/visual/$slug\.spec\.ts)"; then list="$list $slug"; fi
+              done
+            fi
+          fi
+          list=$(echo $list)
+          echo "recipes=$list" >> "$GITHUB_OUTPUT"
+          echo "Recipes to test: ${list:-none}"
+
+      - uses: shivammathur/setup-php@v2
+        if: steps.which.outputs.recipes != ''
+        with:
+          php-version: '8.4'
+          tools: composer
+
+      - name: Build the docs site
+        if: steps.which.outputs.recipes != ''
+        run: |
+          bin/fetch-shadcn-kit.sh
+          composer install --no-interaction --prefer-dist
+          php bin/console app:build-docs
+        working-directory: docs-site
+
+      - uses: actions/setup-node@v4
+        if: steps.which.outputs.recipes != ''
+        with:
+          node-version: 22
+
+      - name: Install Playwright
+        if: steps.which.outputs.recipes != ''
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+        working-directory: tests/visual
+
+      - name: Get the references
+        if: steps.which.outputs.recipes != ''
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          remote="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$remote" test-status >/dev/null 2>&1; then
+            git clone --quiet --depth 1 --branch test-status "$remote" "$RUNNER_TEMP/status"
+          else
+            git init --quiet -b test-status "$RUNNER_TEMP/status"
+            git -C "$RUNNER_TEMP/status" remote add origin "$remote"
+          fi
+          mkdir -p "$RUNNER_TEMP/status/visual"
+
+      - name: Run the tests
+        id: run
+        if: steps.which.outputs.recipes != ''
+        working-directory: tests/visual
+        env:
+          VISUAL_SNAPSHOTS: ${{ runner.temp }}/status/visual
+          RECIPES: ${{ steps.which.outputs.recipes }}
+          UPDATE: ${{ github.event.inputs.update }}
+        run: |
+          files=""
+          for r in $RECIPES; do files="$files $r.spec.ts"; done
+          flags=""
+          [ "$UPDATE" = "true" ] && flags="--update-snapshots"
+          npx playwright test $files $flags
+        continue-on-error: true
+
+      - name: Build the status file
+        if: steps.which.outputs.recipes != ''
+        working-directory: tests/visual
+        run: node status.mjs results.json "$RUNNER_TEMP/status/visual.json" "$RUNNER_TEMP/visual.json" "${GITHUB_SHA::7}"
+
+      - name: Publish
+        if: steps.which.outputs.recipes != ''
+        run: |
+          cp "$RUNNER_TEMP/visual.json" "$RUNNER_TEMP/status/visual.json"
+          cd "$RUNNER_TEMP/status"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add visual.json visual
+          git diff --cached --quiet && exit 0
+          git commit --quiet -m "Visual tests status for ${GITHUB_SHA::7}"
+          git pull --quiet --rebase origin test-status 2>/dev/null || true
+          git push --quiet origin test-status
+
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.which.outputs.recipes != ''
+        with:
+          name: visual-results
+          path: tests/visual/test-results
+          if-no-files-found: ignore
+
+      - name: Fail when a test failed
+        if: steps.run.outcome == 'failure' && github.event.inputs.update != 'true'
+        run: exit 1

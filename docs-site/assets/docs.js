@@ -190,7 +190,9 @@ document.addEventListener('click', (event) => {
     // Test status: the CI publishes the result of the tests of each component to the `test-status` branch. The sidebar
     // and the page of a component show it; a component without test shows nothing. The detail mirrors the markup of the
     // TestResults component of this kit (test-results recipe), built here because the data arrives after the page.
-    const STATUS_URL = 'https://raw.githubusercontent.com/AppoloDev/sf-ui-toolkit/test-status/unit.json';
+    const STATUS_BASE = 'https://raw.githubusercontent.com/AppoloDev/sf-ui-toolkit/test-status/';
+    // One file per kind of test: unit tests of the controller (unit.json) and tests in a real browser (visual.json).
+    const STATUS_FILES = { 'unit.json': 'Unit', 'visual.json': 'Browser' };
     const SVG = 'http://www.w3.org/2000/svg';
     const ICONS = {
         passed: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
@@ -242,7 +244,7 @@ document.addEventListener('click', (event) => {
         );
         const when = data.updated ? new Date(data.updated).toLocaleString() : '';
         const ran = [data.commit, when].filter(Boolean).join(', ');
-        if (ran) line.append(element('span', 'ml-auto text-xs text-muted-foreground', `Unit tests, run on ${ran}`));
+        if (ran) line.append(element('span', 'ml-auto text-xs text-muted-foreground', `${recipe.kinds.join(' and ')} tests, last run on ${ran}`));
         const bar = element('div', 'flex h-1.5 overflow-hidden rounded-full bg-muted');
         bar.setAttribute('role', 'img');
         bar.setAttribute('aria-label', `${recipe.passed} passed, ${recipe.failed} failed`);
@@ -279,6 +281,25 @@ document.addEventListener('click', (event) => {
 
         return root;
     };
+    // Puts the files together: the tests of each recipe get the kind of test in front of their suite, the counts add up.
+    const merge = (files) => {
+        const merged = { updated: '', commit: '', recipes: {} };
+        Object.entries(files).forEach(([file, data]) => {
+            if (!data) return;
+            if (data.updated > merged.updated) Object.assign(merged, { updated: data.updated, commit: data.commit });
+            Object.entries(data.recipes).forEach(([slug, recipe]) => {
+                const entry = (merged.recipes[slug] ??= { tests: [], passed: 0, failed: 0, total: 0, kinds: [] });
+                entry.kinds.push(STATUS_FILES[file]);
+                entry.tests.push(...recipe.tests.map((test) => ({ ...test, suite: `${STATUS_FILES[file]} · ${test.suite || 'Tests'}` })));
+                entry.passed += recipe.passed;
+                entry.failed += recipe.failed;
+                entry.total += recipe.total;
+            });
+        });
+        Object.values(merged.recipes).forEach((entry) => { entry.status = entry.failed ? 'failed' : 'passed'; });
+
+        return merged;
+    };
     const paintStatus = (data) => {
         document.querySelectorAll('[data-test-status]').forEach((node) => {
             const recipe = data.recipes[node.dataset.testStatus];
@@ -298,6 +319,7 @@ document.addEventListener('click', (event) => {
         }
     };
     if (document.querySelector('[data-test-status], [data-test-details]')) {
-        fetch(STATUS_URL, { cache: 'no-cache' }).then((response) => (response.ok ? response.json() : null)).then((data) => data && paintStatus(data)).catch(() => {});
+        Promise.all(Object.keys(STATUS_FILES).map((file) => fetch(STATUS_BASE + file, { cache: 'no-cache' }).then((response) => (response.ok ? response.json() : null)).catch(() => null)))
+            .then((results) => paintStatus(merge(Object.fromEntries(Object.keys(STATUS_FILES).map((file, index) => [file, results[index]])))));
     }
 })();
