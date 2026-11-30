@@ -149,7 +149,7 @@ The props of each component are listed in its documentation.
 | `icon-stack` | Layered isometric tile that holds an icon, for empty states and feature highlights. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/icon-stack.html) |
 | `icon-tile` | Square or circular tile giving an icon a fixed size, radius and surface: outline, elevated or frame. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/icon-tile.html) |
 | `image-zoom` | An image that opens in a full-screen viewer on click: zoom in and out, move around, Escape to close, and previous and next buttons to browse a group of images. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/image-zoom.html) |
-| `qr-code` | Draws a QR code in the browser from a text or a URL, as an SVG that follows the theme colors, with error correction levels, a logo slot, live updates and an optional download button. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/qr-code.html) |
+| `qr-code` | Draws a QR code on the server from a text or a URL, as an inline SVG that follows the theme colors, with error correction levels, a logo slot and an optional download link. No JavaScript. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/qr-code.html) |
 
 ### Effects and animation
 

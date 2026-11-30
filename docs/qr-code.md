@@ -1,14 +1,13 @@
 # QR Code
 
-> Draws a QR code in the browser from a text or a URL, as an SVG that follows the theme colors, with error correction levels, a logo slot, live updates and an optional download button.
+> Draws a QR code on the server from a text or a URL, as an inline SVG that follows the theme colors, with error correction levels, a logo slot and an optional download link. No JavaScript.
 <!-- category: Media -->
 
 ## Installation
 
-- input (only for the live example)
 - card and badge (only for the label example)
 
-The recipe needs the `qrcode` package: `php bin/console importmap:require qrcode`.
+The recipe needs the `bacon/bacon-qr-code` package (`composer require bacon/bacon-qr-code`, added by the recipe) and copies `src/Twig/QrCodeExtension.php` to your application, where Symfony registers it as a Twig extension. It needs the `xmlwriter` PHP extension, which is enabled by default.
 
 ## Usage
 
@@ -16,7 +15,7 @@ The recipe needs the `qrcode` package: `php bin/console importmap:require qrcode
 <twig:QrCode value="https://symfony.com/ux" label="QR code of the Symfony UX page" />
 ```
 
-The code is drawn in the browser with the `qrcode` package, loaded when the first code is shown. To draw it on the server instead, render the SVG in PHP with a library such as `endroid/qr-code` and print it in your template.
+The code is drawn on the server, as an inline SVG: no JavaScript, and it works in a page cached as HTML.
 
 ## Examples
 
@@ -104,24 +103,6 @@ The `logo` block sits over the middle of the code. Use level `H` so that the hid
 <twig:QrCode value="https://symfony.com/ux" downloadLabel="Download SVG" filename="symfony-ux.svg" label="QR code of the Symfony UX page" />
 ```
 
-### Live Value
-
-The code follows `data-qr-code-value-value`: here, what is typed in the field.
-
-<!-- height: 320 -->
-
-```twig
-<div class="grid max-w-xs gap-3">
-    <twig:Input id="qr-live" value="https://symfony.com" aria-label="Text to encode" />
-    <twig:QrCode id="qr-live-code" value="https://symfony.com" label="QR code of the text above" />
-</div>
-<script>
-    document.getElementById('qr-live').addEventListener('input', (event) => {
-        document.getElementById('qr-live-code').setAttribute('data-qr-code-value-value', event.target.value);
-    });
-</script>
-```
-
 ### Wi-Fi Network
 
 The text of a Wi-Fi code: phones offer to join the network.
@@ -169,33 +150,26 @@ A label for a piece of equipment, built with `Card` and `Badge`: the code carrie
 
 ### Too Long For The Level
 
-When the text does not fit the level, `qr-code:error` is fired and the code stays empty: lower the level or shorten the text.
+When the text does not fit the level, the code is not drawn and `errorLabel` is shown instead: lower the level or shorten the text.
 
 <!-- height: 200 -->
 
 ```twig
-<div class="grid gap-2">
-    <twig:QrCode id="qr-error" level="H" value="" label="QR code" />
-    <p class="text-sm text-muted-foreground" id="qr-error-text">
-        Waiting…
-    </p>
-</div>
-<script>
-    const code = document.getElementById('qr-error');
-    code.addEventListener('qr-code:error', () => document.getElementById('qr-error-text').textContent = 'The text is too long for level H.');
-    code.setAttribute('data-qr-code-value-value', 'x'.repeat(5000));
-</script>
+<twig:QrCode level="H" :value="range(1, 3000)|join('')" errorLabel="The text is too long for level H." label="QR code" />
 ```
 
 ## Accessibility
 
 - The code is an image (`role="img"`) with an accessible name (`label`). Say what the code leads to: a screen reader user cannot scan it, so also give the text or the link next to it.
 - The default colors follow the theme. Scanners expect dark modules on a light background: if a scan fails in the dark theme, set `foreground` and `background`.
-- The download button is a real button with its text (`downloadLabel`).
+- The download is a real link with its text (`downloadLabel`).
+- The error text (`errorLabel`) is announced with `role="alert"`.
 
 ## Extending
 
-The controller dispatches `qr-code:render` with the SVG text in `detail.svg` when a code is drawn, and `qr-code:error` when the value cannot be encoded. Change `data-qr-code-value-value` (or `data-qr-code-level-value`) to redraw it.
+The code is drawn by the Twig functions of `src/Twig/QrCodeExtension.php`, copied to your application by the recipe: `qr_code_svg(value, level, margin)` returns the SVG, `qr_code_data_uri(value, level, margin, foreground, background)` a `data:` URI of the same code with real colors. Use them directly to put a code in an email or a PDF, or change the extension to restyle the modules (rounded dots, colored eyes) with the renderer options of bacon/bacon-qr-code.
+
+The code is drawn when the page is rendered: it does not change while the page is open. To follow a value typed by the user, render the component in a Live Component or in a Turbo frame.
 
 ## API
 
@@ -210,8 +184,9 @@ The controller dispatches `qr-code:render` with the SVG text in `detail.svg` whe
 | `label` | string | `QR code` | The accessible name of the code. |
 | `foreground` | string or null | `null` | The color of the modules. Without it, the text color of the theme. |
 | `background` | string or null | `null` | The color of the background. Without it, the background color of the theme. |
-| `downloadLabel` | string or null | `null` | The text of a button that downloads the SVG. Without it, no button. |
+| `downloadLabel` | string or null | `null` | The text of a link that downloads the SVG. Without it, no link. |
 | `filename` | string | `qr-code.svg` | The name of the downloaded file. |
+| `errorLabel` | string | `This text is too long for this level.` | The text shown instead of the code when the value does not fit the level. |
 
 | Block | Description |
 | --- | --- |

@@ -8,6 +8,7 @@ services:
         exclude:
             - '../src/Kernel.php'
 
-    # The `highlight` filter comes from the code-highlight recipe, loaded as an application that installed it would.
+    # The Twig extensions of the recipes (the `highlight` filter of code-highlight, the functions of qr-code), loaded as an
+    # application that installed them would.
     App\Twig\:
-        resource: '../../code-highlight/src/Twig/'
+        resource: '../../{code-highlight,qr-code}/src/Twig/'
