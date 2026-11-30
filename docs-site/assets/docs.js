@@ -188,8 +188,17 @@ document.addEventListener('click', (event) => {
     addEventListener('load', () => { land(); setTimeout(land, 500); setTimeout(land, 1500); });
     addEventListener('hashchange', land);
     // Test status: the CI publishes the result of the tests of each component to the `test-status` branch. The sidebar
-    // and the page of a component show it; a component without test shows nothing.
+    // and the page of a component show it; a component without test shows nothing. The detail mirrors the markup of the
+    // TestResults component of this kit (test-results recipe), built here because the data arrives after the page.
     const STATUS_URL = 'https://raw.githubusercontent.com/AppoloDev/sf-ui-toolkit/test-status/unit.json';
+    const SVG = 'http://www.w3.org/2000/svg';
+    const ICONS = {
+        passed: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+        failed: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
+        skipped: '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/>',
+        chevron: '<path d="m9 18 6-6-6-6"/>',
+    };
+    const TONES = { passed: 'text-green-600 dark:text-green-400', failed: 'text-destructive', skipped: 'text-muted-foreground' };
     const element = (tag, className, text) => {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -197,50 +206,93 @@ document.addEventListener('click', (event) => {
 
         return node;
     };
-    const icon = (status) => ('passed' === status ? '✅' : '❌');
+    const svg = (name, className) => {
+        const node = document.createElementNS(SVG, 'svg');
+        node.setAttribute('viewBox', '0 0 24 24');
+        node.setAttribute('fill', 'none');
+        node.setAttribute('stroke', 'currentColor');
+        node.setAttribute('stroke-width', '2');
+        node.setAttribute('stroke-linecap', 'round');
+        node.setAttribute('stroke-linejoin', 'round');
+        node.setAttribute('aria-hidden', 'true');
+        node.setAttribute('class', className);
+        node.innerHTML = ICONS[name];
+
+        return node;
+    };
+    const count = (status, number, label, tone) => {
+        const span = element('span', `inline-flex items-center gap-1 ${tone}`);
+        span.append(svg(status, 'size-4'), ` ${number} ${label}`);
+
+        return span;
+    };
+    const results = (recipe, data) => {
+        const root = element('section', 'overflow-hidden rounded-lg border bg-card text-sm text-card-foreground');
+        root.dataset.slot = 'test-results';
+        root.setAttribute('aria-label', 'Test results');
+        const header = element('header', 'grid gap-2 border-b p-3');
+        const line = element('div', 'flex flex-wrap items-center gap-x-4 gap-y-1');
+        const failed = recipe.failed > 0;
+        line.append(
+            element('h3', 'm-0 text-sm font-semibold', failed ? `❌ ${recipe.failed} of ${recipe.total} tests fail` : `✅ ${recipe.total} tests pass`),
+            count('passed', recipe.passed, 'passed', TONES.passed),
+            count('failed', recipe.failed, 'failed', failed ? TONES.failed : TONES.skipped),
+        );
+        const when = data.updated ? new Date(data.updated).toLocaleString() : '';
+        const ran = [data.commit, when].filter(Boolean).join(', ');
+        if (ran) line.append(element('span', 'ml-auto text-xs text-muted-foreground', `Unit tests, run on ${ran}`));
+        const bar = element('div', 'flex h-1.5 overflow-hidden rounded-full bg-muted');
+        bar.setAttribute('role', 'img');
+        bar.setAttribute('aria-label', `${recipe.passed} passed, ${recipe.failed} failed`);
+        const part = (className, share) => { const span = element('span', className); span.style.width = `${share * 100}%`; return span; };
+        bar.append(part('bg-green-500', recipe.passed / recipe.total), part('bg-destructive', recipe.failed / recipe.total));
+        header.append(line, bar);
+        root.append(header);
+
+        const suites = new Map();
+        recipe.tests.forEach((test) => suites.set(test.suite, [...(suites.get(test.suite) ?? []), test]));
+        suites.forEach((tests, name) => {
+            const suiteFailed = tests.filter((test) => 'failed' === test.status).length;
+            const group = element('details', 'group border-b last:border-b-0');
+            group.open = suiteFailed > 0;
+            const summary = element('summary', 'flex cursor-pointer list-none items-center gap-2 px-3 py-2 outline-none hover:bg-accent/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden');
+            summary.append(
+                svg('chevron', 'size-4 shrink-0 transition-transform group-open:rotate-90'),
+                svg(suiteFailed ? 'failed' : 'passed', `size-4 shrink-0 ${suiteFailed ? TONES.failed : TONES.passed}`),
+                element('span', 'min-w-0 flex-1 truncate font-medium', name || 'Tests'),
+                element('span', 'text-xs text-muted-foreground', String(tests.length)),
+            );
+            const list = element('ul', 'm-0 list-none p-0 pb-1');
+            tests.forEach((test) => {
+                const item = element('li', 'px-3 py-1 pl-9');
+                const row = element('div', 'flex items-center gap-2');
+                row.append(svg(test.status, `size-3.5 shrink-0 ${TONES[test.status]}`), element('span', 'min-w-0 flex-1 truncate', test.name));
+                item.append(row);
+                if (test.error) item.append(element('pre', 'mt-1 overflow-x-auto whitespace-pre-wrap rounded-md bg-destructive/5 p-2 font-mono text-xs text-destructive', test.error));
+                list.append(item);
+            });
+            group.append(summary, list);
+            root.append(group);
+        });
+
+        return root;
+    };
     const paintStatus = (data) => {
         document.querySelectorAll('[data-test-status]').forEach((node) => {
             const recipe = data.recipes[node.dataset.testStatus];
             if (!recipe) return;
-            node.textContent = icon(recipe.status);
+            node.textContent = 'passed' === recipe.status ? '✅' : '❌';
             node.title = 'failed' === recipe.status ? `${recipe.failed} of ${recipe.total} tests fail` : `${recipe.total} tests pass`;
-        });
-        document.querySelectorAll('[data-test-badge]').forEach((node) => {
-            const recipe = data.recipes[node.dataset.testBadge];
-            if (!recipe) return;
-            node.textContent = 'failed' === recipe.status ? `❌ ${recipe.failed} of ${recipe.total} tests fail` : `✅ ${recipe.total} tests pass`;
-            node.className = 'rounded-full border px-2.5 py-0.5 text-sm font-medium ' + ('failed' === recipe.status ? 'border-destructive/40 text-destructive' : 'border-border text-muted-foreground');
         });
         document.querySelectorAll('[data-test-details]').forEach((section) => {
             const recipe = data.recipes[section.dataset.testDetails];
             if (!recipe) return;
-            const when = data.updated ? new Date(data.updated).toLocaleString() : '';
-            section.replaceChildren(
-                element('h2', 'mt-6 text-xl font-semibold', 'Tests'),
-                element('p', 'mt-2 text-sm text-muted-foreground', `${icon(recipe.status)} ${recipe.passed} passed, ${recipe.failed} failed. Unit tests of the controller, run by the CI${data.commit ? ` on ${data.commit}` : ''}${when ? `, ${when}` : ''}.`),
-            );
-            const suites = new Map();
-            recipe.tests.forEach((test) => suites.set(test.suite, [...(suites.get(test.suite) ?? []), test]));
-            suites.forEach((tests, suite) => {
-                const failed = tests.some((test) => 'failed' === test.status);
-                const group = element('details', 'mt-3 rounded-lg border border-border');
-                if (failed) group.open = true;
-                group.append(element('summary', 'cursor-pointer px-3 py-2 text-sm font-medium', `${failed ? '❌' : '✅'} ${suite || 'Tests'} (${tests.length})`));
-                const list = element('ul', 'space-y-1.5 border-t border-border px-3 py-2 text-sm');
-                tests.forEach((test) => {
-                    const item = element('li', '', `${icon(test.status)} ${test.name}`);
-                    if (test.error) item.append(element('pre', 'mt-1 overflow-x-auto rounded-md bg-muted p-2 text-xs text-destructive', test.error));
-                    list.append(item);
-                });
-                group.append(list);
-                section.append(group);
-            });
+            section.replaceChildren(element('h2', 'mt-6 mb-3 text-xl font-semibold', 'Tests'), results(recipe, data));
             section.hidden = false;
         });
-        // The link of the badge opens the section, and a link to /#tests lands on it once it exists.
         if ('#tests' === location.hash) document.getElementById('tests')?.scrollIntoView({ block: 'start' });
     };
-    if (document.querySelector('[data-test-status], [data-test-badge], [data-test-details]')) {
+    if (document.querySelector('[data-test-status], [data-test-details]')) {
         fetch(STATUS_URL, { cache: 'no-cache' }).then((response) => (response.ok ? response.json() : null)).then((data) => data && paintStatus(data)).catch(() => {});
     }
 })();

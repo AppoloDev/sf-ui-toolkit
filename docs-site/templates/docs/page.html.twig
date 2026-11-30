@@ -9,7 +9,7 @@
         <span class="text-foreground">{{ page.title }}</span>
     </nav>
 
-    <h1 class="flex items-center gap-3 text-3xl font-bold tracking-tight">{{ page.title }}<a href="#tests" data-test-badge="{{ page.slug }}" class="text-base font-normal empty:hidden"></a></h1>
+    <h1 class="text-3xl font-bold tracking-tight">{{ page.title }}</h1>
     <p class="mt-2 text-muted-foreground">{{ page.description_html|raw }}</p>
 
     {# Filled from the test status published by the CI (see docs.js); stays hidden when the component has no test. #}
