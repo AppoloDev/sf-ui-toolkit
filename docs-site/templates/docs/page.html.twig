@@ -15,6 +15,22 @@
     {# Filled from the test status published by the CI (see docs.js); stays hidden when the component has no test. #}
     <section id="tests" data-test-details="{{ page.slug }}" class="scroll-mt-20" hidden></section>
 
+    {% if page.dependencies|default([]) %}
+        <section id="dependencies" class="mt-6 scroll-mt-20">
+            <h2 class="mb-3 text-xl font-semibold">Dependencies</h2>
+            <ul class="grid gap-1.5 text-sm">
+                {% for dependency in page.dependencies %}
+                    <li class="flex flex-wrap items-center gap-2">
+                        {% if dependency.type == 'npm' %}<twig:ux:icon name="devicon:javascript" class="size-4" />{% elseif dependency.type == 'composer' %}<twig:ux:icon name="devicon:php" class="size-4" />{% else %}<twig:ux:icon name="lucide:puzzle" class="size-4 text-muted-foreground" />{% endif %}
+                        <a href="{{ dependency.url }}" class="font-medium underline-offset-4 hover:underline" {% if dependency.type != 'recipe' %}target="_blank" rel="noopener"{% endif %}>{{ dependency.name }}</a>
+                        {% if dependency.version %}<span class="text-muted-foreground">{{ dependency.version }}</span>{% endif %}
+                        <span class="text-xs text-muted-foreground">{{ {npm: 'npm package', composer: 'Composer package', recipe: 'Recipe of this kit'}[dependency.type] }}{% if dependency.type != 'recipe' %} · {{ 'github.com' in dependency.url ? 'GitHub' : (dependency.type == 'npm' ? 'npm' : 'Packagist') }}{% endif %}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
     {# Hero preview: the first example #}
     {% if page.examples|length > 0 %}
         <div class="mt-8">{% include 'docs/_example.html.twig' with {example: page.examples|first, id: page.slug ~ '-hero'} only %}</div>

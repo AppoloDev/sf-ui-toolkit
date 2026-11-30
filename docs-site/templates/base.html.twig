@@ -43,7 +43,7 @@
                         </summary>
                         <div class="mt-0.5 mb-2 grid gap-0.5">
                             {% for slug, item in items %}
-                                <a href="{{ slug }}.html" class="{{ linkClass }}{{ slug == here ? activeClass : '' }}" {% if slug == here %}aria-current="page"{% endif %}><span class="truncate">{{ item.title }}</span><span data-test-status="{{ slug }}" class="shrink-0 text-xs empty:hidden"></span></a>
+                                <a href="{{ slug }}.html" class="{{ linkClass }}{{ slug == here ? activeClass : '' }}" {% if slug == here %}aria-current="page"{% endif %}><span class="truncate">{{ item.title }}</span><span class="flex shrink-0 items-center gap-1.5">{% if item.uses_js|default(false) %}<span title="Uses a JavaScript library"><twig:ux:icon name="devicon:javascript" class="size-3.5" /></span>{% endif %}{% if item.uses_php|default(false) %}<span title="Uses a Composer package"><twig:ux:icon name="devicon:php" class="size-3.5" /></span>{% endif %}<span data-test-status="{{ slug }}" class="text-xs empty:hidden"></span></span></a>
                             {% endfor %}
                         </div>
                     </details>

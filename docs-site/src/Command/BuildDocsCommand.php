@@ -8,6 +8,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 use Twig\Environment;
 
 /**
@@ -23,8 +24,18 @@ final class BuildDocsCommand extends Command
     /** The groups of the components, in the order shown in the sidebar and in the list. */
     private const CATEGORIES = ['Text and number inputs', 'Selection and pickers', 'Interactive controls', 'Date and time', 'Buttons and actions', 'Navigation', 'Feedback and status', 'Data and lists', 'Media', 'Effects and animation', 'Layout', 'Chat and AI', 'Developer tools'];
 
+    /**
+     * The Composer packages that nearly every recipe needs (the Toolkit itself, Twig, icons): they are not worth a
+     * pictogram or a line in the dependencies of a page, only the other libraries are.
+     */
+    private const BASELINE_COMPOSER = ['twig/extra-bundle', 'twig/html-extra', 'symfony/ux-twig-component', 'tales-from-a-dev/twig-tailwind-extra', 'symfony/ux-icons'];
+
+    /** @var array<string, string> repository link per package, so a package is looked up once per build */
+    private array $repositories = [];
+
     public function __construct(
         private readonly Environment $twig,
+        private readonly HttpClientInterface $http,
         #[Autowire('%kernel.project_dir%')]
         private readonly string $projectDir,
     ) {
@@ -66,6 +77,9 @@ final class BuildDocsCommand extends Command
             $recipe = json_decode((string) @file_get_contents($root.'/'.$slug.'/manifest.json'), true) ?: [];
             $page['kind'] = 'block' === ($recipe['type'] ?? null) ? 'block' : 'component';
             $page['install'] = $this->install($root, $slug);
+            $page['dependencies'] = $this->dependencies($recipe);
+            $page['uses_js'] = [] !== array_filter($page['dependencies'], static fn (array $dependency): bool => 'npm' === $dependency['type']);
+            $page['uses_php'] = [] !== array_filter($page['dependencies'], static fn (array $dependency): bool => 'composer' === $dependency['type']);
             $pages[$slug] = $page;
         }
         ksort($pages);
@@ -293,6 +307,68 @@ final class BuildDocsCommand extends Command
         $page['description_html'] = $this->inline($page['description']);
 
         return $page;
+    }
+
+    /**
+     * The libraries a recipe depends on, besides the baseline: Composer packages and npm packages with a link to their
+     * repository, and the other recipes of this kit.
+     *
+     * @param array<string, mixed> $recipe the manifest of the recipe
+     *
+     * @return list<array{type: string, name: string, version: string, url: string}>
+     */
+    private function dependencies(array $recipe): array
+    {
+        $dependencies = [];
+        foreach ($recipe['dependencies']['composer'] ?? [] as $entry) {
+            [$name, $version] = array_pad(explode(':', $entry, 2), 2, '');
+            if (!in_array($name, self::BASELINE_COMPOSER, true)) {
+                $dependencies[] = ['type' => 'composer', 'name' => $name, 'version' => $version, 'url' => $this->repository('composer', $name, $version)];
+            }
+        }
+        foreach ($recipe['dependencies']['npm'] ?? [] as $entry) {
+            $at = strrpos($entry, '@');
+            [$name, $version] = (false === $at || 0 === $at) ? [$entry, ''] : [substr($entry, 0, $at), substr($entry, $at + 1)];
+            $dependencies[] = ['type' => 'npm', 'name' => $name, 'version' => $version, 'url' => $this->repository('npm', $name, $version)];
+        }
+        foreach ($recipe['dependencies']['recipe'] ?? [] as $name) {
+            $dependencies[] = ['type' => 'recipe', 'name' => $name, 'version' => '', 'url' => $name.'.html'];
+        }
+
+        return $dependencies;
+    }
+
+    /**
+     * The GitHub page of a package, asked to its registry (Packagist, npm); when the registry does not answer or the
+     * package is not on GitHub, the page of the package on the registry.
+     */
+    private function repository(string $type, string $name, string $version): string
+    {
+        $key = $type.':'.$name.'@'.$version;
+        if (isset($this->repositories[$key])) {
+            return $this->repositories[$key];
+        }
+        $fallback = 'npm' === $type ? 'https://www.npmjs.com/package/'.$name : 'https://packagist.org/packages/'.$name;
+        $url = $fallback;
+        try {
+            if ('npm' === $type) {
+                $data = $this->http->request('GET', 'https://registry.npmjs.org/'.$name.('' !== $version ? '/'.$version : ''), ['timeout' => 10])->toArray();
+                $repository = $data['repository'] ?? null;
+                $found = is_array($repository) ? ($repository['url'] ?? '') : (string) $repository;
+                $directory = is_array($repository) ? ($repository['directory'] ?? '') : '';
+            } else {
+                $data = $this->http->request('GET', 'https://repo.packagist.org/p2/'.$name.'.json', ['timeout' => 10])->toArray();
+                $found = $data['packages'][$name][0]['source']['url'] ?? '';
+                $directory = '';
+            }
+            if (preg_match('#github\.com[:/]([^/]+/[^/.]+?)(?:\.git)?$#', (string) $found, $match)) {
+                $url = 'https://github.com/'.$match[1].('' !== $directory ? '/tree/HEAD/'.$directory : '');
+            }
+        } catch (\Throwable) {
+            // Offline or unknown package: the registry page is a fine link.
+        }
+
+        return $this->repositories[$key] = $url;
     }
 
     /**
