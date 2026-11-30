@@ -8,7 +8,7 @@ services:
         exclude:
             - '../src/Kernel.php'
 
-    # The Twig extensions of the recipes (the `highlight` filter of code-highlight, the functions of qr-code), loaded as an
-    # application that installed them would.
-    App\Twig\:
-        resource: '../../*/src/Twig/'
+    # The Twig extensions of the recipes (the `highlight` filter of code-highlight, the functions of qr-code), registered
+    # one by one as an application that installed them would get them (a glob would break the namespace mapping).
+    App\Twig\HighlightExtension: ~
+    App\Twig\QrCodeExtension: ~
