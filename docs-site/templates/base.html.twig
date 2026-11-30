@@ -31,12 +31,22 @@
                     <a href="{{ href }}.html" class="{{ linkClass }}{{ href == here ? activeClass : '' }}" {% if href == here %}aria-current="page"{% endif %}>{{ label }}</a>
                 {% endfor %}
             </twig:AppShell:PanelGroup>
-            <twig:AppShell:PanelGroup group="components" title="Components" :active="'components' == activeGroup" class="grid gap-0.5">
+            <twig:AppShell:PanelGroup group="components" :active="'components' == activeGroup" class="grid gap-1">
                 {% for category, items in categories %}
-                    <p class="mt-3 px-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground first:mt-0">{{ category }}</p>
-                    {% for slug, item in items %}
-                        <a href="{{ slug }}.html" class="{{ linkClass }}{{ slug == here ? activeClass : '' }}" {% if slug == here %}aria-current="page"{% endif %}>{{ item.title }}</a>
-                    {% endfor %}
+                    <details class="group/category" {% if here == 'components' or items[here] is defined %}open{% endif %}>
+                        <summary class="flex cursor-pointer list-none items-center justify-between rounded-md px-2 py-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                            <span>{{ category }}</span>
+                            <span class="flex items-center gap-1.5">
+                                <span class="font-normal normal-case tabular-nums">{{ items|length }}</span>
+                                <twig:ux:icon name="lucide:chevron-right" class="size-3.5 transition-transform group-open/category:rotate-90" />
+                            </span>
+                        </summary>
+                        <div class="mt-0.5 mb-2 grid gap-0.5">
+                            {% for slug, item in items %}
+                                <a href="{{ slug }}.html" class="{{ linkClass }}{{ slug == here ? activeClass : '' }}" {% if slug == here %}aria-current="page"{% endif %}>{{ item.title }}</a>
+                            {% endfor %}
+                        </div>
+                    </details>
                 {% endfor %}
             </twig:AppShell:PanelGroup>
             <twig:AppShell:PanelGroup group="blocks" title="Blocks" :active="'blocks' == activeGroup" class="grid gap-0.5">
