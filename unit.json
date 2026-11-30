@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-30T19:51:59.335Z",
- "commit": "f9f25dd",
+ "updated": "2026-11-30T20:34:56.996Z",
+ "commit": "4a2b7c3",
  "recipes": {
   "cascader": {
    "status": "passed",
-   "passed": 36,
+   "passed": 37,
    "failed": 0,
-   "total": 36,
+   "total": 37,
    "tests": [
     {
      "suite": "reading the markup",
@@ -221,6 +221,12 @@
     {
      "suite": "lazy branches",
      "name": "asks for the children through cascader:load and shows them",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "pointing at a branch",
+     "name": "does not redraw the columns when its children are already shown",
      "status": "passed",
      "error": null
     }
