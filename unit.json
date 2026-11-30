@@ -1,0 +1,188 @@
+{
+ "updated": "2026-11-30T19:19:32.316Z",
+ "commit": "7156262",
+ "recipes": {
+  "cascader": {
+   "status": "failed",
+   "passed": 28,
+   "failed": 1,
+   "total": 29,
+   "tests": [
+    {
+     "suite": "reading the markup",
+     "name": "builds the tree from the nested list, with labels, disabled and lazy flags",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "reading the markup",
+     "name": "builds the tree from a flat list of items with a parent",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "initial value",
+     "name": "shows the path of the chosen value and writes the hidden input",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "initial value",
+     "name": "shows the placeholder when nothing is chosen",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "initial value",
+     "name": "ignores a value that is not in the tree",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "initial value",
+     "name": "marks the validity field so a required cascader can be validated",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "columns",
+     "name": "lists the first level, then opens the children of the clicked branch",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "columns",
+     "name": "chooses a leaf, writes the input and fires cascader:change",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "columns",
+     "name": "does not choose a branch when selectable is leaf",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "columns",
+     "name": "does not choose a disabled leaf",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "selectable any",
+     "name": "chooses the branch on click",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "selectable any",
+     "name": "lets a tap open a selectable branch in drill-down mode",
+     "status": "failed",
+     "error": "AssertionError: expected [ 'news', 'sport', 'misc' ] to deeply equal [ 'football', 'tennis', 'golf' ]\n    at /home/runner/work/sf-ui-toolkit/sf-ui-toolkit/tests/unit/cascader.test.js:170:24\n    at file:///home/runner/work/sf-ui-toolkit/sf-ui-toolkit/tests/unit/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+    },
+    {
+     "suite": "drill-down",
+     "name": "shows one level at a time, with a back button once inside",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "drill-down",
+     "name": "goes back to the parent level",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "multiple",
+     "name": "toggles values and writes one hidden input per value with a [] name",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "multiple",
+     "name": "stops adding values at max",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "multiple",
+     "name": "shows a count once several values are chosen",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "cascade",
+     "name": "chooses every enabled leaf of a branch, skipping the disabled ones",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "cascade",
+     "name": "shows a mixed state when only some leaves are chosen, and clears them on a second click",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "search",
+     "name": "lists the leaves whose path matches, as flat paths",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "search",
+     "name": "says so when nothing matches",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "set from outside",
+     "name": "follows a change of data-cascader-selected-value (controlled state)",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "set from outside",
+     "name": "can be found by the exact selector the docs use, even next to the popover controller",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "set from outside",
+     "name": "clear() empties the value and notifies",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "set from outside",
+     "name": "setValue() chooses the value of the action parameter and ignores unknown ones",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "keyboard",
+     "name": "opens a branch with the right arrow and goes back with the left arrow",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "keyboard",
+     "name": "chooses the focused leaf with Enter",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "keyboard",
+     "name": "moves down and up inside a level",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "lazy branches",
+     "name": "asks for the children through cascader:load and shows them",
+     "status": "passed",
+     "error": null
+    }
+   ]
+  }
+ }
+}
