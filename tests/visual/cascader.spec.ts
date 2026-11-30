@@ -38,12 +38,20 @@ for (const file of previews('cascader')) {
 // Rows are found by CSS: the popup is not always in the accessibility tree, so getByRole would not see it.
 const row = (page: Page, text: string) => page.locator(rows, { hasText: text }).first();
 
+// In columns, pointing at a branch opens it and redraws the columns, so the row under the pointer is replaced.
+// Point first, let the redraw happen, then click: the same order a person follows.
+async function click(page: Page, text: string) {
+    await row(page, text).hover();
+    await page.waitForTimeout(150);
+    await row(page, text).click();
+}
+
 test('columns: choosing through the columns shows the full path', async ({ page }, info) => {
     test.skip(info.project.name.startsWith('mobile'), 'drill-down on narrow screens');
     await show(page, 'cascader-1.html');
-    await row(page, 'Americas').click();
-    await row(page, 'United States').click();
-    await row(page, 'California').click();
+    await click(page, 'Americas');
+    await click(page, 'United States');
+    await click(page, 'California');
     const display = page.locator('[data-cascader-target=display]').first();
     await expect(display).toContainText('California');
     await expect(display).toContainText('Americas');
@@ -60,7 +68,7 @@ test('drill down: a tap on a branch shows its children', async ({ page }) => {
 test('selectable branches: a tap opens the branch, the "Select" row chooses it', async ({ page }) => {
     await show(page, 'cascader-5.html');
     // Columns (desktop) choose the branch with a click; drill-down (mobile) opens it and offers a row to choose it.
-    await row(page, 'Documents').click();
+    await click(page, 'Documents');
     const select = page.locator('[role=option][data-select=true]');
     if (await select.count()) await select.click();
     await expect(page.locator('[data-cascader-target=display]').first()).toContainText('Documents');
