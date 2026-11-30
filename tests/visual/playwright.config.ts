@@ -12,7 +12,7 @@ export default defineConfig({
     testMatch: '*.spec.ts',
     fullyParallel: true,
     timeout: 60_000,
-    workers: 2,
+    workers: 4,
     retries: 1,
     reporter: [['line'], ['json', { outputFile: 'results.json' }]],
     snapshotPathTemplate: `${process.env.VISUAL_SNAPSHOTS ?? resolve('__snapshots__')}/{testFileName}/{projectName}/{arg}{ext}`,
