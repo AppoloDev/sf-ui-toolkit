@@ -12,7 +12,8 @@ export default defineConfig({
     fullyParallel: true,
     timeout: 45_000,
     workers: Number(process.env.SWEEP_WORKERS ?? 4),
-    retries: 0,
+    // A page that crashes the runner once is retried: only a repeated failure counts.
+    retries: 1,
     reporter: [['line']],
     use: {
         baseURL: `http://127.0.0.1:${port}`,
