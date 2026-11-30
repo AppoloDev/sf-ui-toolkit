@@ -54,7 +54,7 @@ A recipe that needs a JavaScript package lists it, pinned, in `dependencies.npm`
 cd tests/unit && npm install && npm test
 ```
 
-When a behavior problem is found by hand, write the test first. A known problem that is not fixed yet is written with `it.fails(...)`: it passes while the problem exists and turns red when it is fixed, which is the signal to remove `.fails`.
+When a behavior problem is found by hand, write the test of the wanted behavior first: it fails until the controller is fixed, and stays as the guard against its return.
 
 ## Browser sweep
 

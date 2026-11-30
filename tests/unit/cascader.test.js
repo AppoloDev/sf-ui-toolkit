@@ -157,10 +157,10 @@ describe('selectable any', () => {
         expect([...controller.chosen]).toEqual(['sport']);
     });
 
-    // Known problem found in the visual review: with columns on a narrow screen the mode falls back to drill-down,
-    // where hover and the right arrow do not exist, so a branch that can be chosen can no longer be opened by a tap.
-    // `it.fails` passes while the problem exists and turns red once it is fixed: then remove `.fails`.
-    it.fails('lets a tap open a selectable branch in drill-down mode', async () => {
+    // Found in the visual review: with columns on a narrow screen the mode falls back to drill-down, where hover and
+    // the right arrow do not exist, so a branch that can be chosen can no longer be opened by a tap. This is the
+    // wanted behavior, so the test fails until the controller is fixed.
+    it('lets a tap open a selectable branch in drill-down mode', async () => {
         const { controller } = await mount({ inline: false, attrs: { selectable: 'any' } }, { narrow: true });
         controller.render();
 
