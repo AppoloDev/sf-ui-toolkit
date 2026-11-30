@@ -11,4 +11,4 @@ services:
     # The Twig extensions of the recipes (the `highlight` filter of code-highlight, the functions of qr-code), loaded as an
     # application that installed them would.
     App\Twig\:
-        resource: '../../{code-highlight,qr-code}/src/Twig/'
+        resource: '../../*/src/Twig/'
