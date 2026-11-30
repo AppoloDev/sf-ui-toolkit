@@ -1,7 +1,7 @@
 # Value Sync
 
 > Mirrors the value of a slider or a field into texts, an emoji, a progress bar, a bubble that follows the thumb and a number field, while it changes; buttons can step, set or reset it.
-<!-- category: Form fields -->
+<!-- category: Text and number inputs -->
 
 ## Installation
 

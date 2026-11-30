@@ -7,7 +7,7 @@ Components go in the table of their category (the `<!-- category: ... -->` comme
 """
 import argparse, re, subprocess
 
-CATEGORIES = ['Form fields', 'Date and time', 'Buttons and actions', 'Navigation', 'Feedback and status', 'Data and lists', 'Media and effects', 'Layout', 'Chat and AI', 'Developer tools']
+CATEGORIES = ['Text and number inputs', 'Selection and pickers', 'Interactive controls', 'Date and time', 'Buttons and actions', 'Navigation', 'Feedback and status', 'Data and lists', 'Media', 'Effects and animation', 'Layout', 'Chat and AI', 'Developer tools']
 
 parser = argparse.ArgumentParser()
 parser.add_argument('slug')

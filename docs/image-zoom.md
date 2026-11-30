@@ -1,7 +1,7 @@
 # Image Zoom
 
 > An image that opens in a full-screen viewer on click: zoom in and out, move around, Escape to close, and previous and next buttons to browse a group of images.
-<!-- category: Media and effects -->
+<!-- category: Media -->
 
 ## Usage
 

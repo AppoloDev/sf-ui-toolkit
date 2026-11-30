@@ -1,7 +1,7 @@
 # Float Label
 
 > Label that sits inside a field and floats to the top on focus or when the field has a value, in four styles: over, in, on and ifta.
-<!-- category: Form fields -->
+<!-- category: Text and number inputs -->
 
 ## Installation
 

@@ -1,7 +1,7 @@
 # Password Strength
 
 > A strength meter for the password typed in a field, with an optional list of the requirements it meets.
-<!-- category: Form fields -->
+<!-- category: Text and number inputs -->
 
 ## Installation
 

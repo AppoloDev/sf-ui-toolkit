@@ -38,31 +38,40 @@ The props of each component are listed in its documentation.
 
 ## Components
 
-### Form fields
+### Text and number inputs
 
 | Component | Description | Docs |
 |---|---|---|
-| `cascader` | Pick a value in a hierarchy through columns or one level at a time, with search, single or multiple choice. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/cascader.html) |
 | `char-counter` | Shows how many characters an input or a textarea holds, against an optional limit, with a warning near the limit and a spoken update. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/char-counter.html) |
-| `checkbox-tree` | Checkboxes arranged in a tree: a parent checkbox checks and unchecks its children, and shows a mixed state when only some of them are checked. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/checkbox-tree.html) |
 | `clearable` | Wraps a field (input, textarea or Select) and shows a clear button while it holds a value; clearing empties the field, fires input and change and refocuses it. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/clearable.html) |
-| `color-picker` | Color field with a popover: saturation/brightness area, hue and opacity sliders, typed CSS colors, swatches and eye dropper. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/color-picker.html) |
-| `emoji-picker` | Searchable emoji grid in a popover or inline, with categories, skin tones and recents. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/emoji-picker.html) |
 | `float-label` | Label that sits inside a field and floats to the top on focus or when the field has a value, in four styles: over, in, on and ifta. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/float-label.html) |
-| `form-actions` | The action bar at the bottom of a form: a dashed rule, submit and reset buttons tied to the form by id, and a slot for an action on the other side such as a delete. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/form-actions.html) |
 | `inline-edit` | A text that turns into an input when clicked, and back to a text when saved or cancelled. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/inline-edit.html) |
 | `input-mask` | Wraps an input to force a format as the user types (phone, date, serial number, with optional parts), or to filter the characters it accepts (digits, letters, hexadecimal, a custom pattern). | [Documentation](https://appolodev.github.io/sf-ui-toolkit/input-mask.html) |
-| `knob` | A rotary input: drag around the ring, use the keyboard or the wheel, a value in the middle, min, max and step, and a hidden field for forms. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/knob.html) |
 | `number-field` | Numeric input with decrement and increment buttons, keyboard steps, press-and-hold repeat and min/max clamping. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/number-field.html) |
 | `password-strength` | A strength meter for the password typed in a field, with an optional list of the requirements it meets. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/password-strength.html) |
 | `password-toggle` | A button that shows or hides the password typed in an input, for use in an input group or next to any field. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/password-toggle.html) |
 | `phone-input` | International phone field with a searchable country selector and an E.164 value. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/phone-input.html) |
-| `pick-list` | Two lists to move items between: available on the left, chosen on the right, buttons to move the selection or everything, optional up and down buttons to order the chosen ones, and hidden inputs for a form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/pick-list.html) |
-| `rating` | Star rating: read-only display (partial stars) or input with radio buttons, half stars and hover preview. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/rating.html) |
 | `rich-text-editor` | Rich text field built on TipTap with a configurable toolbar, links and an HTML value for the form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/rich-text-editor.html) |
-| `signature-pad` | Handwritten signature captured with a mouse, a finger or a stylus, exported as PNG, JPEG, SVG or JSON. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/signature-pad.html) |
-| `tree-select` | A select whose options are a tree: a button that opens a popup with the Tree, one or several nodes chosen, hidden inputs for the form, and an optional search field. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/tree-select.html) |
 | `value-sync` | Mirrors the value of a slider or a field into texts, an emoji, a progress bar, a bubble that follows the thumb and a number field, while it changes; buttons can step, set or reset it. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/value-sync.html) |
+
+### Selection and pickers
+
+| Component | Description | Docs |
+|---|---|---|
+| `cascader` | Pick a value in a hierarchy through columns or one level at a time, with search, single or multiple choice. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/cascader.html) |
+| `checkbox-tree` | Checkboxes arranged in a tree: a parent checkbox checks and unchecks its children, and shows a mixed state when only some of them are checked. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/checkbox-tree.html) |
+| `color-picker` | Color field with a popover: saturation/brightness area, hue and opacity sliders, typed CSS colors, swatches and eye dropper. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/color-picker.html) |
+| `emoji-picker` | Searchable emoji grid in a popover or inline, with categories, skin tones and recents. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/emoji-picker.html) |
+| `pick-list` | Two lists to move items between: available on the left, chosen on the right, buttons to move the selection or everything, optional up and down buttons to order the chosen ones, and hidden inputs for a form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/pick-list.html) |
+| `tree-select` | A select whose options are a tree: a button that opens a popup with the Tree, one or several nodes chosen, hidden inputs for the form, and an optional search field. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/tree-select.html) |
+
+### Interactive controls
+
+| Component | Description | Docs |
+|---|---|---|
+| `knob` | A rotary input: drag around the ring, use the keyboard or the wheel, a value in the middle, min, max and step, and a hidden field for forms. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/knob.html) |
+| `rating` | Star rating: read-only display (partial stars) or input with radio buttons, half stars and hover preview. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/rating.html) |
+| `signature-pad` | Handwritten signature captured with a mouse, a finger or a stylus, exported as PNG, JPEG, SVG or JSON. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/signature-pad.html) |
 
 ### Date and time
 
@@ -82,6 +91,7 @@ The props of each component are listed in its documentation.
 | `button-feedback` | A button that shows a pending, a done and a failed state around an action: copying a text, or waiting for a request. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/button-feedback.html) |
 | `confirm-dialog` | A confirmation dialog shared by the whole page: a trigger button (or any element) fills its title and text, then confirming posts to a URL, with an optional CSRF token and a destructive style. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/confirm-dialog.html) |
 | `confirm-popup` | A confirmation popup anchored to the button that asks for it: a message, an accept and a reject button, events for both, and the option to submit a form on accept. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/confirm-popup.html) |
+| `form-actions` | The action bar at the bottom of a form: a dashed rule, submit and reset buttons tied to the form by id, and a slot for an action on the other side such as a delete. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/form-actions.html) |
 | `row-actions` | A menu of actions for a row, a card or a page, written as data: links, downloads, POST forms with a CSRF token and actions that ask for a confirmation first. Built on the official DropdownMenu. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/row-actions.html) |
 | `scroll-top` | A button that appears after the page (or a scrolling box) has been scrolled and brings it back to the top, with a smooth scroll that respects reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/scroll-top.html) |
 | `speed-dial` | A floating action button that fans out a few actions: direction up, down, left or right, icons with labels, closes on Escape or an outside click, and can be fixed to a corner of the page. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/speed-dial.html) |
@@ -120,8 +130,6 @@ The props of each component are listed in its documentation.
 | `contribution-graph` | A calendar heatmap like the contribution graph of a code host: one square per day over a year, intensity levels, month labels, a legend, and a tooltip text for every day. Twig and CSS only. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/contribution-graph.html) |
 | `file-type` | File icon with a colored extension label for documents, spreadsheets, images, archives and code, in four variants and six sizes. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/file-type.html) |
 | `filters` | Schema-driven filter bar: chips with operator and value editors, add and clear, state carried in the URL query. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/filters.html) |
-| `icon-stack` | Layered isometric tile that holds an icon, for empty states and feature highlights. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/icon-stack.html) |
-| `icon-tile` | Square or circular tile giving an icon a fixed size, radius and surface: outline, elevated or frame. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/icon-tile.html) |
 | `kanban` | Board of columns with draggable cards, moved by pointer or keyboard, with the board carried by the form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/kanban.html) |
 | `org-chart` | An organization chart drawn with nested nodes: connectors in CSS, cards with a title and a subtitle, custom card content, and no JavaScript. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/org-chart.html) |
 | `sortable` | Reorderable list or grid: drag and drop on a handle, full keyboard reordering, and the order submitted with the form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/sortable.html) |
@@ -130,7 +138,7 @@ The props of each component are listed in its documentation.
 | `tree` | Expandable hierarchy with WAI-ARIA tree keyboard navigation (arrows, Home/End, typeahead), selection and optional guide lines. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/tree.html) |
 | `virtual-scroller` | Scrolls very long lists (and grids) without slowing the page: only the rows in view are in the DOM, with horizontal and grid layouts, lazy loading by chunks and a placeholder while a chunk loads. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/virtual-scroller.html) |
 
-### Media and effects
+### Media
 
 | Component | Description | Docs |
 |---|---|---|
@@ -138,9 +146,16 @@ The props of each component are listed in its documentation.
 | `comparison` | Two images or panels on top of each other with a draggable divider to compare them, horizontal or vertical, with keyboard support. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/comparison.html) |
 | `credit-card` | A bank card illustration: number, holder, expiry and brand detected from the number, a flip to the back for the CVC, and optional live binding to the fields of a payment form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/credit-card.html) |
 | `device-frame` | Frames for screenshots and live previews: a phone (iOS or Android style), a tablet, a laptop and a browser window with an address bar. CSS only. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/device-frame.html) |
+| `icon-stack` | Layered isometric tile that holds an icon, for empty states and feature highlights. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/icon-stack.html) |
+| `icon-tile` | Square or circular tile giving an icon a fixed size, radius and surface: outline, elevated or frame. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/icon-tile.html) |
 | `image-zoom` | An image that opens in a full-screen viewer on click: zoom in and out, move around, Escape to close, and previous and next buttons to browse a group of images. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/image-zoom.html) |
-| `marquee` | Content that scrolls in a loop: logos, quotes, badges. Direction, speed, pause on hover, soft fading edges, vertical mode, and a still version for people who prefer reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/marquee.html) |
 | `qr-code` | Draws a QR code in the browser from a text or a URL, as an SVG that follows the theme colors, with error correction levels, a logo slot, live updates and an optional download button. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/qr-code.html) |
+
+### Effects and animation
+
+| Component | Description | Docs |
+|---|---|---|
+| `marquee` | Content that scrolls in a loop: logos, quotes, badges. Direction, speed, pause on hover, soft fading edges, vertical mode, and a still version for people who prefer reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/marquee.html) |
 | `reveal` | Reveals content as it scrolls into view: fade, slide or zoom, a delay for staggering, a one-time or repeating effect, and no animation at all for people who prefer reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/reveal.html) |
 | `ripple` | Two ripple effects: concentric rings that pulse behind a centered element (a hero, a call to action), and a click ripple on any button or card. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/ripple.html) |
 | `tilt-card` | A wrapper that tilts its content in 3D toward the pointer, with an optional glare, scale on hover, a smooth return, and no movement for people who prefer reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/tilt-card.html) |

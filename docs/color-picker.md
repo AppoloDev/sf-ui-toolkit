@@ -1,7 +1,7 @@
 # Color Picker
 
 > Color field with a popover or in place: saturation/brightness area or hue wheel, hue, opacity and channel sliders, typed CSS colors (hex, rgb, hsl, oklch), swatches, recent colors and eye dropper.
-<!-- category: Form fields -->
+<!-- category: Selection and pickers -->
 
 ## Installation
 

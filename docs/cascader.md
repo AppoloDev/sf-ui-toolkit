@@ -1,7 +1,7 @@
 # Cascader
 
 > Pick a value in a hierarchy through columns, one level at a time or as a tree, with search, rich rows, lazy loading, single or multiple choice.
-<!-- category: Form fields -->
+<!-- category: Selection and pickers -->
 
 ## Installation
 

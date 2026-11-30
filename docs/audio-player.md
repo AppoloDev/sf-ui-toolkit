@@ -1,7 +1,7 @@
 # Audio Player
 
 > A styled player over the native audio element: play and pause, a seek bar, current time and duration, volume and mute, playback speed, and a title, all keyboard friendly.
-<!-- category: Media and effects -->
+<!-- category: Media -->
 
 ## Usage
 

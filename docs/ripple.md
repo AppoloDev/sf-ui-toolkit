@@ -1,7 +1,7 @@
 # Ripple
 
 > Two ripple effects: concentric rings that pulse behind a centered element (a hero, a call to action), and a click ripple on any button or card.
-<!-- category: Media and effects -->
+<!-- category: Effects and animation -->
 
 ## Installation
 

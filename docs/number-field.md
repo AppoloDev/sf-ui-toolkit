@@ -1,7 +1,7 @@
 # Number Field
 
 > Numeric input with decrement and increment buttons, keyboard steps, press-and-hold repeat and min/max clamping.
-<!-- category: Form fields -->
+<!-- category: Text and number inputs -->
 
 ## Installation
 

@@ -1,7 +1,7 @@
 # Tilt Card
 
 > A wrapper that tilts its content in 3D toward the pointer, with an optional glare, scale on hover, a smooth return, and no movement for people who prefer reduced motion.
-<!-- category: Media and effects -->
+<!-- category: Effects and animation -->
 
 ## Installation
 

@@ -1,7 +1,7 @@
 # Reveal
 
 > Reveals content as it scrolls into view: fade, slide or zoom, a delay for staggering, a one-time or repeating effect, and no animation at all for people who prefer reduced motion.
-<!-- category: Media and effects -->
+<!-- category: Effects and animation -->
 
 ## Installation
 

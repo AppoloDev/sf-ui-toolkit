@@ -1,7 +1,7 @@
 # Inline Edit
 
 > A text that turns into an input when clicked, and back to a text when saved or cancelled.
-<!-- category: Form fields -->
+<!-- category: Text and number inputs -->
 
 ## Installation
 

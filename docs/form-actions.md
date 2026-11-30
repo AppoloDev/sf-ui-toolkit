@@ -1,7 +1,7 @@
 # Form Actions
 
 > The action bar at the bottom of a form: a dashed rule, submit and reset buttons tied to the form by id, and a slot for an action on the other side such as a delete.
-<!-- category: Form fields -->
+<!-- category: Buttons and actions -->
 
 ## Installation
 

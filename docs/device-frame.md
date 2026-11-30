@@ -1,7 +1,7 @@
 # Device Frame
 
 > Frames for screenshots and live previews: a phone (iOS or Android style), a tablet, a laptop and a browser window with an address bar. CSS only.
-<!-- category: Media and effects -->
+<!-- category: Media -->
 
 ## Installation
 

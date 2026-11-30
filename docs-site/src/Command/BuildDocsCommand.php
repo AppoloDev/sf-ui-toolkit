@@ -21,7 +21,7 @@ use Twig\Environment;
 final class BuildDocsCommand extends Command
 {
     /** The groups of the components, in the order shown in the sidebar and in the list. */
-    private const CATEGORIES = ['Form fields', 'Date and time', 'Buttons and actions', 'Navigation', 'Feedback and status', 'Data and lists', 'Media and effects', 'Layout', 'Chat and AI', 'Developer tools'];
+    private const CATEGORIES = ['Text and number inputs', 'Selection and pickers', 'Interactive controls', 'Date and time', 'Buttons and actions', 'Navigation', 'Feedback and status', 'Data and lists', 'Media', 'Effects and animation', 'Layout', 'Chat and AI', 'Developer tools'];
 
     public function __construct(
         private readonly Environment $twig,

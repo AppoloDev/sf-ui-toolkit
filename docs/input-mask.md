@@ -1,7 +1,7 @@
 # Input Mask
 
 > Wraps an input to force a format as the user types (phone, date, serial number, with optional parts), or to filter the characters it accepts (digits, letters, hexadecimal, a custom pattern).
-<!-- category: Form fields -->
+<!-- category: Text and number inputs -->
 
 ## Installation
 

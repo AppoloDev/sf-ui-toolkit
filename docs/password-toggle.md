@@ -1,7 +1,7 @@
 # Password Toggle
 
 > A button that shows or hides the password typed in an input, for use in an input group or next to any field.
-<!-- category: Form fields -->
+<!-- category: Text and number inputs -->
 
 ## Installation
 
