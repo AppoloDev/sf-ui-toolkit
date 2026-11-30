@@ -143,8 +143,8 @@ export default class extends Controller {
             } catch (error) {
                 extra = {};
             }
-            const { id, title, start, end, color, resource } = element.dataset;
-            const raw = { ...extra, id: id ?? String(index), title: title ?? '', start, end: end || undefined, color, resource };
+            const { id, title, start: startAttr, end: endAttr, color, resource } = element.dataset;
+            const raw = { ...extra, id: id ?? String(index), title: title ?? '', start: startAttr, end: endAttr || undefined, color, resource };
             const allDay = !String(raw.start).includes('T');
             const start = parse(raw.start);
             let end = raw.end ? parse(raw.end) : allDay ? start : addMinutes(start, 60);
