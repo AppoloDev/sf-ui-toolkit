@@ -1,0 +1,31 @@
+{#
+ # A breadcrumb trail from data, on the official Breadcrumb.
+ #
+ # `items` is a list of `{label, path}`; an item without a path is shown as text. `current` is the page you are on.
+ #}
+{%- props
+    ## array The parents of the page: `label` and `path` (an item without a path is not a link).
+    items = [],
+    ## string The current page, last in the trail and not a link.
+    current = '',
+    ## string The accessible name of the navigation.
+    label = 'Breadcrumb'
+-%}
+<twig:Breadcrumb aria-label="{{ label }}" {{ ...attributes }}>
+    <twig:Breadcrumb:List>
+        {%- for item in items %}
+            <twig:Breadcrumb:Item>
+                {%- set href = item.path ?? item.url ?? item.href ?? null %}
+                {%- if href %}
+                    <twig:Breadcrumb:Link href="{{ href }}">{{ item.label }}</twig:Breadcrumb:Link>
+                {%- else %}
+                    <span>{{ item.label }}</span>
+                {%- endif %}
+            </twig:Breadcrumb:Item>
+            <twig:Breadcrumb:Separator />
+        {%- endfor %}
+        <twig:Breadcrumb:Item>
+            <twig:Breadcrumb:Page>{{ current }}</twig:Breadcrumb:Page>
+        </twig:Breadcrumb:Item>
+    </twig:Breadcrumb:List>
+</twig:Breadcrumb>
