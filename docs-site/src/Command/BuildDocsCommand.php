@@ -300,7 +300,6 @@ final class BuildDocsCommand extends Command
      */
     private function buildControllers(string $root, string $outDir): void
     {
-        $imports = [];
         $registrations = [];
         // The shadcn kit controllers (popover, ...) are registered too, as in an app that installed them; the ones
         // importing a package that their recipe does not declare (so the previews would not load it) are left out.
@@ -324,14 +323,24 @@ final class BuildDocsCommand extends Command
             $base = basename($file);
             $name = str_replace('_', '-', substr($base, 0, -strlen('_controller.js')));
             copy($file, $outDir.'/controllers/'.$base);
-            $variable = 'controller'.count($imports);
-            $imports[] = sprintf("import %s from './controllers/%s';", $variable, $base);
-            $registrations[] = sprintf("application.register('%s', %s);", $name, $variable);
+            $registrations[] = sprintf("load('%s', './controllers/%s')", $name, $base);
         }
 
         file_put_contents(
             $outDir.'/controllers.js',
-            "import { Application } from '@hotwired/stimulus';\n".implode("\n", $imports)."\n\nconst application = Application.start();\n".implode("\n", $registrations)."\n",
+            <<<'JS'
+import { Application } from '@hotwired/stimulus';
+
+// Each controller is imported on its own: a broken file only disables that controller, not the others.
+const application = Application.start();
+const load = (name, path) => import(path)
+    .then((module) => application.register(name, module.default))
+    .catch((error) => console.error(`Controller "${name}" failed to load:`, error));
+
+window.controllersReady = Promise.all([
+
+JS
+            .implode(",\n", $registrations)."\n]);\n",
         );
     }
 
