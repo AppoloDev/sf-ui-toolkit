@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T20:30:41.581Z",
- "commit": "a993f9d",
+ "updated": "2026-11-30T20:34:38.230Z",
+ "commit": "4a2b7c3",
  "recipes": {
   "password-toggle": {
    "tests": [
@@ -1311,14 +1311,14 @@
     {
      "suite": "desktop-light",
      "name": "columns: choosing through the columns shows the full path",
-     "status": "failed",
-     "error": "Test timeout of 60000ms exceeded."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "desktop-dark",
      "name": "columns: choosing through the columns shows the full path",
-     "status": "failed",
-     "error": "Test timeout of 60000ms exceeded."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "mobile-light",
@@ -1359,14 +1359,14 @@
     {
      "suite": "desktop-light",
      "name": "selectable branches: a tap opens the branch, the \"Select\" row chooses it",
-     "status": "failed",
-     "error": "Test timeout of 60000ms exceeded."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "desktop-dark",
      "name": "selectable branches: a tap opens the branch, the \"Select\" row chooses it",
-     "status": "failed",
-     "error": "Test timeout of 60000ms exceeded."
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "mobile-light",
@@ -1405,8 +1405,8 @@
      "error": null
     }
    ],
-   "failed": 6,
-   "passed": 202,
+   "failed": 2,
+   "passed": 206,
    "total": 208,
    "status": "failed"
   }
