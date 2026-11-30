@@ -38,7 +38,7 @@
         style="width: {{ size }}px; height: {{ size }}px;{% if foreground %} color: {{ foreground }};{% endif %}{% if background %} background-color: {{ background }};{% endif %}"
     >
         {%- if svg %}
-            <div role="img" aria-label="{{ label }}" class="size-full [&>svg]:size-full">{{ svg }}</div>
+            <div role="img" aria-label="{{ label }}" class="size-full [&>svg]:size-full">{{ svg|raw }}</div>
         {%- elseif value != '' %}
             <p role="alert" class="flex size-full items-center justify-center p-2 text-center text-xs text-destructive">{{ errorLabel }}</p>
         {%- endif %}
