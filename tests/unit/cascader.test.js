@@ -450,3 +450,19 @@ describe('lazy branches', () => {
         expect(controller.index.get('r1').path.map((node) => node.label)).toEqual(['Remote', 'First']);
     });
 });
+
+describe('pointing at a branch', () => {
+    it('does not redraw the columns when its children are already shown', async () => {
+        await mount();
+        const sport = row('sport');
+        sport.dispatchEvent(new MouseEvent('mouseenter'));
+        await tick(10);
+        const shown = row('sport');
+
+        // The browser sends mouseenter again to the row that replaced the old one under a still pointer.
+        shown.dispatchEvent(new MouseEvent('mouseenter'));
+        await tick(10);
+
+        expect(row('sport')).toBe(shown);
+    });
+});

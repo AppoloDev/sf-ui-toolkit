@@ -437,7 +437,11 @@ export default class extends Controller {
 
             return;
         }
-        this.trail = this.index.get(String(node.value)).path.map((item) => String(item.value));
+        const trail = this.index.get(String(node.value)).path.map((item) => String(item.value));
+        // Pointing at a branch that is already open changes nothing: redrawing would replace the row under the pointer,
+        // and the browser would point at the new row, which redraws again, endlessly.
+        if (!focus && trail.join('\u0000') === this.trail.join('\u0000') && !(node.lazy && !node.loaded)) return;
+        this.trail = trail;
         if (node.lazy && !node.loaded) {
             node.loading = true;
             this.render();
