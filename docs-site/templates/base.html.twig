@@ -54,7 +54,12 @@
             <twig:AppShell:Toggle />
             <span class="mx-2 hidden h-4 w-px bg-border md:block"></span>
             <a href="index.html" class="text-sm font-semibold">Appolo UI</a>
-            <div role="group" aria-label="Theme" class="ms-auto flex items-center gap-0.5 rounded-md border border-border p-0.5 text-xs">
+            <button type="button" data-search-open class="ms-auto flex items-center gap-2 rounded-md border border-border bg-background px-2.5 py-1 text-sm text-muted-foreground outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring" aria-haspopup="dialog">
+                <twig:ux:icon name="lucide:search" class="size-4" />
+                <span class="hidden sm:inline">Search examples…</span>
+                <kbd class="hidden rounded border border-border px-1 font-mono text-xs sm:inline" data-search-hint>Ctrl K</kbd>
+            </button>
+            <div role="group" aria-label="Theme" class="ms-2 flex items-center gap-0.5 rounded-md border border-border p-0.5 text-xs">
                 {% for mode, label in {light: 'Light', dark: 'Dark', system: 'System'} %}
                     <button type="button" data-theme-set="{{ mode }}" aria-pressed="false" class="rounded px-2 py-1 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-muted aria-pressed:text-foreground">{{ label }}</button>
                 {% endfor %}
@@ -65,5 +70,14 @@
         </twig:AppShell:Content>
     </twig:AppShell:Main>
 </twig:AppShell>
+<dialog data-search-dialog aria-label="Search the documentation" class="fixed top-[10vh] left-1/2 m-0 w-[min(40rem,calc(100vw-1.5rem))] -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-popover p-0 text-popover-foreground shadow-2xl backdrop:bg-black/50">
+    <div class="flex items-center gap-2 border-b border-border px-3">
+        <twig:ux:icon name="lucide:search" class="size-4 shrink-0 text-muted-foreground" />
+        <input type="search" data-search-input placeholder="Search components and examples: search, dialog, drag…" autocomplete="off" spellcheck="false" aria-label="Search" aria-controls="search-results" class="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden">
+        <kbd class="rounded border border-border px-1 font-mono text-xs text-muted-foreground">Esc</kbd>
+    </div>
+    <p data-search-status class="px-3 pt-2 text-xs text-muted-foreground" role="status" aria-live="polite"></p>
+    <ul id="search-results" data-search-results role="listbox" aria-label="Results" class="m-0 max-h-[60vh] list-none overflow-y-auto p-2"></ul>
+</dialog>
 </body>
 </html>

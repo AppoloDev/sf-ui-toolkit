@@ -132,6 +132,8 @@ final class BuildDocsCommand extends Command
             $output->writeln(sprintf('<comment>%d examples of the official kit were not rendered (shown as code).</comment>', $failed));
         }
 
+        $this->writeSearchIndex($pages, $outDir);
+
         file_put_contents($outDir.'/index.html', $this->twig->render('docs/index.html.twig', ['pages' => $pages, 'kit' => $kit, 'current_kind' => 'kit', 'current_page' => 'index', 'imports' => $imports]));
         file_put_contents($outDir.'/components.html', $this->twig->render('docs/components.html.twig', ['pages' => $pages, 'kit' => $kit, 'current_kind' => 'component', 'current_page' => 'components', 'imports' => $imports]));
         file_put_contents($outDir.'/symfony-ux.html', $this->twig->render('docs/symfony-ux.html.twig', ['pages' => $pages, 'kit' => $kit, 'current_kind' => 'ux', 'current_page' => 'symfony-ux', 'imports' => $imports]));
@@ -139,6 +141,37 @@ final class BuildDocsCommand extends Command
         $output->writeln(sprintf('<info>%d components documented in %s</info>', count($pages), $outDir));
 
         return Command::SUCCESS;
+    }
+
+    /**
+     * search-index.json: one entry per page and one per example (title, description, Twig code), read by the search
+     * box of the docs. Loaded on first use, so the pages stay light.
+     *
+     * @param array<string, array<string, mixed>> $pages
+     */
+    private function writeSearchIndex(array $pages, string $outDir): void
+    {
+        $entries = [];
+        foreach ($pages as $page) {
+            $entries[] = [
+                'p' => $page['slug'],
+                'k' => $page['kind'],
+                't' => $page['title'],
+                'd' => trim(strip_tags((string) ($page['description'] ?? ''))),
+            ];
+            foreach ($page['examples'] as $index => $example) {
+                $entries[] = [
+                    'p' => $page['slug'],
+                    'k' => $page['kind'],
+                    't' => $page['title'],
+                    'i' => $index + 1,
+                    'e' => $example['title'],
+                    'd' => trim(strip_tags((string) ($example['description'] ?? ''))),
+                    'c' => (string) $example['code'],
+                ];
+            }
+        }
+        file_put_contents($outDir.'/search-index.json', json_encode($entries, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
     }
 
     /**
