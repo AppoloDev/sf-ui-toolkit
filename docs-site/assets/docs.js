@@ -227,11 +227,13 @@ document.addEventListener('click', (event) => {
         return span;
     };
     const results = (recipe, data) => {
-        const root = element('section', 'overflow-hidden rounded-lg border bg-card text-sm text-card-foreground');
+        // The whole panel is a native <details>, closed by default: the header (title, counts, bar) is its summary.
+        const root = element('details', 'group/results overflow-hidden rounded-lg border bg-card text-sm text-card-foreground');
         root.dataset.slot = 'test-results';
         root.setAttribute('aria-label', 'Test results');
-        const header = element('header', 'grid gap-2 border-b p-3');
+        const header = element('summary', 'grid cursor-pointer list-none gap-2 p-3 outline-none hover:bg-accent/40 focus-visible:ring-[3px] focus-visible:ring-ring/50 group-open/results:border-b [&::-webkit-details-marker]:hidden');
         const line = element('div', 'flex flex-wrap items-center gap-x-4 gap-y-1');
+        line.append(svg('chevron', 'size-4 shrink-0 text-muted-foreground transition-transform group-open/results:rotate-90'));
         const failed = recipe.failed > 0;
         line.append(
             element('h3', 'm-0 text-sm font-semibold', failed ? `❌ ${recipe.failed} of ${recipe.total} tests fail` : `✅ ${recipe.total} tests pass`),
@@ -290,7 +292,10 @@ document.addEventListener('click', (event) => {
             section.replaceChildren(element('h2', 'mt-6 mb-3 text-xl font-semibold', 'Tests'), results(recipe, data));
             section.hidden = false;
         });
-        if ('#tests' === location.hash) document.getElementById('tests')?.scrollIntoView({ block: 'start' });
+        if ('#tests' === location.hash) {
+            document.querySelector('[data-test-details] details')?.setAttribute('open', '');
+            document.getElementById('tests')?.scrollIntoView({ block: 'start' });
+        }
     };
     if (document.querySelector('[data-test-status], [data-test-details]')) {
         fetch(STATUS_URL, { cache: 'no-cache' }).then((response) => (response.ok ? response.json() : null)).then((data) => data && paintStatus(data)).catch(() => {});
