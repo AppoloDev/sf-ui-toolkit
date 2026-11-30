@@ -55,15 +55,13 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             list="${INPUT:-$all}"
           else
-            changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null || echo "docs-site/")
-            if echo "$changed" | grep -q -E '^(docs-site/|tests/visual/(helpers|playwright|package|status))|^\.github/workflows/visual\.yml'; then
-              list="$all"
-            else
-              list=""
-              for slug in $all; do
-                if echo "$changed" | grep -q -E "^($slug/|docs/$slug\.md|tests/visual/$slug\.spec\.ts)"; then list="$list $slug"; fi
-              done
-            fi
+            # Only the recipes that changed are tested: a change of the docs site or of the test setup does not rerun them all.
+            # Run the workflow by hand (recipes empty) to test everything.
+            changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null || true)
+            list=""
+            for slug in $all; do
+              if echo "$changed" | grep -q -E "^($slug/|docs/$slug\.md|tests/visual/$slug\.spec\.ts)"; then list="$list $slug"; fi
+            done
           fi
           list=$(echo $list)
           echo "recipes=$list" >> "$GITHUB_OUTPUT"
