@@ -12,6 +12,9 @@
     <h1 class="flex items-center gap-3 text-3xl font-bold tracking-tight">{{ page.title }}<a href="#tests" data-test-badge="{{ page.slug }}" class="text-base font-normal empty:hidden"></a></h1>
     <p class="mt-2 text-muted-foreground">{{ page.description_html|raw }}</p>
 
+    {# Filled from the test status published by the CI (see docs.js); stays hidden when the component has no test. #}
+    <section id="tests" data-test-details="{{ page.slug }}" class="scroll-mt-20" hidden></section>
+
     {# Hero preview: the first example #}
     {% if page.examples|length > 0 %}
         <div class="mt-8">{% include 'docs/_example.html.twig' with {example: page.examples|first, id: page.slug ~ '-hero'} only %}</div>
@@ -114,9 +117,6 @@
             {% endfor %}
         {% endfor %}
     {% endif %}
-
-    {# Filled from the test status published by the CI (see docs.js); stays hidden when the component has no test. #}
-    <section id="tests" data-test-details="{{ page.slug }}" class="scroll-mt-20" hidden></section>
 
     {% if page.accessibility %}
         <h2 class="mt-12 text-xl font-semibold">Accessibility</h2>

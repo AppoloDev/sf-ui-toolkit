@@ -216,7 +216,7 @@ document.addEventListener('click', (event) => {
             if (!recipe) return;
             const when = data.updated ? new Date(data.updated).toLocaleString() : '';
             section.replaceChildren(
-                element('h2', 'mt-12 text-xl font-semibold', 'Tests'),
+                element('h2', 'mt-6 text-xl font-semibold', 'Tests'),
                 element('p', 'mt-2 text-sm text-muted-foreground', `${icon(recipe.status)} ${recipe.passed} passed, ${recipe.failed} failed. Unit tests of the controller, run by the CI${data.commit ? ` on ${data.commit}` : ''}${when ? `, ${when}` : ''}.`),
             );
             const suites = new Map();
