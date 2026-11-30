@@ -9,16 +9,16 @@
 
 ## Usage
 
-Put `ConfirmDialog` once in the layout, then use a `ConfirmDialogTrigger` wherever an action needs a confirmation.
+Put `ConfirmDialog` once in the layout, then use a `ConfirmDialog:Trigger` wherever an action needs a confirmation.
 
 ```twig
 {# base.html.twig #}
 <twig:ConfirmDialog confirmLabel="Confirm" cancelLabel="Cancel" csrfToken="{{ csrf_token('confirm-action') }}" />
 
 {# anywhere #}
-<twig:ConfirmDialogTrigger title="Delete this?" text="This cannot be undone." url="{{ path('app_delete', {id: 12}) }}" variant="destructive">
+<twig:ConfirmDialog:Trigger title="Delete this?" text="This cannot be undone." url="{{ path('app_delete', {id: 12}) }}" variant="destructive">
     Delete
-</twig:ConfirmDialogTrigger>
+</twig:ConfirmDialog:Trigger>
 ```
 
 The dialog is a `<template>` cloned into `<body>` the first time it is needed, so it works from inside a popover, a table row or a transformed parent. The form posts to the URL of the trigger.
@@ -33,9 +33,9 @@ A button that opens the shared dialog. The dialog goes in the layout once; the U
 
 ```twig
 <twig:ConfirmDialog cancelLabel="Cancel" confirmLabel="Confirm" />
-<twig:ConfirmDialogTrigger title="Archive this project?" text="It will be hidden from the list, and you can restore it later." url="/projects/12/archive" variant="outline">
+<twig:ConfirmDialog:Trigger title="Archive this project?" text="It will be hidden from the list, and you can restore it later." url="/projects/12/archive" variant="outline">
     Archive
-</twig:ConfirmDialogTrigger>
+</twig:ConfirmDialog:Trigger>
 ```
 
 ### Destructive
@@ -46,9 +46,9 @@ A button that opens the shared dialog. The dialog goes in the layout once; the U
 
 ```twig
 <twig:ConfirmDialog cancelLabel="Cancel" confirmLabel="Confirm" />
-<twig:ConfirmDialogTrigger title="Delete this project?" text="This cannot be undone." url="/projects/12/delete" variant="destructive">
+<twig:ConfirmDialog:Trigger title="Delete this project?" text="This cannot be undone." url="/projects/12/delete" variant="destructive">
     Delete
-</twig:ConfirmDialogTrigger>
+</twig:ConfirmDialog:Trigger>
 ```
 
 ### Several Triggers
@@ -60,12 +60,12 @@ One dialog serves every trigger: each fills its own title, text and URL.
 ```twig
 <twig:ConfirmDialog cancelLabel="Cancel" confirmLabel="Confirm" />
 <div class="flex gap-2">
-    <twig:ConfirmDialogTrigger title="Publish the post?" text="Readers will see it right away." url="/posts/3/publish" variant="outline">
+    <twig:ConfirmDialog:Trigger title="Publish the post?" text="Readers will see it right away." url="/posts/3/publish" variant="outline">
         Publish
-    </twig:ConfirmDialogTrigger>
-    <twig:ConfirmDialogTrigger title="Delete the post?" text="This cannot be undone." url="/posts/3/delete" variant="destructive">
+    </twig:ConfirmDialog:Trigger>
+    <twig:ConfirmDialog:Trigger title="Delete the post?" text="This cannot be undone." url="/posts/3/delete" variant="destructive">
         Delete
-    </twig:ConfirmDialogTrigger>
+    </twig:ConfirmDialog:Trigger>
 </div>
 ```
 
@@ -77,9 +77,9 @@ One dialog serves every trigger: each fills its own title, text and URL.
 
 ```twig
 <twig:ConfirmDialog csrfToken="demo-token" />
-<twig:ConfirmDialogTrigger title="Remove the member?" text="They lose access immediately." url="/members/8/remove" variant="destructive" size="sm">
+<twig:ConfirmDialog:Trigger title="Remove the member?" text="They lose access immediately." url="/members/8/remove" variant="destructive" size="sm">
     Remove
-</twig:ConfirmDialogTrigger>
+</twig:ConfirmDialog:Trigger>
 ```
 
 ### Another Language
@@ -90,9 +90,9 @@ Every text is a prop.
 
 ```twig
 <twig:ConfirmDialog cancelLabel="Annuler" confirmLabel="Confirmer" />
-<twig:ConfirmDialogTrigger title="Supprimer ce projet ?" text="Cette action est définitive." url="/projets/12/supprimer" variant="destructive">
+<twig:ConfirmDialog:Trigger title="Supprimer ce projet ?" text="Cette action est définitive." url="/projets/12/supprimer" variant="destructive">
     Supprimer
-</twig:ConfirmDialogTrigger>
+</twig:ConfirmDialog:Trigger>
 ```
 
 ### On Any Element
@@ -133,7 +133,7 @@ The `confirm-dialog-trigger` controller can be put on any element with the value
 | --- | --- |
 | `default` | Not used. |
 
-### `<twig:ConfirmDialogTrigger>`
+### `<twig:ConfirmDialog:Trigger>`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

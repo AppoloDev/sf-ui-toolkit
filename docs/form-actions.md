@@ -15,7 +15,7 @@
 
 <twig:FormActions formId="project-form" submitLabel="Save">
     <twig:block name="end">
-        <twig:ConfirmDialogTrigger title="Delete?" url="{{ path('app_delete') }}" variant="destructive">Delete</twig:ConfirmDialogTrigger>
+        <twig:ConfirmDialog:Trigger title="Delete?" url="{{ path('app_delete') }}" variant="destructive">Delete</twig:ConfirmDialog:Trigger>
     </twig:block>
 </twig:FormActions>
 ```
@@ -50,9 +50,9 @@ The `end` slot sits on the other side, for example a confirmed delete.
 </form>
 <twig:FormActions formId="demo-form" submitLabel="Save changes">
     <twig:block name="end">
-        <twig:ConfirmDialogTrigger title="Delete this record?" text="This cannot be undone." url="/records/1/delete" variant="destructive">
+        <twig:ConfirmDialog:Trigger title="Delete this record?" text="This cannot be undone." url="/records/1/delete" variant="destructive">
             Delete
-        </twig:ConfirmDialogTrigger>
+        </twig:ConfirmDialog:Trigger>
     </twig:block>
 </twig:FormActions>
 ```
