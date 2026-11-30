@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T19:56:45.757Z",
- "commit": "f9f25dd",
+ "updated": "2026-11-30T20:18:35.350Z",
+ "commit": "5b9b81c",
  "recipes": {
   "password-toggle": {
    "tests": [
@@ -153,6 +153,1238 @@
    "passed": 24,
    "total": 24,
    "status": "passed"
+  },
+  "cascader": {
+   "tests": [
+    {
+     "suite": "desktop-light",
+     "name": "cascader-1.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-1.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-1.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-1.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-1.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-1.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-1.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-1.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-2.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-2.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-2.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-2.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-2.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-2.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-2.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-2.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-3.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-3.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-3.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-3.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-3.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-3.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-3.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-3.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-4.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-4.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-4.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-4.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-4.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-4.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-4.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-4.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-5.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-5.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-5.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-5.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-5.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-5.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-5.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-5.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-6.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-6.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-6.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-6.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-6.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-6.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-6.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-6.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-7.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-7.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-7.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-7.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-7.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-7.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-7.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-7.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-8.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-8.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-8.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-8.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-8.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-8.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-8.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-8.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-9.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-9.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-9.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-9.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-9.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-9.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-9.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-9.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-10.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-10.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-10.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-10.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-10.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-10.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-10.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-10.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-11.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-11.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-11.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-11.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-11.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-11.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-11.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-11.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-12.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-12.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-12.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-12.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-12.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-12.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-12.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-12.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-13.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-13.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-13.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-13.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-13.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-13.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-13.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-13.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-14.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-14.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-14.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-14.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-14.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-14.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-14.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-14.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-15.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-15.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-15.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-15.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-15.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-15.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-15.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-15.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-16.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-16.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-16.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-16.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-16.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-16.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-16.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-16.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-17.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-17.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-17.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-17.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-17.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-17.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-17.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-17.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-18.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-18.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-18.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-18.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-18.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-18.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-18.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-18.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-19.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-19.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-19.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-19.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-19.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-19.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-19.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-19.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-20.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-20.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-20.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-20.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-20.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-20.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-20.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-20.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-21.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-21.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-21.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-21.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-21.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-21.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-21.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-21.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-22.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-22.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-22.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-22.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-22.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-22.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-22.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-22.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-23.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-23.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-23.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-23.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-23.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-23.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-23.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-23.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-24.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-24.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-24.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-24.html: opens and lists rows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "cascader-24.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "cascader-24.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "cascader-24.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "cascader-24.html: look",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-light",
+     "name": "columns: choosing through the columns shows the full path",
+     "status": "failed",
+     "error": "Test timeout of 60000ms exceeded."
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "columns: choosing through the columns shows the full path",
+     "status": "failed",
+     "error": "Test timeout of 60000ms exceeded."
+    },
+    {
+     "suite": "mobile-light",
+     "name": "columns: choosing through the columns shows the full path",
+     "status": "failed",
+     "error": "skipped"
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "columns: choosing through the columns shows the full path",
+     "status": "failed",
+     "error": "skipped"
+    },
+    {
+     "suite": "desktop-light",
+     "name": "drill down: a tap on a branch opens it and a \"Select\" row chooses it",
+     "status": "failed",
+     "error": "Test timeout of 60000ms exceeded."
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "drill down: a tap on a branch opens it and a \"Select\" row chooses it",
+     "status": "failed",
+     "error": "Test timeout of 60000ms exceeded."
+    },
+    {
+     "suite": "mobile-light",
+     "name": "drill down: a tap on a branch opens it and a \"Select\" row chooses it",
+     "status": "failed",
+     "error": "Test timeout of 60000ms exceeded."
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "drill down: a tap on a branch opens it and a \"Select\" row chooses it",
+     "status": "failed",
+     "error": "Test timeout of 60000ms exceeded."
+    },
+    {
+     "suite": "desktop-light",
+     "name": "Escape closes the popup",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "desktop-dark",
+     "name": "Escape closes the popup",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-light",
+     "name": "Escape closes the popup",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "mobile-dark",
+     "name": "Escape closes the popup",
+     "status": "passed",
+     "error": null
+    }
+   ],
+   "failed": 8,
+   "passed": 196,
+   "total": 204,
+   "status": "failed"
   }
  }
 }
