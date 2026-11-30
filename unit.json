@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-30T19:44:44.784Z",
- "commit": "3e48784",
+ "updated": "2026-11-30T19:50:29.791Z",
+ "commit": "f47371d",
  "recipes": {
   "cascader": {
-   "status": "failed",
-   "passed": 28,
-   "failed": 1,
-   "total": 29,
+   "status": "passed",
+   "passed": 36,
+   "failed": 0,
+   "total": 36,
    "tests": [
     {
      "suite": "reading the markup",
@@ -77,8 +77,50 @@
     {
      "suite": "selectable any",
      "name": "lets a tap open a selectable branch in drill-down mode",
-     "status": "failed",
-     "error": "AssertionError: expected [ 'news', 'sport', 'misc' ] to deeply equal [ 'football', 'tennis', 'golf' ]\n    at /home/runner/work/sf-ui-toolkit/sf-ui-toolkit/tests/unit/cascader.test.js:170:24\n    at file:///home/runner/work/sf-ui-toolkit/sf-ui-toolkit/tests/unit/node_modules/@vitest/runner/dist/chunk-hooks.js:752:20"
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "drill-down with branches that can be chosen",
+     "name": "opens a branch on tap and offers a row to choose it at the top of its level",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "drill-down with branches that can be chosen",
+     "name": "chooses the branch from that row, and not by tapping the branch",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "drill-down with branches that can be chosen",
+     "name": "lets a leaf be chosen as usual once inside",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "drill-down with branches that can be chosen",
+     "name": "has no such row when branches cannot be chosen",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "drill-down with branches that can be chosen",
+     "name": "chooses with Enter on that row",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "drill-down with branches that can be chosen",
+     "name": "with cascade, opens on tap and toggles every leaf from the row at the top",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "drill-down with branches that can be chosen",
+     "name": "still chooses the branch on click in columns (wide screens)",
+     "status": "passed",
+     "error": null
     },
     {
      "suite": "drill-down",
