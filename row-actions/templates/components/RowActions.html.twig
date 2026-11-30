@@ -1,0 +1,78 @@
+{#
+ # A menu of actions written as data, on the official DropdownMenu.
+ #
+ # `actions` is a list of items:
+ #   label (string), url (string), icon (a Lucide or other icon name), variant (`default` or `destructive`),
+ #   download (bool), method (`post` sends a form with the CSRF token), disabled (bool),
+ #   confirm ({title, text}: asks first, needs <twig:ConfirmDialog /> in the layout).
+ # A destructive action that follows a normal one gets a separator before it.
+ #}
+{%- props
+    ## array The actions: `label`, `url`, `icon`, `variant`, `download`, `method`, `disabled`, `confirm`.
+    actions = [],
+    ## string|null A unique id for the menu. Without it, one is generated.
+    id = null,
+    ## string `icon` (a button with three dots) or `label` (a button with a text and a chevron).
+    trigger = 'icon',
+    ## string The title of the menu and the text of the `label` trigger.
+    label = 'Actions',
+    ## string|null The accessible name of the `icon` trigger. Defaults to `label`.
+    triggerLabel = null,
+    ## string `top`, `right`, `bottom` or `left`: the side of the trigger the menu opens on.
+    side = 'bottom',
+    ## string `start`, `center` or `end`: the alignment along that side.
+    align = 'end',
+    ## string|null A CSRF token sent with the `post` actions.
+    csrfToken = null,
+    ## string The name of the field that carries the token.
+    csrfField = '_token'
+-%}
+{%- if actions is not empty %}
+    {%- set menuId = id ?? ('row-actions-' ~ random(100000000)) %}
+    <twig:DropdownMenu id="{{ menuId }}" side="{{ side }}" align="{{ align }}" {{ ...attributes }}>
+        <twig:DropdownMenu:Trigger>
+            {%- if trigger == 'label' %}
+                <twig:Button variant="outline" {{ ...dropdown_menu_trigger_attrs }}>
+                    {{ label }}
+                    <twig:ux:icon name="lucide:chevron-down" />
+                </twig:Button>
+            {%- else %}
+                <twig:Button variant="ghost" size="icon-sm" aria-label="{{ triggerLabel ?? label }}" {{ ...dropdown_menu_trigger_attrs }}>
+                    <twig:ux:icon name="lucide:ellipsis-vertical" />
+                </twig:Button>
+            {%- endif %}
+        </twig:DropdownMenu:Trigger>
+        <twig:DropdownMenu:Content class="w-48">
+            <twig:DropdownMenu:Label>{{ label }}</twig:DropdownMenu:Label>
+            {%- for action in actions %}
+                {%- set actionVariant = action.variant|default('default') %}
+                {%- if actionVariant == 'destructive' and not loop.first and (actions[loop.index0 - 1].variant|default('default')) != 'destructive' %}
+                    <twig:DropdownMenu:Separator />
+                {%- endif %}
+                {%- set downloadAttr = action.download|default(false) ? {download: ''} : {} %}
+                {%- if action.confirm is defined %}
+                    {#- The confirmation controller sits on a wrapper so the item keeps its own click action (it closes the menu). -#}
+                    <div class="contents" role="presentation" data-controller="confirm-dialog-trigger" data-action="click->confirm-dialog-trigger#open" data-confirm-dialog-trigger-title-value="{{ action.confirm.title }}" data-confirm-dialog-trigger-text-value="{{ action.confirm.text|default('') }}" data-confirm-dialog-trigger-url-value="{{ action.url }}" data-confirm-dialog-trigger-destructive-value="{{ actionVariant == 'destructive' ? 'true' : 'false' }}">
+                        <twig:DropdownMenu:Item as="button" variant="{{ actionVariant }}" :disabled="action.disabled|default(false)">
+                            {%- if action.icon|default(false) %}<twig:ux:icon name="{{ action.icon }}" />{% endif %}
+                            {{ action.label }}
+                        </twig:DropdownMenu:Item>
+                    </div>
+                {%- elseif action.method|default('') == 'post' %}
+                    <form method="post" action="{{ action.url }}" class="contents" data-controller="row-actions" data-action="click->row-actions#submit">
+                        {%- if csrfToken %}<input type="hidden" name="{{ csrfField }}" value="{{ csrfToken }}">{% endif %}
+                        <twig:DropdownMenu:Item as="button" variant="{{ actionVariant }}" :disabled="action.disabled|default(false)">
+                            {%- if action.icon|default(false) %}<twig:ux:icon name="{{ action.icon }}" />{% endif %}
+                            {{ action.label }}
+                        </twig:DropdownMenu:Item>
+                    </form>
+                {%- else %}
+                    <twig:DropdownMenu:Item as="a" href="{{ action.url }}" variant="{{ actionVariant }}" :disabled="action.disabled|default(false)" {{ ...downloadAttr }}>
+                        {%- if action.icon|default(false) %}<twig:ux:icon name="{{ action.icon }}" />{% endif %}
+                        {{ action.label }}
+                    </twig:DropdownMenu:Item>
+                {%- endif %}
+            {%- endfor %}
+        </twig:DropdownMenu:Content>
+    </twig:DropdownMenu>
+{%- endif %}
