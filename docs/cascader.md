@@ -354,7 +354,7 @@ The state is read from outside through the `cascader:change` event, and it can b
     });
     root.querySelectorAll('[data-preset]').forEach((button) => button.addEventListener('click', () => {
         const values = button.dataset.preset;
-        root.querySelector('[data-controller="cascader"]').setAttribute('data-cascader-selected-value', values);
+        root.querySelector('[data-controller~="cascader"]').setAttribute('data-cascader-selected-value', values);
         root.querySelector('[data-state-output]').textContent = JSON.parse(values).join(', ') || 'none';
     }));
 </script>
@@ -362,7 +362,7 @@ The state is read from outside through the `cascader:change` event, and it can b
 
 ### Avatar Rows
 
-`Cascader:Content` replaces the text of a row with your own markup, here an avatar and a name. The `label` of the option stays the text of the trigger and of the search results.
+`Cascader:Content` replaces the text of a row with your own markup, here an avatar picture (illustrated avatars from DiceBear, with initials as a fallback) and a name. The `label` of the option stays the text of the trigger and of the search results.
 
 <!-- height: 380 -->
 
@@ -373,6 +373,7 @@ The state is read from outside through the `cascader:change` event, and it can b
             <twig:Cascader:Content>
                 <span class="flex items-center gap-2">
                     <twig:Avatar class="size-6">
+                        <twig:Avatar:Image src="https://api.dicebear.com/9.x/notionists/svg?seed=Ana%20Silva" alt="" />
                         <twig:Avatar:Fallback>AS</twig:Avatar:Fallback>
                     </twig:Avatar>
                     <span>Ana Silva</span>
@@ -383,6 +384,7 @@ The state is read from outside through the `cascader:change` event, and it can b
             <twig:Cascader:Content>
                 <span class="flex items-center gap-2">
                     <twig:Avatar class="size-6">
+                        <twig:Avatar:Image src="https://api.dicebear.com/9.x/notionists/svg?seed=Marc%20Dupont" alt="" />
                         <twig:Avatar:Fallback>MD</twig:Avatar:Fallback>
                     </twig:Avatar>
                     <span>Marc Dupont</span>
@@ -395,6 +397,7 @@ The state is read from outside through the `cascader:change` event, and it can b
             <twig:Cascader:Content>
                 <span class="flex items-center gap-2">
                     <twig:Avatar class="size-6">
+                        <twig:Avatar:Image src="https://api.dicebear.com/9.x/notionists/svg?seed=L%C3%A9a%20Martin" alt="" />
                         <twig:Avatar:Fallback>LM</twig:Avatar:Fallback>
                     </twig:Avatar>
                     <span>Léa Martin</span>
@@ -405,6 +408,7 @@ The state is read from outside through the `cascader:change` event, and it can b
             <twig:Cascader:Content>
                 <span class="flex items-center gap-2">
                     <twig:Avatar class="size-6">
+                        <twig:Avatar:Image src="https://api.dicebear.com/9.x/notionists/svg?seed=Omar%20Haddad" alt="" />
                         <twig:Avatar:Fallback>OH</twig:Avatar:Fallback>
                     </twig:Avatar>
                     <span>Omar Haddad</span>
