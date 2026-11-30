@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T20:34:38.230Z",
- "commit": "4a2b7c3",
+ "updated": "2026-11-30T20:38:49.864Z",
+ "commit": "fdb0f64",
  "recipes": {
   "password-toggle": {
    "tests": [
@@ -1323,14 +1323,14 @@
     {
      "suite": "mobile-light",
      "name": "columns: choosing through the columns shows the full path",
-     "status": "failed",
-     "error": "skipped"
+     "status": "skipped",
+     "error": null
     },
     {
      "suite": "mobile-dark",
      "name": "columns: choosing through the columns shows the full path",
-     "status": "failed",
-     "error": "skipped"
+     "status": "skipped",
+     "error": null
     },
     {
      "suite": "desktop-light",
@@ -1405,10 +1405,10 @@
      "error": null
     }
    ],
-   "failed": 2,
+   "failed": 0,
    "passed": 206,
    "total": 208,
-   "status": "failed"
+   "status": "passed"
   }
  }
 }
