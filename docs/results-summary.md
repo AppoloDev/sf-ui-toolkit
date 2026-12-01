@@ -5,6 +5,7 @@
 
 ## Installation
 
+- `typography` of this kit
 - pagination (for the last example)
 
 ## Usage
@@ -31,6 +32,14 @@ The numbers are passed as they are, so the component never formats them. The tex
 
 ```twig
 <twig:ResultsSummary :total="0" />
+```
+
+### Size
+
+<!-- height: 80 -->
+
+```twig
+<twig:ResultsSummary :from="1" :to="20" :total="134" size="xs" />
 ```
 
 ### Translated Text
@@ -92,3 +101,4 @@ The numbers are passed as they are, so the component never formats them. The tex
 | `total` | `int` | `0` | The total number of results. |
 | `summary` | `string` | `'Showing {from} to {to} of {count} results'` | The text, with the placeholders replaced. |
 | `emptyText` | `string` | `'No results'` | The text when there is no result. |
+| `size` | `string` | `'sm'` | The size of the text: `xs`, `sm`, `base`, `lg`, `xl` or `2xl`. |

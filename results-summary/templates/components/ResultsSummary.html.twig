@@ -5,6 +5,9 @@
     from, to, total  the numbers of the page
     summary          text with {from}, {to} and {count} placeholders
     emptyText        text when total is 0
+    size             the size of the text (default sm)
+
+  Built on Text:Muted, so it needs the typography recipe.
 #}
 {%- props
     ## int The first result of the page.
@@ -16,12 +19,14 @@
     ## string The text, with {from}, {to} and {count} replaced.
     summary = 'Showing {from} to {to} of {count} results',
     ## string The text when there is no result.
-    emptyText = 'No results'
+    emptyText = 'No results',
+    ## 'xs'|'sm'|'base'|'lg'|'xl'|'2xl' The size of the text.
+    size = 'sm'
 -%}
-<p {{ attributes.defaults({class: 'text-sm text-muted-foreground'|tailwind_classes}) }}>
+<twig:Text:Muted :size="size" {{ ...attributes }}>
     {%- if total > 0 -%}
         {{- summary|replace({'{from}': from, '{to}': to, '{count}': total}) -}}
     {%- else -%}
         {{- emptyText -}}
     {%- endif -%}
-</p>
+</twig:Text:Muted>
