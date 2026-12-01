@@ -1,0 +1,11 @@
+{
+    "type": "component",
+    "name": "StickyBar",
+    "description": "A bar of actions stuck to the bottom of the page: full width, or a floating rounded bar inside an inset or floating PageLayout.",
+    "copy-files": {
+        "templates/": "templates/"
+    },
+    "dependencies": {
+        "composer": []
+    }
+}

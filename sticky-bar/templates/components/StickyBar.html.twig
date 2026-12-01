@@ -1,0 +1,37 @@
+{#
+ # A bar of actions stuck to the bottom of the page while the content scrolls (Save / Cancel, a pending change, a step footer).
+ #
+ # Slot `default`: the actions, on the end side. Slot `start`: what goes on the start side (a status, a hint).
+ #
+ # `variant="auto"` follows the layout: inside a PageLayout with an inset or floating sidebar the bar is a rounded floating card,
+ # everywhere else it is a full width bar with a top border.
+ #}
+{%- props
+    ## 'auto'|'full'|'floating' Full width bar, floating rounded bar, or follow the layout (floating in an inset or floating PageLayout).
+    variant = 'auto',
+    ## bool Let a full width bar reach the edges of the page content, cancelling its padding.
+    bleed = true,
+    ## string Accessible name of the bar.
+    label = 'Actions'
+-%}
+{%- set variants = '[data-variant=inset],[data-variant=floating]' -%}
+{%- set full = 'bottom-0 border-t' ~ (bleed ? ' -mx-4 md:-mx-6' : '') -%}
+{%- set floating = 'bottom-4 rounded-xl border shadow-lg' -%}
+{%- set classes = {
+    full: full,
+    floating: floating,
+    auto: full ~ ' group-has-[' ~ variants ~ ']/sidebar-wrapper:bottom-4 group-has-[' ~ variants ~ ']/sidebar-wrapper:mx-0 group-has-[' ~ variants ~ ']/sidebar-wrapper:md:mx-0 group-has-[' ~ variants ~ ']/sidebar-wrapper:rounded-xl group-has-[' ~ variants ~ ']/sidebar-wrapper:border group-has-[' ~ variants ~ ']/sidebar-wrapper:shadow-lg',
+} -%}
+{%- set startHtml %}{% block start %}{% endblock %}{% endset -%}
+<div
+    role="region"
+    aria-label="{{ label }}"
+    data-slot="sticky-bar"
+    data-variant="{{ variant }}"
+    {{ attributes.defaults({
+        class: ('sticky z-20 mt-6 flex flex-wrap items-center gap-3 bg-background/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/80 ' ~ (classes[variant] ?? classes.auto))|tailwind_classes,
+    }) }}
+>
+    {%- if startHtml|trim is not empty %}<div data-slot="sticky-bar-start" class="flex min-w-0 flex-1 items-center gap-2 text-sm text-muted-foreground">{{ startHtml|raw }}</div>{% endif %}
+    <div data-slot="sticky-bar-actions" class="ms-auto flex items-center gap-2">{% block content %}{% endblock %}</div>
+</div>
