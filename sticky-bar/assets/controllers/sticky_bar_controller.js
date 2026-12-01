@@ -4,7 +4,7 @@ import { Controller } from '@hotwired/stimulus';
  * StickyBar (card variant): sets data-stuck="true" while the bar floats at the bottom of the viewport and
  * data-stuck="false" once the end of its container reaches it. A 1px sentinel placed right after the bar is
  * watched with an IntersectionObserver whose bottom edge is raised by the sticky offset of the bar.
- * The spacing comes from the card: the left and right padding of the element before the bar (the card content)
+ * The spacing comes from the card: the left and right padding of the nearest element before the bar that has some (the card content)
  * become --sticky-bar-start and --sticky-bar-end, the bottom padding of the card becomes --sticky-bar-edge, and
  * the gap of the card becomes --sticky-bar-gap and pulls the sentinel back onto the bottom edge of the bar.
  * `sticky-bar:change` fires on every change with { stuck }.
@@ -23,12 +23,11 @@ export default class extends Controller {
 
     measure() {
         const set = (name, value) => (value === null ? this.element.style.removeProperty(name) : this.element.style.setProperty(name, `${value}px`));
-        const content = this.element.previousElementSibling;
-        const contentStyle = content ? getComputedStyle(content) : null;
+        const inset = this.contentInset();
         const card = this.element.parentElement;
         const edge = card ? parseFloat(getComputedStyle(card).paddingBottom) : NaN;
-        set('--sticky-bar-start', contentStyle ? parseFloat(contentStyle.paddingLeft) || 0 : null);
-        set('--sticky-bar-end', contentStyle ? parseFloat(contentStyle.paddingRight) || 0 : null);
+        set('--sticky-bar-start', inset ? inset.left : null);
+        set('--sticky-bar-end', inset ? inset.right : null);
         set('--sticky-bar-edge', edge > 0 ? edge : null);
         const gap = card ? parseFloat(getComputedStyle(card).rowGap) : NaN;
         set('--sticky-bar-gap', Number.isNaN(gap) ? null : gap);
@@ -36,6 +35,19 @@ export default class extends Controller {
         if (sentinel?.hasAttribute('data-sticky-bar-sentinel')) {
             sentinel.style.marginTop = Number.isNaN(gap) ? '' : `${-(gap + 1)}px`;
         }
+    }
+
+    contentInset() {
+        for (let node = this.element.previousElementSibling; node; node = node.previousElementSibling) {
+            const style = getComputedStyle(node);
+            const left = parseFloat(style.paddingLeft) || 0;
+            const right = parseFloat(style.paddingRight) || 0;
+            if (left > 0 || right > 0) {
+                return { left, right };
+            }
+        }
+
+        return null;
     }
 
     observe() {

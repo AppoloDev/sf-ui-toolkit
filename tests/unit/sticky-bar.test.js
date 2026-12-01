@@ -89,6 +89,12 @@ describe('the spacing taken from the card', () => {
         expect(element.style.getPropertyValue('--sticky-bar-end')).toBe('24px');
     });
 
+    it('skips the elements without padding to find the content', async () => {
+        const { element } = await mount(`<div class="card"><div style="padding-left: 8px; padding-right: 8px"></div><div></div><div data-controller="sticky-bar" data-stuck="false" style="bottom: 16px"></div><div data-sticky-bar-sentinel></div></div>`);
+
+        expect(element.style.getPropertyValue('--sticky-bar-start')).toBe('8px');
+    });
+
     it('uses the bottom padding of the card as its edge distance', async () => {
         const { element } = await mount();
 
@@ -111,7 +117,7 @@ describe('the spacing taken from the card', () => {
         const { element } = await mount(`<div class="card"><div class="content"></div><div data-controller="sticky-bar" data-stuck="false" style="bottom: 16px"></div><div data-sticky-bar-sentinel></div></div>`);
 
         expect(element.style.getPropertyValue('--sticky-bar-edge')).toBe('');
-        expect(element.style.getPropertyValue('--sticky-bar-start')).toBe('0px');
+        expect(element.style.getPropertyValue('--sticky-bar-start')).toBe('');
     });
 
     it('leaves the side margins alone without an element before the bar', async () => {
