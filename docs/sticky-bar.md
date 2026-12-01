@@ -91,6 +91,55 @@ Rounded and floating: the bar follows the inset layout.
 </twig:PageLayout>
 ```
 
+### Short Page
+
+When the page is shorter than the screen the bar goes to the bottom of it instead of following the content, as long as its parent is a flex column, which the content of a `PageLayout` is.
+
+<!-- height: 480 -->
+
+```twig
+<twig:PageLayout variant="inset" cookieName="" embedded minHeight="420px">
+    <twig:block name="sidebar">
+        <twig:Sidebar:Content>
+            <twig:Sidebar:Group>
+                <twig:Sidebar:GroupContent>
+                    <twig:Sidebar:Menu>
+                        <twig:Sidebar:MenuItem>
+                            <twig:Sidebar:MenuButton as="a" href="#" active>
+                                Settings
+                            </twig:Sidebar:MenuButton>
+                        </twig:Sidebar:MenuItem>
+                    </twig:Sidebar:Menu>
+                </twig:Sidebar:GroupContent>
+            </twig:Sidebar:Group>
+        </twig:Sidebar:Content>
+    </twig:block>
+    <twig:block name="header">
+        Project settings
+    </twig:block>
+    <twig:block name="content">
+        <twig:Card>
+            <twig:Card:Header>
+                <twig:Card:Title>
+                    General
+                </twig:Card:Title>
+            </twig:Card:Header>
+            <twig:Card:Content>
+                <twig:Input value="Atlas" aria-label="Name" />
+            </twig:Card:Content>
+        </twig:Card>
+        <twig:StickyBar>
+            <twig:Button variant="outline">
+                Cancel
+            </twig:Button>
+            <twig:Button>
+                Save
+            </twig:Button>
+        </twig:StickyBar>
+    </twig:block>
+</twig:PageLayout>
+```
+
 ### Plain Sidebar
 
 Full width: the sidebar is a plain column, so the bar spans the content.

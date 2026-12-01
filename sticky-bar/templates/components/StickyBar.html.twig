@@ -51,13 +51,14 @@
 </div>
 <div data-sticky-bar-sentinel aria-hidden="true" class="pointer-events-none -mt-[calc(var(--card-spacing,1rem)+1px)] h-px"></div>
 {%- else -%}
+<div aria-hidden="true" class="h-6 shrink-0"></div>
 <div
     role="region"
     aria-label="{{ label }}"
     data-slot="sticky-bar"
     data-variant="{{ variant }}"
     {{ attributes.defaults({
-        class: ('sticky z-20 mt-6 flex flex-wrap items-center gap-3 bg-background/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/80 ' ~ (classes[variant] ?? classes.auto))|tailwind_classes,
+        class: ('sticky z-20 mt-auto flex flex-wrap items-center gap-3 bg-background/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/80 ' ~ (classes[variant] ?? classes.auto))|tailwind_classes,
     }) }}
 >
     {%- if startHtml|trim is not empty %}<div data-slot="sticky-bar-start" class="flex min-w-0 flex-1 items-center gap-2 text-sm text-muted-foreground">{{ startHtml|raw }}</div>{% endif %}
