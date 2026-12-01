@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-30T20:34:56.996Z",
- "commit": "4a2b7c3",
+ "updated": "2026-12-01T10:20:33.478Z",
+ "commit": "3da2403",
  "recipes": {
   "cascader": {
    "status": "passed",
@@ -295,6 +295,80 @@
     {
      "suite": "which field it acts on",
      "name": "does nothing when the group has no text or password field",
+     "status": "passed",
+     "error": null
+    }
+   ]
+  },
+  "sticky-bar": {
+   "status": "passed",
+   "passed": 11,
+   "failed": 0,
+   "total": 11,
+   "tests": [
+    {
+     "suite": "the sticky state",
+     "name": "starts docked",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the sticky state",
+     "name": "is stuck while the sentinel is below the screen",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the sticky state",
+     "name": "docks when the sentinel comes into view",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the sticky state",
+     "name": "stays docked once the card has been scrolled past",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the sticky state",
+     "name": "fires sticky-bar:change only when the state changes",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the observer",
+     "name": "raises its bottom edge by the sticky offset of the bar",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the observer",
+     "name": "watches the viewport when no ancestor scrolls",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the observer",
+     "name": "watches the nearest scrolling ancestor",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the observer",
+     "name": "is rebuilt when the window is resized",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the observer",
+     "name": "does nothing without a sentinel right after the bar",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the observer",
+     "name": "stops watching when removed",
      "status": "passed",
      "error": null
     }
