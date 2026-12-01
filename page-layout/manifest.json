@@ -1,0 +1,17 @@
+{
+    "type": "block",
+    "name": "PageLayout",
+    "description": "Page layout with a sidebar (inset, plain or floating) or a top navigation bar: header, content width, sticky header, footer and a mobile menu. Every region is a slot.",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "composer": [
+            "symfony/ux-icons",
+            "twig/extra-bundle",
+            "twig/html-extra:^3.24.0",
+            "symfony/ux-twig-component:^3.5",
+            "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
+        ]
+    }
+}

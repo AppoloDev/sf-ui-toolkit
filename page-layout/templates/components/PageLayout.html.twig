@@ -1,0 +1,130 @@
+{#
+ # PageLayout: the frame of a page. It places the regions; the content of each one is yours.
+ #
+ # Variants
+ #   inset, sidebar, floating   a sidebar on the side (the official Sidebar) next to a header and the content
+ #   top-nav                    no sidebar: a header with a brand, a navigation, actions, and a menu in a drawer on small screens
+ #
+ # Slots
+ #   sidebar   the Sidebar:Header, Sidebar:Content and Sidebar:Footer of the sidebar variants
+ #   header    the title area of the header (a breadcrumb, a page title) of the sidebar variants
+ #   brand     the logo of the top-nav header
+ #   nav       the navigation of the top-nav header, from md up (a NavigationMenu)
+ #   mobile    the navigation shown in the drawer below md in top-nav; the menu button only exists when it is filled
+ #   actions   the right end of the header (buttons, a theme toggle, an avatar menu)
+ #   default   the page content
+ #   footer    below the content
+ #}
+{%- props
+    ## 'inset'|'sidebar'|'floating'|'top-nav' The layout: a sidebar next to the page (inset: the page is a rounded panel), or a navigation bar on top.
+    variant = 'inset',
+    ## 'left'|'right' On which side the sidebar sits (sidebar variants).
+    side = 'left',
+    ## 'offcanvas'|'icon'|'none' How the desktop sidebar collapses: slides away, shrinks to icons, or never.
+    collapsible = 'offcanvas',
+    ## bool Whether the sidebar starts open when no saved choice exists.
+    defaultOpen = true,
+    ## string Cookie that remembers the sidebar state; empty to not remember it.
+    cookieName = 'sidebar:state',
+    ## string Letter used with Ctrl or Cmd to toggle the sidebar; empty for no shortcut.
+    keyboardShortcut = 'b',
+    ## 'full'|'wide'|'narrow' The width of the content: the whole space, up to 80rem, or up to 48rem.
+    container = 'full',
+    ## bool Keep the header at the top while the page scrolls.
+    stickyHeader = true,
+    ## string The minimum height of the layout, any CSS length (100svh by default); set a fixed value to embed it in a box.
+    minHeight = '100svh',
+    ## string Unique id of the layout, used by the sidebar and the drawer; generated when omitted.
+    id = null,
+    ## string Accessible name of the sidebar.
+    sidebarLabel = 'Sidebar',
+    ## string Accessible name of the sidebar toggle.
+    toggleLabel = 'Toggle sidebar',
+    ## string Accessible name of the menu button and title of the drawer in top-nav.
+    menuLabel = 'Menu',
+    ## string Description of the drawer for screen readers in top-nav.
+    menuDescription = 'Navigation links'
+-%}
+{%- set sidebarHtml %}{% block sidebar %}{% endblock %}{% endset -%}
+{%- set headerHtml %}{% block header %}{% endblock %}{% endset -%}
+{%- set brandHtml %}{% block brand %}{% endblock %}{% endset -%}
+{%- set navHtml %}{% block nav %}{% endblock %}{% endset -%}
+{%- set mobileHtml %}{% block mobile %}{% endblock %}{% endset -%}
+{%- set actionsHtml %}{% block actions %}{% endblock %}{% endset -%}
+{%- set contentHtml %}{% block content %}{% endblock %}{% endset -%}
+{%- set footerHtml %}{% block footer %}{% endblock %}{% endset -%}
+{%- set layoutId = id ?? ('page-layout-' ~ random()) -%}
+{%- set widths = {narrow: 'max-w-3xl', wide: 'max-w-7xl', full: ''} -%}
+{%- set box = 'mx-auto w-full ' ~ (widths[container] ?? '') -%}
+{%- set sticky = stickyHeader ? 'sticky top-0 z-30' : '' -%}
+{%- if 'top-nav' == variant %}
+<div
+    data-slot="page-layout"
+    data-variant="top-nav"
+    {{ attributes.defaults({
+        class: 'flex w-full flex-col bg-background text-foreground'|tailwind_classes,
+        style: 'min-height: ' ~ minHeight,
+    }) }}
+>
+    <header data-slot="page-layout-header" class="{{ ('border-b bg-background ' ~ sticky)|tailwind_classes }}">
+        <div class="flex h-14 items-center gap-3 px-4 md:px-6 {{ box }}">
+            {%- if mobileHtml|trim is not empty %}
+            <div class="md:hidden">
+                <twig:Sheet :id="layoutId ~ '-menu'" side="left">
+                    <twig:Sheet:Trigger>
+                        <twig:Button variant="ghost" size="icon" aria-label="{{ menuLabel }}" {{ ...sheet_trigger_attrs }}>
+                            <twig:ux:icon name="lucide:menu" aria-hidden="true" />
+                        </twig:Button>
+                    </twig:Sheet:Trigger>
+                    <twig:Sheet:Content>
+                        <twig:Sheet:Header>
+                            <twig:Sheet:Title>{{ menuLabel }}</twig:Sheet:Title>
+                            <twig:Sheet:Description class="sr-only">{{ menuDescription }}</twig:Sheet:Description>
+                        </twig:Sheet:Header>
+                        <div class="px-4 pb-4">{{ mobileHtml|raw }}</div>
+                    </twig:Sheet:Content>
+                </twig:Sheet>
+            </div>
+            {%- endif %}
+            {%- if brandHtml|trim is not empty %}<div class="flex shrink-0 items-center gap-2">{{ brandHtml|raw }}</div>{% endif %}
+            {%- if navHtml|trim is not empty %}<div class="hidden md:flex">{{ navHtml|raw }}</div>{% endif %}
+            <div class="ms-auto flex items-center gap-2">{{ actionsHtml|raw }}</div>
+        </div>
+    </header>
+    <main data-slot="page-layout-content" class="flex-1 p-4 md:p-6">
+        <div class="{{ box }}">{{ contentHtml|raw }}</div>
+    </main>
+    {%- if footerHtml|trim is not empty %}
+    <footer data-slot="page-layout-footer" class="border-t px-4 py-4 md:px-6"><div class="{{ box }}">{{ footerHtml|raw }}</div></footer>
+    {%- endif %}
+</div>
+{%- else %}
+<twig:Sidebar:Provider
+    :id="layoutId"
+    :defaultOpen="defaultOpen"
+    :cookieName="cookieName"
+    :keyboardShortcut="keyboardShortcut"
+    class="group/sidebar-wrapper flex w-full has-[[data-variant=inset]]:bg-sidebar"
+    style="min-height: {{ minHeight }}; --sidebar-width: 16rem; --sidebar-width-icon: 3rem; --sidebar-width-mobile: 18rem;"
+>
+    <twig:Sidebar :variant="variant" :side="side" :collapsible="collapsible" :label="sidebarLabel">
+        {{ sidebarHtml|raw }}
+        <twig:Sidebar:Rail />
+    </twig:Sidebar>
+    <twig:Sidebar:Inset>
+        <header data-slot="page-layout-header" class="{{ ('flex h-14 shrink-0 items-center gap-2 bg-background px-4 ' ~ ('inset' == variant ? 'rounded-t-xl ' : 'border-b ') ~ sticky)|tailwind_classes }}">
+            <twig:Sidebar:Trigger :label="toggleLabel">
+                <twig:ux:icon name="lucide:panel-left" aria-hidden="true" />
+            </twig:Sidebar:Trigger>
+            {%- if headerHtml|trim is not empty %}<div class="flex min-w-0 items-center gap-2">{{ headerHtml|raw }}</div>{% endif %}
+            {%- if actionsHtml|trim is not empty %}<div class="ms-auto flex items-center gap-2">{{ actionsHtml|raw }}</div>{% endif %}
+        </header>
+        <div data-slot="page-layout-content" class="flex-1 p-4 md:p-6">
+            <div class="{{ box }}">{{ contentHtml|raw }}</div>
+        </div>
+        {%- if footerHtml|trim is not empty %}
+        <footer data-slot="page-layout-footer" class="border-t px-4 py-4 md:px-6"><div class="{{ box }}">{{ footerHtml|raw }}</div></footer>
+        {%- endif %}
+    </twig:Sidebar:Inset>
+</twig:Sidebar:Provider>
+{%- endif %}
