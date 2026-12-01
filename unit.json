@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T10:20:33.478Z",
- "commit": "3da2403",
+ "updated": "2026-12-01T10:58:40.182Z",
+ "commit": "1b9c495",
  "recipes": {
   "cascader": {
    "status": "passed",
@@ -302,9 +302,9 @@
   },
   "sticky-bar": {
    "status": "passed",
-   "passed": 11,
+   "passed": 16,
    "failed": 0,
-   "total": 11,
+   "total": 16,
    "tests": [
     {
      "suite": "the sticky state",
@@ -333,6 +333,36 @@
     {
      "suite": "the sticky state",
      "name": "fires sticky-bar:change only when the state changes",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the spacing taken from the card",
+     "name": "uses the padding of the content before the bar as its side margins",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the spacing taken from the card",
+     "name": "uses the bottom padding of the card as its edge distance",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the spacing taken from the card",
+     "name": "pulls the sentinel back by the gap of the card",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the spacing taken from the card",
+     "name": "leaves the defaults alone without padding on the card",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the spacing taken from the card",
+     "name": "leaves the side margins alone without an element before the bar",
      "status": "passed",
      "error": null
     },
