@@ -263,7 +263,7 @@ Full width: the sidebar is a plain column, so the bar spans the content.
 
 ### Card
 
-`variant="card"` as the last child of a Card. While the end of the card is below the screen the bar is stuck: it floats `--card-spacing` above the bottom of the screen with its own surface. At the end of the card it docks and its surface disappears.
+`variant="card"` as the last child of a Card. While the end of the card is below the screen the bar is stuck: it floats `--card-spacing` above the bottom of the screen, as wide as the card content, with its own surface and padding. At the end of the card it docks and its surface disappears.
 
 <!-- height: 480 -->
 
@@ -490,7 +490,7 @@ The docked bar has no style of its own, so it works in a card with no ring and n
 
 ## Extending
 
-The `card` variant sets `data-stuck="true"` while the bar floats and `data-stuck="false"` once it is docked, and dispatches `sticky-bar:change` with `detail.stuck` on every change. Its look is keyed on that attribute (`data-[stuck=true]:before:...` on the surface), so a class passed to the bar can restyle either state. The bar uses the `--card-spacing` custom property of the Card for its side margins and its offset from the bottom of the screen. The state is detected with an IntersectionObserver on a 1px element placed after the bar, in every browser.
+The `card` variant sets `data-stuck="true"` while the bar floats and `data-stuck="false"` once it is docked, and dispatches `sticky-bar:change` with `detail.stuck` on every change. The bar is its own surface: its side margins are the `--card-spacing` of the Card, so the floating bar is exactly as wide as the card content. Its look is keyed on that attribute (`data-[stuck=true]:...`), so a class passed to the bar can restyle either state. Floating, it has `p-3`, a ring, a shadow, a background and a blur; docked, it has no padding and no style, and its buttons align with the fields above. The vertical margin changes with the padding (`-my-3` while floating), so the space the bar takes in the card is the same in both states. The ring is a `box-shadow`, so it takes no space either. The state is detected with an IntersectionObserver on a 1px element placed after the bar, in every browser.
 
 ## API
 

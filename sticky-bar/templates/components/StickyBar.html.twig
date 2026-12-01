@@ -6,9 +6,9 @@
  # `variant="auto"` follows the layout: inside a PageLayout with an inset or floating sidebar the bar is a rounded floating card,
  # everywhere else it is a full width bar with a top border.
  #
- # `variant="card"` is for the last child of a Card: it floats at the bottom of the viewport with its own surface while the end of
- # the card is out of sight (`data-stuck="true"`), and docks into the card without any style of its own once the end of the card
- # is reached (`data-stuck="false"`). The Card needs overflow-clip (the `card` recipe of this kit).
+ # `variant="card"` is for the last child of a Card: it floats at the bottom of the viewport, as wide as the card content, with its own
+ # surface and padding while the end of the card is out of sight (`data-stuck="true"`), and docks into the card without any padding or
+ # style of its own once the end of the card is reached (`data-stuck="false"`). The Card needs overflow-clip (the `card` recipe of this kit).
  #}
 {%- props
     ## 'auto'|'full'|'floating'|'card' Full width bar, floating rounded bar, follow the layout (floating in an inset or floating PageLayout), or dock into the Card it ends.
@@ -26,9 +26,9 @@
     floating: floating,
     auto: full ~ ' group-has-[' ~ variants ~ ']/sidebar-wrapper:bottom-4 group-has-[' ~ variants ~ ']/sidebar-wrapper:mx-0 group-has-[' ~ variants ~ ']/sidebar-wrapper:md:mx-0 group-has-[' ~ variants ~ ']/sidebar-wrapper:rounded-xl group-has-[' ~ variants ~ ']/sidebar-wrapper:border group-has-[' ~ variants ~ ']/sidebar-wrapper:shadow-lg',
 } -%}
-{%- set cardBar = 'sticky bottom-[calc(var(--card-spacing,1rem)+0.75rem)] isolate z-20 mx-[var(--card-spacing,1rem)] flex flex-wrap items-center gap-3 '
-    ~ 'before:pointer-events-none before:absolute before:-inset-3 before:-z-10 before:rounded-none before:border before:border-transparent before:bg-transparent before:transition-[box-shadow,background-color,border-color,border-radius] before:duration-200 '
-    ~ 'data-[stuck=true]:before:rounded-xl data-[stuck=true]:before:border-border data-[stuck=true]:before:bg-background/90 data-[stuck=true]:before:shadow-lg data-[stuck=true]:before:backdrop-blur-md' -%}
+{%- set cardBar = 'sticky bottom-[calc(var(--card-spacing,1rem)+0.75rem)] z-20 mx-[var(--card-spacing,1rem)] flex flex-wrap items-center gap-3 rounded-none bg-transparent p-0 ring-1 ring-transparent '
+    ~ 'transition-[padding,margin,box-shadow,background-color,border-radius] duration-200 '
+    ~ 'data-[stuck=true]:-my-3 data-[stuck=true]:rounded-xl data-[stuck=true]:bg-background/90 data-[stuck=true]:p-3 data-[stuck=true]:shadow-lg data-[stuck=true]:ring-border data-[stuck=true]:backdrop-blur-md' -%}
 {%- set startHtml %}{% block start %}{% endblock %}{% endset -%}
 {%- set contentHtml %}{% block content %}{% endblock %}{% endset -%}
 {%- if 'card' == variant -%}
