@@ -624,12 +624,12 @@ For a rail of icons with a navigation panel, use `AppShell` (see "Extending").
 
 ### Content Wrapper
 
-In the inset variant the content sits in a rounded card by default (`min-h-full space-y-6 rounded-xl bg-card p-4 md:p-6`); `contentClass` replaces those classes.
+The `contentWrapper` block sits right under the header and replaces the padded area: put your own wrapper in it and the `content` block inside. Here the page is a card that fills the rest of the panel, so nothing cuts the header from the content.
 
 <!-- height: 360 -->
 
 ```twig
-<twig:PageLayout variant="inset" contentClass="space-y-4 rounded-none bg-transparent p-0" cookieName="" embedded minHeight="320px">
+<twig:PageLayout variant="inset" cookieName="" embedded minHeight="320px">
     <twig:block name="sidebar">
         <twig:Sidebar:Content>
             <twig:Sidebar:Group>
@@ -648,33 +648,37 @@ In the inset variant the content sits in a rounded card by default (`min-h-full 
     <twig:block name="header">
         Dashboard
     </twig:block>
-    <twig:block name="content">
-        <twig:Card>
-            <twig:Card:Header>
-                <twig:Card:Title>
-                    Overview
-                </twig:Card:Title>
-            </twig:Card:Header>
-        </twig:Card>
-        <twig:Card>
-            <twig:Card:Header>
-                <twig:Card:Title>
-                    Activity
-                </twig:Card:Title>
-            </twig:Card:Header>
-        </twig:Card>
+    <twig:block name="contentWrapper">
+        <div class="min-h-full space-y-6 rounded-xl bg-card p-4 md:p-6">
+            <twig:block name="content">
+                <twig:Card>
+                    <twig:Card:Header>
+                        <twig:Card:Title>
+                            Overview
+                        </twig:Card:Title>
+                    </twig:Card:Header>
+                </twig:Card>
+                <twig:Card>
+                    <twig:Card:Header>
+                        <twig:Card:Title>
+                            Activity
+                        </twig:Card:Title>
+                    </twig:Card:Header>
+                </twig:Card>
+            </twig:block>
+        </div>
     </twig:block>
 </twig:PageLayout>
 ```
 
 ### Content Wrapper In A Plain Sidebar
 
-The other variants have no wrapper styles; give `contentClass` to add some.
+The same block works in every variant. The `container` width and the default padding belong to the block, so a wrapper of your own sets its own.
 
 <!-- height: 360 -->
 
 ```twig
-<twig:PageLayout variant="sidebar" contentClass="space-y-6 rounded-xl border bg-card p-6" cookieName="" embedded minHeight="320px">
+<twig:PageLayout variant="sidebar" cookieName="" embedded minHeight="320px">
     <twig:block name="sidebar">
         <twig:Sidebar:Content>
             <twig:Sidebar:Group>
@@ -693,21 +697,25 @@ The other variants have no wrapper styles; give `contentClass` to add some.
     <twig:block name="header">
         Dashboard
     </twig:block>
-    <twig:block name="content">
-        <twig:Card>
-            <twig:Card:Header>
-                <twig:Card:Title>
-                    Overview
-                </twig:Card:Title>
-            </twig:Card:Header>
-        </twig:Card>
-        <twig:Card>
-            <twig:Card:Header>
-                <twig:Card:Title>
-                    Activity
-                </twig:Card:Title>
-            </twig:Card:Header>
-        </twig:Card>
+    <twig:block name="contentWrapper">
+        <div class="m-4 min-h-full space-y-6 rounded-xl border bg-card p-6">
+            <twig:block name="content">
+                <twig:Card>
+                    <twig:Card:Header>
+                        <twig:Card:Title>
+                            Overview
+                        </twig:Card:Title>
+                    </twig:Card:Header>
+                </twig:Card>
+                <twig:Card>
+                    <twig:Card:Header>
+                        <twig:Card:Title>
+                            Activity
+                        </twig:Card:Title>
+                    </twig:Card:Header>
+                </twig:Card>
+            </twig:block>
+        </div>
     </twig:block>
 </twig:PageLayout>
 ```
@@ -922,7 +930,6 @@ A layout with an icon rail and a collapsible panel is the job of the `AppShell` 
 | `stickyHeader` | `bool` | `true` | Keep the header at the top while the page scrolls. |
 | `minHeight` | `string` | `100svh` | Minimum height of the layout, any CSS length. |
 | `embedded` | `bool` | `false` | Set it when the layout sits in a box instead of taking the whole screen: the sidebar then follows the height of the layout, not of the window. |
-| `contentClass` | `string` | `null` | Classes of the wrapper around the content, replacing the default ones (a rounded card with padding in the inset variant, none in the others); an empty string removes the wrapper styles. |
 | `id` | `string` | generated | Unique id of the layout, used by the sidebar and the drawer. |
 | `sidebarLabel` | `string` | `Sidebar` | Accessible name of the sidebar. |
 | `toggleLabel` | `string` | `Toggle sidebar` | Accessible name of the sidebar toggle. |
@@ -932,6 +939,7 @@ A layout with an icon rail and a collapsible panel is the job of the `AppShell` 
 | Block | Description |
 | --- | --- |
 | `default` | The page content. |
+| `contentWrapper` | Everything under the header: replaces the padded, width-limited area around the content. Put the `content` block inside it. |
 | `sidebar` | The content of the sidebar (sidebar variants). |
 | `header` | The title area of the header, next to the toggle (sidebar variants). |
 | `brand` | The logo of the header (top-nav). |

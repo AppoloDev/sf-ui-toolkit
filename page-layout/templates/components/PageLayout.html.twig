@@ -12,7 +12,8 @@
  #   nav       the navigation of the top-nav header, from md up (a NavigationMenu)
  #   mobile    the navigation shown in the drawer below md in top-nav; the menu button only exists when it is filled
  #   actions   the right end of the header (buttons, a theme toggle, an avatar menu)
- #   default   the page content
+ #   content   the page content
+ #   contentWrapper   everything under the header, replacing the padded area; put the `content` block inside it
  #   footer    below the content
  #}
 {%- props
@@ -36,8 +37,6 @@
     minHeight = '100svh',
     ## bool Set it when the layout sits in a box instead of taking the whole screen: the sidebar then follows the height of the layout instead of the height of the window.
     embedded = false,
-    ## string Classes of the wrapper around the content, replacing the default ones (a rounded card with padding in the inset variant, none in the others); an empty string removes the wrapper styles.
-    contentClass = null,
     ## string Unique id of the layout, used by the sidebar and the drawer; generated when omitted.
     id = null,
     ## string Accessible name of the sidebar.
@@ -49,19 +48,17 @@
     ## string Description of the drawer for screen readers in top-nav.
     menuDescription = 'Navigation links'
 -%}
+{%- set widths = {narrow: 'max-w-3xl', wide: 'max-w-7xl', full: ''} -%}
+{%- set box = 'mx-auto w-full ' ~ (widths[container] ?? '') -%}
 {%- set sidebarHtml %}{% block sidebar %}{% endblock %}{% endset -%}
 {%- set headerHtml %}{% block header %}{% endblock %}{% endset -%}
 {%- set brandHtml %}{% block brand %}{% endblock %}{% endset -%}
 {%- set navHtml %}{% block nav %}{% endblock %}{% endset -%}
 {%- set mobileHtml %}{% block mobile %}{% endblock %}{% endset -%}
 {%- set actionsHtml %}{% block actions %}{% endblock %}{% endset -%}
-{%- set contentHtml %}{% block content %}{% endblock %}{% endset -%}
+{%- set contentHtml %}{% block contentWrapper %}<div data-slot="page-layout-body" class="flex flex-1 flex-col p-4 md:p-6"><div class="flex flex-1 flex-col {{ box }}">{% block content %}{% endblock %}</div></div>{% endblock %}{% endset -%}
 {%- set footerHtml %}{% block footer %}{% endblock %}{% endset -%}
 {%- set layoutId = id ?? ('page-layout-' ~ random()) -%}
-{%- set widths = {narrow: 'max-w-3xl', wide: 'max-w-7xl', full: ''} -%}
-{%- set box = 'mx-auto w-full ' ~ (widths[container] ?? '') -%}
-{%- set surface = contentClass ?? ('inset' == variant ? 'min-h-full space-y-6 rounded-xl bg-card p-4 md:p-6' : '') -%}
-{%- set wrapper = ('flex-1 ' ~ surface)|tailwind_classes -%}
 {%- set sticky = stickyHeader ? 'sticky top-0 z-30' : '' -%}
 {%- if 'top-nav' == variant %}
 <div
@@ -97,8 +94,8 @@
             <div class="ms-auto flex items-center gap-2">{{ actionsHtml|raw }}</div>
         </div>
     </header>
-    <main data-slot="page-layout-content" class="flex flex-1 flex-col p-4 md:p-6">
-        <div class="flex flex-1 flex-col {{ box }}"><div data-slot="page-layout-surface" class="{{ wrapper }}">{{ contentHtml|raw }}</div></div>
+    <main data-slot="page-layout-content" class="flex flex-1 flex-col">
+        {{ contentHtml|raw }}
     </main>
     {%- if footerHtml|trim is not empty %}
     <footer data-slot="page-layout-footer" class="border-t px-4 py-4 md:px-6"><div class="{{ box }}">{{ footerHtml|raw }}</div></footer>
@@ -125,8 +122,8 @@
             {%- if headerHtml|trim is not empty %}<div class="flex min-w-0 items-center gap-2">{{ headerHtml|raw }}</div>{% endif %}
             {%- if actionsHtml|trim is not empty %}<div class="ms-auto flex items-center gap-2">{{ actionsHtml|raw }}</div>{% endif %}
         </header>
-        <div data-slot="page-layout-content" class="flex flex-1 flex-col {{ 'inset' == variant and contentClass is null ? 'bg-muted/40 p-2 md:p-3' : 'p-4 md:p-6' }}">
-            <div class="flex flex-1 flex-col {{ box }}"><div data-slot="page-layout-surface" class="{{ wrapper }}">{{ contentHtml|raw }}</div></div>
+        <div data-slot="page-layout-content" class="flex flex-1 flex-col">
+            {{ contentHtml|raw }}
         </div>
         {%- if footerHtml|trim is not empty %}
         <footer data-slot="page-layout-footer" class="border-t px-4 py-4 md:px-6"><div class="{{ box }}">{{ footerHtml|raw }}</div></footer>
