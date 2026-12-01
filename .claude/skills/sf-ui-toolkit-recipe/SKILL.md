@@ -38,7 +38,46 @@ The model is `rich-text-editor`, which depends on TipTap (`@tiptap/core` and `@t
 
 `docs-site/` is a Symfony app: `src/Command/BuildDocsCommand.php` parses the Markdown, `templates/` renders it, `assets/docs.js` handles tabs, copy, widths and the theme switch. Twig 3 rules apply (no `for ... if`, use `|filter`). After the deploy, check https://appolodev.github.io/sf-ui-toolkit/<slug>.html and `preview/<slug>-<n>.html` (a minute after the push the cache can still serve the old page).
 
+## Docs examples
+
+- `<!-- height: N -->` sets the minimum height of a preview; the frame then grows with its content.
+- `<!-- autoscroll -->` (with a `height`) makes the preview a frame of that fixed height whose page scrolls by itself: down, pause, up, pause, in a loop, until the first wheel, key or touch. Use it for sticky behaviour (a sticky bar, a sticky header). The example must be taller than the frame, otherwise there is nothing to scroll.
+- Examples are written one tag per line, nested, without `{% for %}` loops, with the components of the shadcn kit and of this kit (`Field`, `Input`, `NativeSelect`, `Table`, `Badge`, `Button`, `Empty`, `Card`, `Heading`, `Text`) and never a hand-made `<div class>` that imitates one. After generating examples with a script, re-indent them (one level per open tag) and read one.
+- A page that needs other recipes of this kit lists them in `## Installation` as ``- `slug` of this kit``; a block lists the official recipes it composes (card, table, button, empty...).
+- Every example is a real render: after a push, read the Docs workflow log (`gh run view <id> --log | grep -i "not rendered\|\[critical"`). `not rendered` means an unclosed tag, `critical` a Twig error with its line.
+
+## Docs site internals
+
+- `app:build-docs` reads `docs/*.md` and each `<slug>/manifest.json`; a page of a block recipe needs `"type": "block"` in the manifest, otherwise the build asks for a category.
+- The stylesheets of the recipes (`<slug>/assets/styles/*.css`) are appended to the Tailwind block of every preview, after `kit.css`, so plain CSS using the shadcn variables (`--input`, `--ring`, `--popover`, `--accent`, `--border`, `--radius`...) renders as in an application.
+- Controllers of the recipes are registered by `controllers.js`, named after the file (`foo_bar_controller.js` is `foo-bar`). A controller that belongs to a bundle outside the kit (for example `symfony--ux-autocomplete--autocomplete`) gets a stand-in in `docs-site/shims/<identifier>_controller.js`: it is registered the same way, used by the previews only and never shipped by a recipe. Say so in the docs page.
+- npm packages declared in `dependencies.npm` go to the preview import map (esm.sh).
+- The docs site has no `app.request`, no Symfony form extension and no translator: a template that calls `form_start()` compiles thanks to the stand-ins of `docs-site/src/Twig/FormStubExtension.php`; a template that reads `app` must guard it (`app is defined and app.request is not null`).
+
+## Design rules of the components
+
+- **One gutter.** A block that draws several zones inside a card (toolbar, results, footer) defines one custom property on the card (`--listing-page-gutter`, 1rem then 1.5rem from `md`) that every zone reads, and styles the first and last cells of a table from the outside (`[&_th:first-child]:ps-(--gutter)`) instead of changing the shadcn Table.
+- **No class built by concatenation.** Tailwind scans the source: a class that is assembled (`'max-w-' ~ size`) is never generated in an application. Use a map of complete class names (`{sm: 'max-w-sm', ...}`).
+- **Typography.** Titles and muted descriptions of the blocks use `Heading` and `Text:Muted` (recipe `typography`), not a hand-written `<h2 class>` or `<p class="text-sm text-muted-foreground">`. A badge, a label inside a control or a layout paragraph does not need them.
+- **Pass the label as a prop with an English default**, and let the application translate: `submitLabel`, `resetLabel`, `sortLabel` (`'Sort by {name}'`, `{name}` replaced by the text of the slot), `%placeholder%`-style placeholders only when the bundle that reads the text defines them.
+- **Application-specific logic stays out.** A recipe never reads the session, a pagination bundle or a permission; it takes props and slots, and an application writes a thin wrapper that binds them (flash messages: `Flashes` with a `messages` prop; a form: `FormPage` with a `form` view, a `delete` slot filled by the page when it applies). Optional access to the request (`app.request`) is allowed when it falls back to a plain result without it (`Table:SortHead` builds `?sort=...&direction=...`).
+- **Compute, do not make the page compute.** When a component can deduce a state from the request (the sorted column, the next direction), it does: `field` + the current `sort` and `direction`; the explicit `href` stays available to force an address.
+- **Layout components follow the layout.** A sticky bar in a flex column goes to the bottom of a short page (`mt-auto` after a spacer), a card variant docks into the card; check both a short and a long page.
+- **Styling a library that draws its own DOM** (Tom Select, a calendar): ship a stylesheet in `assets/styles/` (copied with `"assets/styles/": "assets/styles/"`), written in plain CSS with the shadcn variables so it works without a Tailwind build, light and dark; list in the docs page, under `## Extending`, the steps the application does by hand (import the file, switch off the library's default CSS, import maps).
+- **Use the bundle's controller rather than writing another one.** When Symfony UX already ships the behavior (`symfony/ux-autocomplete`, charts, maps), the recipe adds the theme and a thin Twig component that fills the bundle's Stimulus values, and the docs page names the values and events of the bundle (read its `controller.ts` first, do not guess attribute names).
+
 ## Rules that bite
+
+- A Twig component attribute given as `class="{{ x|tailwind_classes }}"` receives an object and fails ("Invalid value type for attribute class"): add `~ ''`.
+- Two elements that both need a captured slot: capture it once (`{% set label %}{% block content %}{% endblock %}{% endset %}`), a block name can appear only once per template.
+- Passed `class` is appended to the defaults of `attributes.defaults({class: ...})`; passed `style` replaces them.
+- Official shadcn templates are never edited; an override of one (`card`, `alert`, `badge`) ships its own copy and says in the docs that the official recipe must be installed first.
+- `ship.sh` waits for the first workflow it finds: also wait for the Docs run of the commit before judging it, and check its log.
+- A new docs page fails the build if its category is not in `CATEGORIES` (components) or its manifest is not `"type": "block"` (blocks).
+- Browsers cache `docs.js`, `controllers.js`, each controller file and the preview pages: fetch them with `{cache: 'reload'}` (and add a query string) before testing a fresh deploy.
+- Preview iframes are lazy and heavy: test with a few at a time, scrolling each into view, and never keep many open (ERR_INSUFFICIENT_RESOURCES).
+- Set `git config user.email` of the owner before committing by hand: `ship.sh` already does.
+
 
 - When an example combines the component with another piece, use the component for that piece (official shadcn one, or one from this kit) instead of rebuilding it with raw HTML: `Empty` for empty states, `Card`, `Item`, `Badge`, `Button`, `Field`, `Collapsible`, `Tabs`, `Progress`, `Frame`, `IconTile`, `Kbd`, `Avatar`. Check the shadcn kit and this kit before writing a `<div class="...">` that looks like one of them; raw HTML stays for what no component covers (a one-off layout, a status dot).
 - `ship.sh` runs `git add -A`: finish or stash (`git stash push -u -- <paths>`) any unfinished recipe before shipping another one.
