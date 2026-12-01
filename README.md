@@ -165,9 +165,10 @@ The props of each component are listed in its documentation.
 
 | Component | Description | Docs |
 |---|---|---|
+| `card` | The shadcn Card with overflow-clip instead of overflow-hidden, so a sticky element inside it can stick to the viewport. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/card.html) |
 | `floating-panel` | A small window that floats above the page: draggable by its header, movable with the keyboard, with minimize and close buttons, a position that stays on screen, and opened from any button. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/floating-panel.html) |
 | `frame` | Bounded container that groups page regions into bordered panels: settings pages, dashboard sections, status lists. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/frame.html) |
-| `sticky-bar` | A bar of actions stuck to the bottom of the page: full width, or a floating rounded bar inside an inset or floating PageLayout. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/sticky-bar.html) |
+| `sticky-bar` | A bar of actions stuck to the bottom of the page: full width, a floating rounded bar inside an inset or floating PageLayout, or docked into a Card. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/sticky-bar.html) |
 
 ### Chat and AI
 

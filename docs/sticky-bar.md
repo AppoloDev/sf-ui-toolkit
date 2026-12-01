@@ -1,6 +1,6 @@
 # Sticky Bar
 
-> A bar of actions stuck to the bottom of the page while the content scrolls. Inside a PageLayout with an inset or floating sidebar it becomes a rounded floating bar; everywhere else it is a full width bar.
+> A bar of actions stuck to the bottom of the page while the content scrolls. Inside a PageLayout with an inset or floating sidebar it becomes a rounded floating bar, elsewhere a full width bar; as the last child of a Card it floats while the card is longer than the screen and docks into it at the end.
 <!-- category: Layout -->
 
 ## Installation
@@ -10,10 +10,12 @@
 - badge (for the examples)
 - input (for the examples)
 - sidebar and sheet (for the PageLayout examples, this kit's `page-layout`)
+- card (this kit, only for `variant="card"`: it replaces the official `overflow-hidden` by `overflow-clip`)
+- field and textarea (for the Card examples)
 
 ## Usage
 
-Put `StickyBar` at the end of the page content, in the same flow as the form. The default slot holds the actions, the `start` block a status or a hint. With `variant="auto"` the bar adapts to the layout around it: floating and rounded next to an inset or floating `Sidebar`, full width with a top border in any other layout. Force one look with `variant="full"` or `variant="floating"`.
+Put `StickyBar` at the end of the page content, in the same flow as the form. The default slot holds the actions, the `start` block a status or a hint. With `variant="auto"` the bar adapts to the layout around it: floating and rounded next to an inset or floating `Sidebar`, full width with a top border in any other layout. Force one look with `variant="full"` or `variant="floating"`. As the last child of a `Card`, use `variant="card"`: the bar floats while the card is longer than the screen and docks into the card at its end. It needs the `card` recipe of this kit, because the official Card clips with `overflow-hidden`, which stops a sticky element from sticking to the screen.
 
 ```twig
 <twig:StickyBar>
@@ -259,11 +261,236 @@ Full width: the sidebar is a plain column, so the bar spans the content.
 </twig:PageLayout>
 ```
 
+### Card
+
+`variant="card"` as the last child of a Card. While the end of the card is below the screen the bar is stuck: it floats `--card-spacing` above the bottom of the screen with its own surface. At the end of the card it docks and its surface disappears.
+
+<!-- height: 480 -->
+
+```twig
+<div class="p-4">
+    <twig:Card>
+        <twig:Card:Header>
+            <twig:Card:Title>
+                Profile
+            </twig:Card:Title>
+            <twig:Card:Description>
+                Scroll down: the bar floats until the end of the card.
+            </twig:Card:Description>
+        </twig:Card:Header>
+        <twig:Card:Content>
+            <form id="bordered-form" class="flex flex-col gap-4">
+                <twig:Field>
+                    <twig:Field:Label for="bordered-first-name">
+                        First name
+                    </twig:Field:Label>
+                    <twig:Input id="bordered-first-name" name="first-name" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="bordered-last-name">
+                        Last name
+                    </twig:Field:Label>
+                    <twig:Input id="bordered-last-name" name="last-name" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="bordered-email">
+                        Email
+                    </twig:Field:Label>
+                    <twig:Input id="bordered-email" name="email" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="bordered-company">
+                        Company
+                    </twig:Field:Label>
+                    <twig:Input id="bordered-company" name="company" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="bordered-job-title">
+                        Job title
+                    </twig:Field:Label>
+                    <twig:Input id="bordered-job-title" name="job-title" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="bordered-phone">
+                        Phone
+                    </twig:Field:Label>
+                    <twig:Input id="bordered-phone" name="phone" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="bordered-website">
+                        Website
+                    </twig:Field:Label>
+                    <twig:Input id="bordered-website" name="website" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="bordered-city">
+                        City
+                    </twig:Field:Label>
+                    <twig:Input id="bordered-city" name="city" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="bordered-country">
+                        Country
+                    </twig:Field:Label>
+                    <twig:Input id="bordered-country" name="country" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="bordered-time-zone">
+                        Time zone
+                    </twig:Field:Label>
+                    <twig:Input id="bordered-time-zone" name="time-zone" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="bordered-language">
+                        Language
+                    </twig:Field:Label>
+                    <twig:Input id="bordered-language" name="language" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="bordered-referral">
+                        Referral
+                    </twig:Field:Label>
+                    <twig:Input id="bordered-referral" name="referral" />
+                </twig:Field>
+            </form>
+        </twig:Card:Content>
+        <twig:StickyBar variant="card">
+            <twig:block name="start">
+                <twig:Badge variant="warning">
+                    Unsaved changes
+                </twig:Badge>
+            </twig:block>
+            <twig:Button variant="outline" type="reset" form="bordered-form">
+                Cancel
+            </twig:Button>
+            <twig:Button type="submit" form="bordered-form">
+                Save
+            </twig:Button>
+        </twig:StickyBar>
+    </twig:Card>
+</div>
+```
+
+### Card Without A Border
+
+The docked bar has no style of its own, so it works in a card with no ring and no background: it looks like plain content of the page.
+
+<!-- height: 480 -->
+
+```twig
+<div class="p-4">
+    <twig:Card class="bg-transparent ring-0">
+        <twig:Card:Header>
+            <twig:Card:Title>
+                Profile
+            </twig:Card:Title>
+            <twig:Card:Description>
+                Scroll down: the bar floats until the end of the card.
+            </twig:Card:Description>
+        </twig:Card:Header>
+        <twig:Card:Content>
+            <form id="borderless-form" class="flex flex-col gap-4">
+                <twig:Field>
+                    <twig:Field:Label for="borderless-first-name">
+                        First name
+                    </twig:Field:Label>
+                    <twig:Input id="borderless-first-name" name="first-name" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="borderless-last-name">
+                        Last name
+                    </twig:Field:Label>
+                    <twig:Input id="borderless-last-name" name="last-name" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="borderless-email">
+                        Email
+                    </twig:Field:Label>
+                    <twig:Input id="borderless-email" name="email" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="borderless-company">
+                        Company
+                    </twig:Field:Label>
+                    <twig:Input id="borderless-company" name="company" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="borderless-job-title">
+                        Job title
+                    </twig:Field:Label>
+                    <twig:Input id="borderless-job-title" name="job-title" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="borderless-phone">
+                        Phone
+                    </twig:Field:Label>
+                    <twig:Input id="borderless-phone" name="phone" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="borderless-website">
+                        Website
+                    </twig:Field:Label>
+                    <twig:Input id="borderless-website" name="website" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="borderless-city">
+                        City
+                    </twig:Field:Label>
+                    <twig:Input id="borderless-city" name="city" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="borderless-country">
+                        Country
+                    </twig:Field:Label>
+                    <twig:Input id="borderless-country" name="country" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="borderless-time-zone">
+                        Time zone
+                    </twig:Field:Label>
+                    <twig:Input id="borderless-time-zone" name="time-zone" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="borderless-language">
+                        Language
+                    </twig:Field:Label>
+                    <twig:Input id="borderless-language" name="language" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="borderless-referral">
+                        Referral
+                    </twig:Field:Label>
+                    <twig:Input id="borderless-referral" name="referral" />
+                </twig:Field>
+            </form>
+        </twig:Card:Content>
+        <twig:StickyBar variant="card">
+            <twig:block name="start">
+                <twig:Badge variant="warning">
+                    Unsaved changes
+                </twig:Badge>
+            </twig:block>
+            <twig:Button variant="outline" type="reset" form="borderless-form">
+                Cancel
+            </twig:Button>
+            <twig:Button type="submit" form="borderless-form">
+                Save
+            </twig:Button>
+        </twig:StickyBar>
+    </twig:Card>
+</div>
+```
+
 ## Accessibility
 
 - The bar is a `region` named by `label`, so it can be reached from the landmarks list.
 - It stays in the tab order at its place in the page; the buttons keep their own labels.
 - The blurred background keeps the text readable over the content that scrolls under it.
+- `data-stuck` and the `sticky-bar:change` event are only visual state; the order of the buttons in the page does not change when the bar docks.
+
+## Extending
+
+The `card` variant sets `data-stuck="true"` while the bar floats and `data-stuck="false"` once it is docked, and dispatches `sticky-bar:change` with `detail.stuck` on every change. Its look is keyed on that attribute (`data-[stuck=true]:before:...` on the surface), so a class passed to the bar can restyle either state. The bar uses the `--card-spacing` custom property of the Card for its side margins and its offset from the bottom of the screen. The state is detected with an IntersectionObserver on a 1px element placed after the bar, in every browser.
 
 ## API
 
@@ -271,7 +498,7 @@ Full width: the sidebar is a plain column, so the bar spans the content.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `'auto', 'full', 'floating'` | `'auto'` | Full width bar, floating rounded bar, or follow the layout (floating in an inset or floating PageLayout). |
+| `variant` | `'auto', 'full', 'floating', 'card'` | `'auto'` | Full width bar, floating rounded bar, follow the layout (floating in an inset or floating PageLayout), or dock into the Card it ends. |
 | `bleed` | `bool` | `true` | Let a full width bar reach the edges of the page content, cancelling its padding. |
 | `label` | `string` | `'Actions'` | Accessible name of the bar. |
 
