@@ -135,7 +135,7 @@ final class BuildDocsCommand extends Command
                 }
                 file_put_contents(
                     $outDir.'/'.$example['preview'],
-                    $this->twig->render('docs/preview.html.twig', ['html' => $example['html'], 'imports' => $imports]),
+                    $this->twig->render('docs/preview.html.twig', ['html' => $example['html'], 'imports' => $imports, 'autoscroll' => $example['autoscroll'] ?? false]),
                 );
             }
             unset($example);
@@ -521,9 +521,10 @@ JS
                 $page['extending'][] = ['title' => $heading] + $this->section($body);
             } elseif ('examples' === $part) {
                 $minHeight = preg_match('/<!--\s*height:\s*(\d+)\s*-->/', $body, $height) ? (int) $height[1] : 0;
+                $autoscroll = 1 === preg_match('/<!--\s*autoscroll\s*-->/', $body);
                 $block = $this->block((string) preg_replace('/<!--.*?-->/s', '', $body));
                 if (null !== $block['code']) {
-                    $page['examples'][] = ['title' => $heading, 'description' => $block['text'], 'code' => $block['code'], 'min_height' => $minHeight];
+                    $page['examples'][] = ['title' => $heading, 'description' => $block['text'], 'code' => $block['code'], 'min_height' => $minHeight, 'autoscroll' => $autoscroll];
                 }
             } elseif ('api' === $part) {
                 $props = [];

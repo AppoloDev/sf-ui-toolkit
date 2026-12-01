@@ -38,6 +38,7 @@ Put `StickyBar` at the end of the page content, in the same flow as the form. Th
 Rounded and floating: the bar follows the inset layout.
 
 <!-- height: 480 -->
+<!-- autoscroll -->
 
 ```twig
 <twig:PageLayout variant="inset" cookieName="" embedded minHeight="420px">
@@ -95,6 +96,7 @@ Rounded and floating: the bar follows the inset layout.
 Full width: the sidebar is a plain column, so the bar spans the content.
 
 <!-- height: 480 -->
+<!-- autoscroll -->
 
 ```twig
 <twig:PageLayout variant="sidebar" cookieName="" embedded minHeight="420px">
@@ -152,6 +154,7 @@ Full width: the sidebar is a plain column, so the bar spans the content.
 `variant="floating"` keeps the rounded bar whatever the layout.
 
 <!-- height: 480 -->
+<!-- autoscroll -->
 
 ```twig
 <twig:PageLayout variant="sidebar" cookieName="" embedded minHeight="420px">
@@ -209,6 +212,7 @@ Full width: the sidebar is a plain column, so the bar spans the content.
 `variant="full"` keeps the full width bar in an inset layout.
 
 <!-- height: 480 -->
+<!-- autoscroll -->
 
 ```twig
 <twig:PageLayout variant="inset" cookieName="" embedded minHeight="420px">
@@ -266,6 +270,7 @@ Full width: the sidebar is a plain column, so the bar spans the content.
 `variant="card"` as the last child of a Card. While the end of the card is below the screen the bar is stuck: it floats `--card-spacing` above the bottom of the screen, as wide as the card content, with its own surface and padding. At the end of the card it docks: its surface disappears and a line across the card separates it from the form.
 
 <!-- height: 480 -->
+<!-- autoscroll -->
 
 ```twig
 <div class="p-4">
@@ -375,6 +380,7 @@ Full width: the sidebar is a plain column, so the bar spans the content.
 The bar reads its spacing from the card, so a different padding needs no option: here the card has `p-10`.
 
 <!-- height: 480 -->
+<!-- autoscroll -->
 
 ```twig
 <div class="p-4">
@@ -485,6 +491,7 @@ The bar reads its spacing from the card, so a different padding needs no option:
 The docked bar has no style of its own, so it works in a card with no ring and no background: it looks like plain content of the page.
 
 <!-- height: 480 -->
+<!-- autoscroll -->
 
 ```twig
 <div class="p-4">

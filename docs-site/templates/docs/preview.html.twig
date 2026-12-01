@@ -12,5 +12,42 @@
     new ResizeObserver(sendHeight).observe(document.body);
     addEventListener('load', sendHeight);
 </script>
+{% if autoscroll %}
+<script>
+    // Simulates a visitor scrolling the page: down, pause, up, pause. Stops at the first user interaction.
+    addEventListener('load', () => {
+        const probe = document.querySelector('[data-controller~="sticky-bar"]') ?? document.body;
+        let scroller = null;
+        for (let el = probe.parentElement; el; el = el.parentElement) {
+            const overflow = getComputedStyle(el).overflowY;
+            if (/(auto|scroll)/.test(overflow) && el.scrollHeight > el.clientHeight + 1) { scroller = el; break; }
+        }
+        const root = document.scrollingElement;
+        const target = scroller ?? root;
+        const max = () => target.scrollHeight - target.clientHeight;
+        let stopped = false, frame = 0;
+        const stop = () => { stopped = true; cancelAnimationFrame(frame); };
+        ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((e) => addEventListener(e, stop, {once: true, passive: true}));
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        const move = (to, ms) => new Promise((resolve) => {
+            const from = target.scrollTop, start = performance.now();
+            const tick = (now) => {
+                if (stopped) return resolve();
+                const t = Math.min(1, (now - start) / ms), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+                target.scrollTop = from + (to - from) * e;
+                t < 1 ? (frame = requestAnimationFrame(tick)) : resolve();
+            };
+            frame = requestAnimationFrame(tick);
+        });
+        (async () => {
+            await wait(1200);
+            while (!stopped) {
+                await move(max(), 3500); await wait(1800); if (stopped) break;
+                await move(0, 3500); await wait(1800);
+            }
+        })();
+    });
+</script>
+{% endif %}
 </body>
 </html>
