@@ -1,9 +1,9 @@
 # Badge
 
-> The shadcn Badge with success, info and warning colors, solid, outline and light appearances, sizes and radius.
+> The shadcn Badge with success, info and warning colors, solid, outline and light appearances, sizes and radius, plus badges for a yes/no value and for a role or status.
 <!-- category: Feedback and status -->
 
-<!-- order: Default, Variants, Colors, Outline, Light, Sizes, Radius, Counts, With Icon, With Spinner, Status Dot, Dismiss Button, With Avatar, With Flag, Link, As Link, Custom Colors -->
+<!-- order: Default, Variants, Colors, Outline, Light, Sizes, Radius, Counts, With Icon, With Spinner, Status Dot, Dismiss Button, With Avatar, With Flag, Link, As Link, Custom Colors, Boolean, Boolean With Labels, Map, Map With Fallback -->
 
 ## Usage
 
@@ -135,6 +135,59 @@ The default is the pill of the official kit; `sm`, `md` and `full` change the co
 </div>
 ```
 
+### Boolean
+
+`Badge:Boolean` shows a yes/no value: green when true, grey when false. The labels are props, so they can be translated.
+
+```twig
+<div class="flex flex-wrap items-center gap-2">
+    <twig:Badge:Boolean :value="true" />
+    <twig:Badge:Boolean :value="false" />
+</div>
+```
+
+### Boolean With Labels
+
+Another label and variant for each state.
+
+```twig
+<div class="flex flex-wrap items-center gap-2">
+    <twig:Badge:Boolean :value="true" trueLabel="Published" falseLabel="Draft" falseVariant="warning" />
+    <twig:Badge:Boolean :value="false" trueLabel="Published" falseLabel="Draft" falseVariant="warning" />
+    <twig:Badge:Boolean :value="true" trueLabel="Verified" falseLabel="Unverified" appearance="outline" radius="md" />
+    <twig:Badge:Boolean :value="false" trueLabel="Verified" falseLabel="Unverified" falseVariant="destructive" size="lg" />
+</div>
+```
+
+### Map
+
+`Badge:Map` picks the label and the variant from the value, for a role or a status. Write the two hashes once and pass the value.
+
+```twig
+{% set variants = {admin: 'info', editor: 'default', viewer: 'secondary'} %}
+{% set labels = {admin: 'Administrator', editor: 'Editor', viewer: 'Viewer'} %}
+<div class="flex flex-wrap items-center gap-2">
+    <twig:Badge:Map value="admin" :variants="variants" :labels="labels" />
+    <twig:Badge:Map value="editor" :variants="variants" :labels="labels" />
+    <twig:Badge:Map value="viewer" :variants="variants" :labels="labels" />
+</div>
+```
+
+### Map With Fallback
+
+A value that is not listed gets `fallbackVariant` and is shown as it is; `hideUnknown` shows nothing for it.
+
+```twig
+{% set variants = {pending: 'default', running: 'info', success: 'success', failed: 'destructive'} %}
+{% set labels = {pending: 'Pending', running: 'Running', success: 'Done', failed: 'Failed'} %}
+<div class="flex flex-wrap items-center gap-2">
+    <twig:Badge:Map value="running" :variants="variants" :labels="labels" />
+    <twig:Badge:Map value="failed" :variants="variants" :labels="labels" />
+    <twig:Badge:Map value="archived" :variants="variants" :labels="labels" />
+    <twig:Badge:Map value="archived" :variants="variants" :labels="labels" hideUnknown />
+</div>
+```
+
 ## Accessibility
 
 - A badge is plain text: when the color carries meaning (success, warning), say it in the text as well, never by color alone.
@@ -155,3 +208,33 @@ The default is the pill of the official kit; `sm`, `md` and `full` change the co
 | Block | Description |
 | --- | --- |
 | `default` | The label or content of the badge. |
+
+### `<twig:Badge:Boolean>`
+
+A badge for a yes/no value. The size, radius and any other attribute go to the `Badge`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `bool` | `false` | The value to show. |
+| `trueLabel` | `string` | `Yes` | The label when the value is true. |
+| `falseLabel` | `string` | `No` | The label when the value is false. |
+| `trueVariant` | `string` | `success` | The `Badge` variant when the value is true. |
+| `falseVariant` | `string` | `secondary` | The `Badge` variant when the value is false. |
+| `appearance` | `string` | `light` | The `Badge` appearance: `solid`, `outline` or `light`. |
+| `size` | `string` | `default` | `xs`, `default` or `lg`. |
+| `radius` | `string` | `default` | `default`, `sm`, `md` or `full`. |
+
+### `<twig:Badge:Map>`
+
+A badge whose label and variant come from the value.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | `null` | The value to show, such as a role or a status. |
+| `variants` | `array` | `{}` | The `Badge` variant for each value. |
+| `labels` | `array` | `{}` | The label for each value; a value that is not listed is shown as it is. |
+| `fallbackVariant` | `string` | `secondary` | The variant for a value that is not in `variants`. |
+| `hideUnknown` | `bool` | `false` | Show nothing when the value is not in `labels`. |
+| `appearance` | `string` | `light` | The `Badge` appearance: `solid`, `outline` or `light`. |
+| `size` | `string` | `default` | `xs`, `default` or `lg`. |
+| `radius` | `string` | `default` | `default`, `sm`, `md` or `full`. |

@@ -115,7 +115,7 @@ The props of each component are listed in its documentation.
 | Component | Description | Docs |
 |---|---|---|
 | `alert` | The shadcn Alert with info, success, warning and invert variants, in solid or light appearance. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/alert.html) |
-| `badge` | The shadcn Badge with success, info and warning colors, solid, outline and light appearances, sizes and radius. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/badge.html) |
+| `badge` | The shadcn Badge with success, info and warning colors, solid, outline and light appearances, sizes and radius, plus badges for a yes/no value and for a role or status. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/badge.html) |
 | `banner` | A full-width banner for an announcement or a notice: variants, an icon, an action, a dismiss button that can remember the choice, and an optional sticky position. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/banner.html) |
 | `block-ui` | Covers a region with a translucent layer and a spinner while something loads: blocked from a prop, from code, or automatically while a form inside it is submitted. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/block-ui.html) |
 | `circular-progress` | A circular progress ring or a half-circle gauge: determinate or indeterminate, sizes, thickness, colors by threshold, and any content in the middle. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/circular-progress.html) |

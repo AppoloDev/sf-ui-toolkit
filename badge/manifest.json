@@ -1,7 +1,7 @@
 {
     "type": "component",
     "name": "Badge",
-    "description": "Badge override with success, info and warning colors, solid, outline and light appearances, sizes and radius.",
+    "description": "Badge override with success, info and warning colors, solid, outline and light appearances, sizes and radius, plus badges for a yes/no value and for a role or status.",
     "copy-files": {
         "templates/components/": "%COMPONENTS_DIR%/"
     },

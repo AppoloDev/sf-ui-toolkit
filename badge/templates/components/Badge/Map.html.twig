@@ -1,0 +1,34 @@
+{#
+ # A badge whose label and color come from the value: a role, a status, a priority.
+ # `variants` and `labels` are hashes keyed by the value; a value missing from `labels` shows the value itself.
+ #}
+{%- props
+    ## string|int|null The value to show, such as a role or a status.
+    value = null,
+    ## array The Badge variant for each value.
+    variants = {},
+    ## array The label for each value; a value that is not listed is shown as it is.
+    labels = {},
+    ## string The Badge variant for a value that is not listed in `variants`.
+    fallbackVariant = 'secondary',
+    ## bool Show nothing when the value is not listed in `labels`.
+    hideUnknown = false,
+    ## null|'solid'|'outline'|'light' The Badge appearance.
+    appearance = 'light',
+    ## 'xs'|'default'|'lg' The Badge size.
+    size = 'default',
+    ## 'default'|'sm'|'md'|'full' The Badge radius.
+    radius = 'default'
+-%}
+{%- set key = value is null ? '' : (value ~ '') -%}
+{%- if not (hideUnknown and labels[key] is not defined) -%}
+    <twig:Badge
+        variant="{{ variants[key] ?? fallbackVariant }}"
+        appearance="{{ appearance }}"
+        size="{{ size }}"
+        radius="{{ radius }}"
+        {{ ...attributes }}
+    >
+        {{- labels[key] ?? key -}}
+    </twig:Badge>
+{%- endif -%}

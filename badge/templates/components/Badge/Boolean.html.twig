@@ -1,0 +1,31 @@
+{#
+ # A badge for a yes/no value: one label and color when it is true, another when it is false.
+ # The size, radius and any other attribute go to the Badge.
+ #}
+{%- props
+    ## bool The value to show.
+    value = false,
+    ## string The label when the value is true.
+    trueLabel = 'Yes',
+    ## string The label when the value is false.
+    falseLabel = 'No',
+    ## string The Badge variant when the value is true.
+    trueVariant = 'success',
+    ## string The Badge variant when the value is false.
+    falseVariant = 'secondary',
+    ## null|'solid'|'outline'|'light' The Badge appearance.
+    appearance = 'light',
+    ## 'xs'|'default'|'lg' The Badge size.
+    size = 'default',
+    ## 'default'|'sm'|'md'|'full' The Badge radius.
+    radius = 'default'
+-%}
+<twig:Badge
+    variant="{{ value ? trueVariant : falseVariant }}"
+    appearance="{{ appearance }}"
+    size="{{ size }}"
+    radius="{{ radius }}"
+    {{ ...attributes }}
+>
+    {{- value ? trueLabel : falseLabel -}}
+</twig:Badge>
