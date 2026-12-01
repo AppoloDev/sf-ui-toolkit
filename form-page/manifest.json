@@ -1,5 +1,5 @@
 {
-    "type": "component",
+    "type": "block",
     "name": "FormPage",
     "description": "A form inside a card with its action bar: submit, reset, an optional action on the other side, or a sticky bar.",
     "copy-files": {
