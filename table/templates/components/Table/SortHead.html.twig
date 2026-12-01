@@ -1,40 +1,85 @@
 {#
   Table:SortHead: a column header that sorts by a link, for the server to do the work.
 
-  Props
-    href        the address that sorts by this column (it holds the NEXT sort); without it the header is not sortable
-    direction   the current sort of this column: asc, desc or null
-    align       start | end (numbers)
+  Two ways to use it
+    explicit   href and direction (the sort of THIS column), both given by the page
+    computed   field, sort and direction (the sort of the LIST): the component works out whether this column is
+               sorted, builds the link from the current URL (app.request) keeping every parameter, replaces the
+               sort and direction parameters and drops the page one. Without app it builds ?sort=...&direction=...
 
-  The slot is the label.
+  The icon of a column that can be sorted but is not sorted: idleIcon none (nothing, no room taken), hover (shown
+  when the link is hovered or focused, room reserved) or always. Set it once for the whole table with
+  data-sort-idle="hover" on the Table; a header can still set its own idleIcon. A sorted column always shows its arrow.
+
+  The slot is the label of the column.
 #}
 {%- props
-    ## string|null The address that sorts by this column, the next sort. Without it the header is plain.
+    ## string|null The address of the link. Overrides the computed one.
     href = null,
-    ## 'asc'|'desc'|null The current sort of this column.
+    ## string|null The identifier of the column in the URL, to compute the link.
+    field = null,
+    ## string|null The column the list is sorted by, to compare with field.
+    sort = null,
+    ## 'asc'|'desc'|null With field, the direction of the list. Without, the direction of this column.
     direction = null,
+    ## string The name of the sort parameter.
+    sortParam = 'sort',
+    ## string The name of the direction parameter.
+    directionParam = 'direction',
+    ## string The name of the page parameter, removed from the link.
+    pageParam = 'page',
+    ## 'asc'|'desc' The direction of the first click on a column that is not sorted.
+    defaultDirection = 'asc',
+    ## 'none'|'hover'|'always'|null The icon of an unsorted column. Null reads data-sort-idle on the table.
+    idleIcon = null,
     ## 'start'|'end' The alignment of the label.
-    align = 'start'
+    align = 'start',
+    ## string|null The accessible name of the link, instead of the one built from sortLabel.
+    label = null,
+    ## string The accessible name pattern, with {name} replaced by the text of the column.
+    sortLabel = 'Sort by {name}'
 -%}
-{%- set label %}{% block content %}{% endblock %}{% endset -%}
-{%- set icon = direction == 'asc' ? 'lucide:arrow-up' : (direction == 'desc' ? 'lucide:arrow-down' : 'lucide:chevrons-up-down') -%}
-{%- set sortValue = direction == 'asc' ? 'ascending' : (direction == 'desc' ? 'descending' : null) -%}
+{%- set text %}{% block content %}{% endblock %}{% endset -%}
+{%- set sorted = field ? (sort is not null and sort == field) : direction in ['asc', 'desc'] -%}
+{%- set current = sorted and direction in ['asc', 'desc'] ? direction : null -%}
+{%- set computed = null -%}
+{%- if field -%}
+    {%- set next = current ? (current == 'asc' ? 'desc' : 'asc') : defaultDirection -%}
+    {%- set kept = {} -%}
+    {%- set path = '' -%}
+    {%- if app is defined and app.request is not null -%}
+        {%- set kept = app.request.query.all|filter((value, key) => key not in [sortParam, directionParam, pageParam]) -%}
+        {%- set path = app.request.baseUrl ~ app.request.pathInfo -%}
+    {%- endif -%}
+    {%- set computed = path ~ '?' ~ kept|merge({(sortParam): field, (directionParam): next})|url_encode -%}
+{%- endif -%}
+{%- set link = href ?? computed -%}
+{%- set icon = current == 'asc' ? 'lucide:arrow-up' : (current == 'desc' ? 'lucide:arrow-down' : 'lucide:chevrons-up-down') -%}
+{%- set idleClasses = {
+    none: 'hidden',
+    hover: 'opacity-0 group-hover/sort-link:opacity-100 group-focus-visible/sort-link:opacity-100',
+    always: '',
+} -%}
+{%- set inheritedIdle = 'hidden in-data-[sort-idle=hover]:inline-block in-data-[sort-idle=hover]:opacity-0 in-data-[sort-idle=hover]:group-hover/sort-link:opacity-100 in-data-[sort-idle=hover]:group-focus-visible/sort-link:opacity-100 in-data-[sort-idle=always]:inline-block' -%}
+{%- set iconClass = current ? 'size-3.5' : ('size-3.5 text-muted-foreground ' ~ (idleIcon is null ? inheritedIdle : idleClasses[idleIcon] ?? 'hidden')) -%}
+{%- set name = label ?? sortLabel|replace({'{name}': text|striptags|trim}) -%}
 <th
     data-slot="table-head"
-    {% if href and sortValue %}aria-sort="{{ sortValue }}"{% endif %}
+    {% if link and current %}aria-sort="{{ current == 'asc' ? 'ascending' : 'descending' }}"{% endif %}
     {{ attributes.defaults({class: ('h-10 px-2 align-middle font-medium whitespace-nowrap text-foreground ' ~ (align == 'end' ? 'text-end' : 'text-start'))|tailwind_classes}) }}
 >
-    {%- if href %}
+    {%- if link %}
         <a
-            href="{{ href }}"
+            href="{{ link }}"
             data-slot="table-sort-link"
-            data-direction="{{ direction ?? 'none' }}"
-            class="{{ ('-mx-2 inline-flex h-8 items-center gap-1.5 rounded-md px-2 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 ' ~ (align == 'end' ? 'flex-row-reverse' : ''))|tailwind_classes }}"
+            data-direction="{{ current ?? 'none' }}"
+            aria-label="{{ name }}"
+            class="{{ ('group/sort-link -mx-2 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md px-2 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 ' ~ (align == 'end' ? 'flex-row-reverse' : ''))|tailwind_classes }}"
         >
-            {{- label|raw -}}
-            <twig:ux:icon :name="icon" class="{{ direction ? 'size-3.5' : 'size-3.5 text-muted-foreground' }}" aria-hidden="true" />
+            {{- text|raw -}}
+            <twig:ux:icon :name="icon" class="{{ iconClass|tailwind_classes }}" aria-hidden="true" />
         </a>
     {%- else %}
-        {{- label|raw -}}
+        {{- text|raw -}}
     {%- endif %}
 </th>

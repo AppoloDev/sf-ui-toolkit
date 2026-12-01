@@ -2143,958 +2143,7 @@ A table with a `DropdownMenu` of actions on each row.
 
 ### Sortable Headers
 
-The buttons are decoration here: sorting itself belongs to your server or script.
-
-```twig
-<twig:Table>
-    <twig:Table:Header>
-        <twig:Table:Row>
-            <twig:Table:Head>
-                <twig:Button variant="ghost" size="sm" type="button" class="-ms-3">
-                Invoice
-                <twig:ux:icon name="lucide:arrow-up-down" />
-            </twig:Button>
-            </twig:Table:Head>
-            <twig:Table:Head>
-                <twig:Button variant="ghost" size="sm" type="button" class="-ms-3">
-                Status
-                <twig:ux:icon name="lucide:arrow-up-down" />
-            </twig:Button>
-            </twig:Table:Head>
-            <twig:Table:Head>
-                <twig:Button variant="ghost" size="sm" type="button" class="-ms-3">
-                Method
-                <twig:ux:icon name="lucide:arrow-up-down" />
-            </twig:Button>
-            </twig:Table:Head>
-            <twig:Table:Head class="text-right">
-                <twig:Button variant="ghost" size="sm" type="button" class="-ms-3">
-                Amount
-                <twig:ux:icon name="lucide:arrow-up-down" />
-            </twig:Button>
-            </twig:Table:Head>
-        </twig:Table:Row>
-    </twig:Table:Header>
-    <twig:Table:Body>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                INV001
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Paid
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Credit Card
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $250.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                INV002
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Pending
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                PayPal
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $150.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                INV003
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Unpaid
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Bank Transfer
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $350.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                INV004
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Paid
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Credit Card
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $450.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-    </twig:Table:Body>
-</twig:Table>
-```
-
-### Selected Row
-
-```twig
-<twig:Table>
-    <twig:Table:Header>
-        <twig:Table:Row>
-            <twig:Table:Head class="w-8"></twig:Table:Head>
-            <twig:Table:Head>
-                Invoice
-            </twig:Table:Head>
-            <twig:Table:Head>
-                Status
-            </twig:Table:Head>
-            <twig:Table:Head>
-                Method
-            </twig:Table:Head>
-            <twig:Table:Head class="text-right">
-                Amount
-            </twig:Table:Head>
-        </twig:Table:Row>
-    </twig:Table:Header>
-    <twig:Table:Body>
-        <twig:Table:Row>
-            <twig:Table:Cell>
-                <twig:Checkbox name="pick[]" value="0" aria-label="Select INV001" />
-            </twig:Table:Cell>
-            <twig:Table:Cell class="font-medium">
-                INV001
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Paid
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Credit Card
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $250.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row data-state="selected">
-            <twig:Table:Cell>
-                <twig:Checkbox name="pick[]" value="1" aria-label="Select INV002" checked="1" />
-            </twig:Table:Cell>
-            <twig:Table:Cell class="font-medium">
-                INV002
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Pending
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                PayPal
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $150.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell>
-                <twig:Checkbox name="pick[]" value="2" aria-label="Select INV003" />
-            </twig:Table:Cell>
-            <twig:Table:Cell class="font-medium">
-                INV003
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Unpaid
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Bank Transfer
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $350.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell>
-                <twig:Checkbox name="pick[]" value="3" aria-label="Select INV004" />
-            </twig:Table:Cell>
-            <twig:Table:Cell class="font-medium">
-                INV004
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Paid
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Credit Card
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $450.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-    </twig:Table:Body>
-</twig:Table>
-```
-
-### Row Actions
-
-```twig
-<twig:Table>
-    <twig:Table:Header>
-        <twig:Table:Row>
-            <twig:Table:Head>
-                Invoice
-            </twig:Table:Head>
-            <twig:Table:Head>
-                Status
-            </twig:Table:Head>
-            <twig:Table:Head>
-                Method
-            </twig:Table:Head>
-            <twig:Table:Head class="text-right">
-                Amount
-            </twig:Table:Head>
-            <twig:Table:Head>
-                <span class="sr-only">Actions</span>
-            </twig:Table:Head>
-        </twig:Table:Row>
-    </twig:Table:Header>
-    <twig:Table:Body>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                INV001
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Paid
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Credit Card
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $250.00
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                <twig:Button variant="ghost" size="icon-sm" aria-label="Open menu for INV001">
-                    <twig:ux:icon name="lucide:ellipsis" />
-                </twig:Button>
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                INV002
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Pending
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                PayPal
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $150.00
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                <twig:Button variant="ghost" size="icon-sm" aria-label="Open menu for INV002">
-                    <twig:ux:icon name="lucide:ellipsis" />
-                </twig:Button>
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                INV003
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Unpaid
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Bank Transfer
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $350.00
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                <twig:Button variant="ghost" size="icon-sm" aria-label="Open menu for INV003">
-                    <twig:ux:icon name="lucide:ellipsis" />
-                </twig:Button>
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                INV004
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Paid
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Credit Card
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $450.00
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                <twig:Button variant="ghost" size="icon-sm" aria-label="Open menu for INV004">
-                    <twig:ux:icon name="lucide:ellipsis" />
-                </twig:Button>
-            </twig:Table:Cell>
-        </twig:Table:Row>
-    </twig:Table:Body>
-</twig:Table>
-```
-
-### Footer Totals
-
-```twig
-<twig:Table>
-    <twig:Table:Header>
-        <twig:Table:Row>
-            <twig:Table:Head>
-                Invoice
-            </twig:Table:Head>
-            <twig:Table:Head>
-                Status
-            </twig:Table:Head>
-            <twig:Table:Head>
-                Method
-            </twig:Table:Head>
-            <twig:Table:Head class="text-right">
-                Amount
-            </twig:Table:Head>
-        </twig:Table:Row>
-    </twig:Table:Header>
-    <twig:Table:Body>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                INV001
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Paid
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Credit Card
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $250.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                INV002
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Pending
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                PayPal
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $150.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                INV003
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Unpaid
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Bank Transfer
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $350.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                INV004
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Paid
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                Credit Card
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $450.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-    </twig:Table:Body>
-    <twig:Table:Footer>
-        <twig:Table:Row>
-            <twig:Table:Cell colspan="3">
-                Total
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $1,200.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-    </twig:Table:Footer>
-</twig:Table>
-```
-
-### Sticky Header
-
-The header cells stick to the top of the scrolling box.
-
-```twig
-<div class="max-h-48 w-full max-w-lg overflow-auto rounded-md border">
-    <twig:Table class="[&_[data-slot=table-container]]:overflow-visible">
-        <twig:Table:Header>
-            <twig:Table:Row>
-                <twig:Table:Head class="sticky top-0 bg-background">
-                    Invoice
-                </twig:Table:Head>
-                <twig:Table:Head class="sticky top-0 bg-background">
-                    Status
-                </twig:Table:Head>
-                <twig:Table:Head class="sticky top-0 bg-background">
-                    Method
-                </twig:Table:Head>
-                <twig:Table:Head class="sticky top-0 bg-background text-right">
-                    Amount
-                </twig:Table:Head>
-            </twig:Table:Row>
-        </twig:Table:Header>
-        <twig:Table:Body>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV001
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Pending
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    PayPal
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $137.00
-                </twig:Table:Cell>
-            </twig:Table:Row>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV002
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Unpaid
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Bank Transfer
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $174.00
-                </twig:Table:Cell>
-            </twig:Table:Row>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV003
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Paid
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Credit Card
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $211.00
-                </twig:Table:Cell>
-            </twig:Table:Row>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV004
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Pending
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    PayPal
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $248.00
-                </twig:Table:Cell>
-            </twig:Table:Row>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV005
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Unpaid
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Bank Transfer
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $285.00
-                </twig:Table:Cell>
-            </twig:Table:Row>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV006
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Paid
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Credit Card
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $322.00
-                </twig:Table:Cell>
-            </twig:Table:Row>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV007
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Pending
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    PayPal
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $359.00
-                </twig:Table:Cell>
-            </twig:Table:Row>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV008
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Unpaid
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Bank Transfer
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $396.00
-                </twig:Table:Cell>
-            </twig:Table:Row>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV009
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Paid
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Credit Card
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $433.00
-                </twig:Table:Cell>
-            </twig:Table:Row>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV010
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Pending
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    PayPal
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $470.00
-                </twig:Table:Cell>
-            </twig:Table:Row>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV011
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Unpaid
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Bank Transfer
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $507.00
-                </twig:Table:Cell>
-            </twig:Table:Row>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV012
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Paid
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Credit Card
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $544.00
-                </twig:Table:Cell>
-            </twig:Table:Row>
-        </twig:Table:Body>
-    </twig:Table>
-</div>
-```
-
-### Empty State
-
-```twig
-<twig:Table>
-    <twig:Table:Header>
-        <twig:Table:Row>
-            <twig:Table:Head>
-                Invoice
-            </twig:Table:Head>
-            <twig:Table:Head>
-                Status
-            </twig:Table:Head>
-            <twig:Table:Head>
-                Method
-            </twig:Table:Head>
-            <twig:Table:Head class="text-right">
-                Amount
-            </twig:Table:Head>
-        </twig:Table:Row>
-    </twig:Table:Header>
-    <twig:Table:Body>
-        <twig:Table:Row>
-            <twig:Table:Cell colspan="4">
-                <twig:Empty class="border-0 p-6">
-                    <twig:Empty:Header>
-                        <twig:Empty:Media variant="icon">
-                            <twig:ux:icon name="lucide:receipt" />
-                        </twig:Empty:Media>
-                        <twig:Empty:Title>
-                            No invoices yet
-                        </twig:Empty:Title>
-                        <twig:Empty:Description>
-                            Invoices appear here once you send your first one.
-                        </twig:Empty:Description>
-                    </twig:Empty:Header>
-                </twig:Empty>
-            </twig:Table:Cell>
-        </twig:Table:Row>
-    </twig:Table:Body>
-</twig:Table>
-```
-
-### Progress Cells
-
-```twig
-<twig:Table>
-    <twig:Table:Header>
-        <twig:Table:Row>
-            <twig:Table:Head>
-                Task
-            </twig:Table:Head>
-            <twig:Table:Head class="w-48">
-                Progress
-            </twig:Table:Head>
-        </twig:Table:Row>
-    </twig:Table:Header>
-    <twig:Table:Body>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                Write the docs
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                <twig:Progress value="80" aria-label="Write the docs progress" />
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                Review the pull request
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                <twig:Progress value="45" aria-label="Review the pull request progress" />
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                Ship the release
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                <twig:Progress value="10" aria-label="Ship the release progress" />
-            </twig:Table:Cell>
-        </twig:Table:Row>
-    </twig:Table:Body>
-</twig:Table>
-```
-
-### Status Badges And Dots
-
-```twig
-<twig:Table>
-    <twig:Table:Header>
-        <twig:Table:Row>
-            <twig:Table:Head>
-                Service
-            </twig:Table:Head>
-            <twig:Table:Head>
-                State
-            </twig:Table:Head>
-        </twig:Table:Row>
-    </twig:Table:Header>
-    <twig:Table:Body>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                API
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                <span class="inline-flex items-center gap-2">
-                    <span class="size-2 rounded-full bg-green-500"></span>
-                    Operational
-                </span>
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                Queue
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                <span class="inline-flex items-center gap-2">
-                    <span class="size-2 rounded-full bg-amber-500"></span>
-                    Degraded
-                </span>
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                Search
-            </twig:Table:Cell>
-            <twig:Table:Cell>
-                <span class="inline-flex items-center gap-2">
-                    <span class="size-2 rounded-full bg-red-500"></span>
-                    Down
-                </span>
-            </twig:Table:Cell>
-        </twig:Table:Row>
-    </twig:Table:Body>
-</twig:Table>
-```
-
-### Numeric Columns
-
-Numbers are right aligned with tabular figures so the digits line up.
-
-```twig
-<twig:Table>
-    <twig:Table:Header>
-        <twig:Table:Row>
-            <twig:Table:Head>
-                Item
-            </twig:Table:Head>
-            <twig:Table:Head class="text-right">
-                Qty
-            </twig:Table:Head>
-            <twig:Table:Head class="text-right">
-                Price
-            </twig:Table:Head>
-        </twig:Table:Row>
-    </twig:Table:Header>
-    <twig:Table:Body>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                Keyboard
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right tabular-nums">
-                2
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right tabular-nums">
-                $129.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                Monitor
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right tabular-nums">
-                1
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right tabular-nums">
-                $349.50
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell class="font-medium">
-                Cable
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right tabular-nums">
-                12
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right tabular-nums">
-                $7.25
-            </twig:Table:Cell>
-        </twig:Table:Row>
-    </twig:Table:Body>
-</twig:Table>
-```
-
-### Responsive Scroll
-
-A box narrower than the table scrolls sideways.
-
-```twig
-<div class="w-72 overflow-x-auto rounded-md border">
-    <twig:Table class="min-w-[36rem]">
-        <twig:Table:Header>
-            <twig:Table:Row>
-                <twig:Table:Head class="whitespace-nowrap">
-                    Invoice
-                </twig:Table:Head>
-                <twig:Table:Head class="whitespace-nowrap">
-                    Status
-                </twig:Table:Head>
-                <twig:Table:Head class="whitespace-nowrap">
-                    Method
-                </twig:Table:Head>
-                <twig:Table:Head class="whitespace-nowrap text-right">
-                    Amount
-                </twig:Table:Head>
-                <twig:Table:Head class="whitespace-nowrap">
-                    Reference
-                </twig:Table:Head>
-                <twig:Table:Head class="whitespace-nowrap">
-                    Notes
-                </twig:Table:Head>
-            </twig:Table:Row>
-        </twig:Table:Header>
-        <twig:Table:Body>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV001
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Paid
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Credit Card
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $250.00
-                </twig:Table:Cell>
-                <twig:Table:Cell class="whitespace-nowrap">
-                    REF-001
-                </twig:Table:Cell>
-                <twig:Table:Cell class="whitespace-nowrap">
-                    Net 30
-                </twig:Table:Cell>
-            </twig:Table:Row>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV002
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Pending
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    PayPal
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $150.00
-                </twig:Table:Cell>
-                <twig:Table:Cell class="whitespace-nowrap">
-                    REF-002
-                </twig:Table:Cell>
-                <twig:Table:Cell class="whitespace-nowrap">
-                    Net 30
-                </twig:Table:Cell>
-            </twig:Table:Row>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV003
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Unpaid
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Bank Transfer
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $350.00
-                </twig:Table:Cell>
-                <twig:Table:Cell class="whitespace-nowrap">
-                    REF-003
-                </twig:Table:Cell>
-                <twig:Table:Cell class="whitespace-nowrap">
-                    Net 30
-                </twig:Table:Cell>
-            </twig:Table:Row>
-            <twig:Table:Row>
-                <twig:Table:Cell class="font-medium">
-                    INV004
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Paid
-                </twig:Table:Cell>
-                <twig:Table:Cell>
-                    Credit Card
-                </twig:Table:Cell>
-                <twig:Table:Cell class="text-right">
-                    $450.00
-                </twig:Table:Cell>
-                <twig:Table:Cell class="whitespace-nowrap">
-                    REF-004
-                </twig:Table:Cell>
-                <twig:Table:Cell class="whitespace-nowrap">
-                    Net 30
-                </twig:Table:Cell>
-            </twig:Table:Row>
-        </twig:Table:Body>
-    </twig:Table>
-</div>
-```
-
-### Grouped Rows
-
-```twig
-<twig:Table>
-    <twig:Table:Header>
-        <twig:Table:Row>
-            <twig:Table:Head>
-                Item
-            </twig:Table:Head>
-            <twig:Table:Head class="text-right">
-                Price
-            </twig:Table:Head>
-        </twig:Table:Row>
-    </twig:Table:Header>
-    <twig:Table:Body>
-        <twig:Table:Row class="bg-muted/50 hover:bg-muted/50">
-            <twig:Table:Cell colspan="2" class="font-medium">
-                Hardware
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell>
-                Keyboard
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $129.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell>
-                Monitor
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $349.50
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row class="bg-muted/50 hover:bg-muted/50">
-            <twig:Table:Cell colspan="2" class="font-medium">
-                Software
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell>
-                Editor licence
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $99.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-        <twig:Table:Row>
-            <twig:Table:Cell>
-                Backup plan
-            </twig:Table:Cell>
-            <twig:Table:Cell class="text-right">
-                $49.00
-            </twig:Table:Cell>
-        </twig:Table:Row>
-    </twig:Table:Body>
-</twig:Table>
-```
-
-### Sortable Headers
-
-`Table:SortHead` is a header cell that is a link: its `href` holds the next sort, `direction` the current one. The server sorts; the component only draws the link, the arrow and `aria-sort`.
+`Table:SortHead` is a header cell that is a link: its `href` holds the next sort, `direction` the sort of the column. The server sorts; the component draws the link, the arrow of the sorted column and `aria-sort`. A column that is not sorted shows no icon by default and takes no room.
 
 <!-- height: 260 -->
 
@@ -3102,13 +2151,13 @@ A box narrower than the table scrolls sideways.
 <twig:Table>
     <twig:Table:Header>
         <twig:Table:Row>
-            <twig:Table:SortHead href="?sort=name&dir=desc" direction="asc">
+            <twig:Table:SortHead href="?sort=name&direction=desc" direction="asc">
                 Name
             </twig:Table:SortHead>
-            <twig:Table:SortHead href="?sort=email&dir=asc">
+            <twig:Table:SortHead href="?sort=email&direction=asc">
                 Email
             </twig:Table:SortHead>
-            <twig:Table:SortHead href="?sort=orders&dir=asc" align="end">
+            <twig:Table:SortHead href="?sort=orders&direction=asc" align="end">
                 Orders
             </twig:Table:SortHead>
         </twig:Table:Row>
@@ -3161,13 +2210,13 @@ A descending column shows the down arrow; its link asks for ascending again.
 <twig:Table>
     <twig:Table:Header>
         <twig:Table:Row>
-            <twig:Table:SortHead href="?sort=name&dir=asc">
+            <twig:Table:SortHead href="?sort=name&direction=asc">
                 Name
             </twig:Table:SortHead>
-            <twig:Table:SortHead href="?sort=email&dir=asc">
+            <twig:Table:SortHead href="?sort=email&direction=asc">
                 Email
             </twig:Table:SortHead>
-            <twig:Table:SortHead href="?sort=orders&dir=asc" direction="desc" align="end">
+            <twig:Table:SortHead href="?sort=orders&direction=asc" direction="desc" align="end">
                 Orders
             </twig:Table:SortHead>
         </twig:Table:Row>
@@ -3210,23 +2259,23 @@ A descending column shows the down arrow; its link asks for ascending again.
 </twig:Table>
 ```
 
-### Not Sorted Yet
+### Icon On Hover
 
-Without `direction` every header shows the neutral arrows.
+`data-sort-idle="hover"` on the `Table` sets the idle icon of every header once. The room is reserved, so nothing moves when the pointer or the focus arrives.
 
 <!-- height: 260 -->
 
 ```twig
-<twig:Table>
+<twig:Table data-sort-idle="hover">
     <twig:Table:Header>
         <twig:Table:Row>
-            <twig:Table:SortHead href="?sort=name&dir=asc">
+            <twig:Table:SortHead href="?sort=name&direction=desc" direction="asc">
                 Name
             </twig:Table:SortHead>
-            <twig:Table:SortHead href="?sort=email&dir=asc">
+            <twig:Table:SortHead href="?sort=email&direction=asc">
                 Email
             </twig:Table:SortHead>
-            <twig:Table:SortHead href="?sort=orders&dir=asc" align="end">
+            <twig:Table:SortHead href="?sort=orders&direction=asc" align="end">
                 Orders
             </twig:Table:SortHead>
         </twig:Table:Row>
@@ -3269,9 +2318,186 @@ Without `direction` every header shows the neutral arrows.
 </twig:Table>
 ```
 
-### Plain Header
+### Icon Always
 
-Without `href` the cell is a normal header, next to the sortable ones.
+`data-sort-idle="always"` keeps the neutral arrows on every column that is not sorted.
+
+<!-- height: 260 -->
+
+```twig
+<twig:Table data-sort-idle="always">
+    <twig:Table:Header>
+        <twig:Table:Row>
+            <twig:Table:SortHead href="?sort=name&direction=desc" direction="asc">
+                Name
+            </twig:Table:SortHead>
+            <twig:Table:SortHead href="?sort=email&direction=asc">
+                Email
+            </twig:Table:SortHead>
+            <twig:Table:SortHead href="?sort=orders&direction=asc" align="end">
+                Orders
+            </twig:Table:SortHead>
+        </twig:Table:Row>
+    </twig:Table:Header>
+    <twig:Table:Body>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Alice Martin
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                alice@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                42
+            </twig:Table:Cell>
+        </twig:Table:Row>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Bob Durand
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                bob@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                17
+            </twig:Table:Cell>
+        </twig:Table:Row>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Chloé Petit
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                chloe@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                8
+            </twig:Table:Cell>
+        </twig:Table:Row>
+    </twig:Table:Body>
+</twig:Table>
+```
+
+### Icon Of One Header
+
+`idleIcon` on a header (`none`, `hover` or `always`) wins over the table.
+
+<!-- height: 260 -->
+
+```twig
+<twig:Table data-sort-idle="hover">
+    <twig:Table:Header>
+        <twig:Table:Row>
+            <twig:Table:SortHead href="?sort=name&direction=desc" direction="asc" idleIcon="always">
+                Name
+            </twig:Table:SortHead>
+            <twig:Table:SortHead href="?sort=email&direction=asc" idleIcon="always">
+                Email
+            </twig:Table:SortHead>
+            <twig:Table:SortHead href="?sort=orders&direction=asc" align="end" idleIcon="always">
+                Orders
+            </twig:Table:SortHead>
+        </twig:Table:Row>
+    </twig:Table:Header>
+    <twig:Table:Body>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Alice Martin
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                alice@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                42
+            </twig:Table:Cell>
+        </twig:Table:Row>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Bob Durand
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                bob@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                17
+            </twig:Table:Cell>
+        </twig:Table:Row>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Chloé Petit
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                chloe@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                8
+            </twig:Table:Cell>
+        </twig:Table:Row>
+    </twig:Table:Body>
+</twig:Table>
+```
+
+### Computed Link
+
+With `field`, the page only passes the sort of the list (`sort` and `direction`). The component knows which column is sorted, flips its direction, starts at `defaultDirection` for the others, and builds the address from the current one: it keeps every parameter (the search, the filters), replaces `sort` and `direction` and drops `page`. `sortParam`, `directionParam` and `pageParam` rename the parameters. Without the `app` variable of Symfony (as in this page) it writes `?sort=…&direction=…` alone.
+
+<!-- height: 260 -->
+
+```twig
+<twig:Table data-sort-idle="hover">
+    <twig:Table:Header>
+        <twig:Table:Row>
+            <twig:Table:SortHead field="name" sort="email" direction="desc">
+                Name
+            </twig:Table:SortHead>
+            <twig:Table:SortHead field="email" sort="email" direction="desc">
+                Email
+            </twig:Table:SortHead>
+            <twig:Table:SortHead field="orders" sort="email" direction="desc" align="end">
+                Orders
+            </twig:Table:SortHead>
+        </twig:Table:Row>
+    </twig:Table:Header>
+    <twig:Table:Body>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Alice Martin
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                alice@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                42
+            </twig:Table:Cell>
+        </twig:Table:Row>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Bob Durand
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                bob@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                17
+            </twig:Table:Cell>
+        </twig:Table:Row>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Chloé Petit
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                chloe@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                8
+            </twig:Table:Cell>
+        </twig:Table:Row>
+    </twig:Table:Body>
+</twig:Table>
+```
+
+### Accessible Name
+
+The link is named "Sort by" and the text of the column. `sortLabel` changes the pattern, with `{name}` for the text, and `label` replaces the whole name.
 
 <!-- height: 200 -->
 
@@ -3279,8 +2505,11 @@ Without `href` the cell is a normal header, next to the sortable ones.
 <twig:Table>
     <twig:Table:Header>
         <twig:Table:Row>
-            <twig:Table:SortHead href="?sort=name&dir=desc" direction="asc">
-                Name
+            <twig:Table:SortHead field="name" sortLabel="Trier par {name}">
+                Nom
+            </twig:Table:SortHead>
+            <twig:Table:SortHead field="email" label="Trier les adresses">
+                Email
             </twig:Table:SortHead>
             <twig:Table:SortHead>
                 Notes
@@ -3291,6 +2520,9 @@ Without `href` the cell is a normal header, next to the sortable ones.
         <twig:Table:Row>
             <twig:Table:Cell class="font-medium">
                 Alice Martin
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                alice@example.com
             </twig:Table:Cell>
             <twig:Table:Cell>
                 Not sortable
@@ -3312,16 +2544,16 @@ The table of a `ListingPage`, sorted from the address.
         <twig:SearchForm />
     </twig:block>
     <twig:block name="content">
-        <twig:Table>
+        <twig:Table data-sort-idle="hover">
             <twig:Table:Header>
                 <twig:Table:Row>
-                    <twig:Table:SortHead href="?sort=name&dir=desc" direction="asc">
+                    <twig:Table:SortHead field="name" sort="name" direction="asc">
                         Name
                     </twig:Table:SortHead>
-                    <twig:Table:SortHead href="?sort=email&dir=asc">
+                    <twig:Table:SortHead field="email" sort="name" direction="asc">
                         Email
                     </twig:Table:SortHead>
-                    <twig:Table:SortHead href="?sort=orders&dir=asc" align="end">
+                    <twig:Table:SortHead field="orders" sort="name" direction="asc" align="end">
                         Orders
                     </twig:Table:SortHead>
                 </twig:Table:Row>
@@ -3373,7 +2605,8 @@ The table of a `ListingPage`, sorted from the address.
 - With the clickable row, the click is a mouse help only: the chevron stays the way in for the keyboard and for screen readers, so keep it in every row.
 - A closed detail row is `hidden`: it is neither shown nor read.
 - The toggle of the header (`all`) is open when every row is, and has its own labels.
-- A sorted `Table:SortHead` carries `aria-sort` (`ascending` or `descending`). The sort is a link, so it works without JavaScript and keeps its place in the address.
+- A sorted `Table:SortHead` carries `aria-sort` (`ascending` or `descending`), and only that one. The sort is a link, so it works without JavaScript and keeps its place in the address.
+- The link is named from `sortLabel` or `label` ("Sort by Name"), since a column that is not sorted may show no icon.
 
 ## API
 
@@ -3395,9 +2628,18 @@ The table of a `ListingPage`, sorted from the address.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `href` | string or null | `null` | The address that sorts by this column, the next sort. Without it the header is not sortable. |
-| `direction` | string or null | `null` | The current sort of this column: `asc`, `desc` or `null`. |
+| `href` | string or null | `null` | The address of the link. It wins over the computed one. |
+| `field` | string or null | `null` | The identifier of the column in the URL. It turns on the computed link. |
+| `sort` | string or null | `null` | The column the list is sorted by, compared with `field`. |
+| `direction` | string or null | `null` | With `field`, the direction of the list (`asc` or `desc`). Without it, the direction of this column. |
+| `sortParam` | string | `'sort'` | The name of the sort parameter. |
+| `directionParam` | string | `'direction'` | The name of the direction parameter. |
+| `pageParam` | string | `'page'` | The name of the page parameter, removed from the link. |
+| `defaultDirection` | string | `'asc'` | The direction of the first click on a column that is not sorted. |
+| `idleIcon` | string or null | `null` | The icon of a column that is not sorted: `none`, `hover` or `always`. Without it, the `data-sort-idle` attribute of the table decides, and `none` if there is none. |
 | `align` | string | `'start'` | `start`, or `end` for a column of numbers. |
+| `label` | string or null | `null` | The accessible name of the link, instead of the one built from `sortLabel`. |
+| `sortLabel` | string | `'Sort by {name}'` | The accessible name, `{name}` being the text of the column. |
 
 | Block | Description |
 | --- | --- |
