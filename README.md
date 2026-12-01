@@ -59,7 +59,7 @@ The props of each component are listed in its documentation.
 
 | Component | Description | Docs |
 |---|---|---|
-| `autocomplete` | A select with a search field built on Tom Select, with a shadcn theme that also styles the fields of Symfony UX Autocomplete. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/autocomplete.html) |
+| `autocomplete` | A select with a search field for Symfony UX Autocomplete: a shadcn theme for Tom Select and a component that wires a Twig select to the bundle. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/autocomplete.html) |
 | `cascader` | Pick a value in a hierarchy through columns or one level at a time, with search, single or multiple choice. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/cascader.html) |
 | `checkbox-tree` | Checkboxes arranged in a tree: a parent checkbox checks and unchecks its children, and shows a mixed state when only some of them are checked. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/checkbox-tree.html) |
 | `color-picker` | Color field with a popover: saturation/brightness area, hue and opacity sliders, typed CSS colors, swatches and eye dropper. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/color-picker.html) |

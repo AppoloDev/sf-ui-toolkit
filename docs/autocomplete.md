@@ -1,6 +1,6 @@
 # Autocomplete
 
-> A select with a search field built on Tom Select, with a shadcn theme that also styles the fields of Symfony UX Autocomplete (`autocomplete: true` on an `EntityType` or a `ChoiceType`).
+> A select with a search field for Symfony UX Autocomplete: a shadcn theme for Tom Select, and an `Autocomplete` component that hands a select written in Twig to the controller of the bundle.
 <!-- category: Selection and pickers -->
 
 ## Installation
@@ -9,7 +9,7 @@
 
 ## Usage
 
-The recipe brings three things: a `Autocomplete` component for a select written in Twig, a small Stimulus controller that starts Tom Select on it, and a stylesheet, `assets/styles/autocomplete.css`, that dresses what Tom Select draws with the tokens of the shadcn theme (`--input`, `--ring`, `--popover`, `--accent`), light and dark. The stylesheet is imported once, see "Import the stylesheet" below.
+This recipe does not replace `symfony/ux-autocomplete`: it dresses it. The bundle brings the controller, the Ajax endpoint, the form types and the Tom Select package; the recipe brings a stylesheet, `assets/styles/autocomplete.css`, that gives what Tom Select draws the look of the shadcn fields (the tokens `--input`, `--ring`, `--popover`, `--accent`, light and dark), and an `Autocomplete` component for a select you write in Twig. The steps to do by hand are in "Set it up" below.
 
 ```twig
 <twig:Autocomplete name="fruit" placeholder="Pick a fruit">
@@ -24,17 +24,17 @@ The recipe brings three things: a `Autocomplete` component for a select written 
 
 ## Extending
 
-### Import the stylesheet
+### Set it up
 
-Import `assets/styles/autocomplete.css` once, in your main CSS file or in the entry point:
+`ux:install` copies the files and asks Composer for `symfony/ux-autocomplete`. Four things stay to do by hand:
+
+1. Import `assets/styles/autocomplete.css` once, in your main CSS file or in the entry point:
 
 ```css
 @import "./styles/autocomplete.css";
 ```
 
-### With Symfony UX Autocomplete
-
-The theme is written for the classes of Tom Select (`.ts-wrapper`, `.ts-control`, `.ts-dropdown`, `.option`, `.item`), so it styles the fields of `symfony/ux-autocomplete` too: the Ajax endpoint, `AsEntityAutocompleteField` and `autocomplete: true` need nothing from the component. Turn off the stylesheet of the bundle in `assets/controllers.json`, so the two do not fight:
+2. Turn off the stylesheet of the bundle, so the two do not fight: set it to `false` in the `autoimport` of `assets/controllers.json` (the bundle documents the same switch for Bootstrap 5).
 
 ```json
 "autoimport": {
@@ -42,14 +42,23 @@ The theme is written for the classes of Tom Select (`.ts-wrapper`, `.ts-control`
 }
 ```
 
-The `Autocomplete` component is for a select you write in Twig; for a form field of Symfony, keep the bundle and use this recipe for the look only.
+3. Make sure the application loads the Tom Select package: with AssetMapper it comes with the bundle, otherwise run `php bin/console importmap:require tom-select`.
+4. Check that the theme tokens of the shadcn kit (`--input`, `--ring`, `--popover`, `--accent`, `--secondary`, `--border`, `--destructive`, `--radius`) are defined in your CSS, as the kit does in `kit.css`.
+
+### Form fields
+
+Nothing else is needed for a form field: `autocomplete: true` on an `EntityType` or a `ChoiceType`, and the fields of `#[AsEntityAutocompleteField]`, render a select with the controller of the bundle, which the stylesheet dresses (Ajax search included). The `Autocomplete` component is for a select you write in Twig.
+
+### Texts
+
+The texts of the dropdown are values of the controller: `noResultsFoundText`, `createOptionText` (`%placeholder%` is the typed text), `loadingMoreText` and `noMoreResultsText`. On a form field they are the options `no_results_found_text`, `no_more_results_text` and `loading_more_text` of the form type; on the component they are the props `noResultsText`, `createText`, `loadingMoreText` and `noMoreResultsText`.
 
 ### Configure Tom Select
 
-The controller sends an `autocomplete:configure` event on the select before Tom Select starts. `event.detail.options` is the object given to Tom Select: change it, or add plugins and callbacks. An `autocomplete:ready` event follows, with the `tomSelect` instance in `event.detail`.
+The controller of the bundle sends an `autocomplete:pre-connect` event on the select before Tom Select starts: `event.detail.options` is the object given to Tom Select, change it or add plugins and callbacks. `autocomplete:connect` follows, with the `tomSelect` instance in `event.detail`.
 
 ```js
-document.addEventListener('autocomplete:configure', (event) => {
+document.addEventListener('autocomplete:pre-connect', (event) => {
     event.detail.options.openOnFocus = false;
 });
 ```
@@ -81,6 +90,23 @@ A select with a search field. Typing filters the options.
     </twig:Autocomplete:Option>
     <twig:Autocomplete:Option value="orange">
         Orange
+    </twig:Autocomplete:Option>
+</twig:Autocomplete>
+```
+
+### Clear Button
+
+A single field has an empty first option, so the bundle adds its clear button, shown when the field is hovered or focused.
+
+<!-- height: 340 -->
+
+```twig
+<twig:Autocomplete name="fruit" placeholder="Pick a fruit">
+    <twig:Autocomplete:Option value="apple" selected>
+        Apple
+    </twig:Autocomplete:Option>
+    <twig:Autocomplete:Option value="banana">
+        Banana
     </twig:Autocomplete:Option>
 </twig:Autocomplete>
 ```
@@ -172,43 +198,14 @@ A select with a search field. Typing filters the options.
 </twig:Autocomplete>
 ```
 
-### Clearable
-
-`clearable` adds a button that empties the field.
-
-<!-- height: 340 -->
-
-```twig
-<twig:Autocomplete name="fruit" clearable placeholder="Pick a fruit">
-    <twig:Autocomplete:Option value="apple">
-        Apple
-    </twig:Autocomplete:Option>
-    <twig:Autocomplete:Option value="banana" selected>
-        Banana
-    </twig:Autocomplete:Option>
-    <twig:Autocomplete:Option value="cherry">
-        Cherry
-    </twig:Autocomplete:Option>
-    <twig:Autocomplete:Option value="grape">
-        Grape
-    </twig:Autocomplete:Option>
-    <twig:Autocomplete:Option value="mango">
-        Mango
-    </twig:Autocomplete:Option>
-    <twig:Autocomplete:Option value="orange">
-        Orange
-    </twig:Autocomplete:Option>
-</twig:Autocomplete>
-```
-
 ### Create Values
 
-`create` lets the visitor add a value that is not in the list. `createText` and `noResultsText` are the texts, `{input}` being the typed text.
+`create` lets the visitor add a value that is not in the list. `createText` is the text of the row, `%placeholder%` being the typed text.
 
 <!-- height: 340 -->
 
 ```twig
-<twig:Autocomplete name="tags" multiple create createText="Add {input}" placeholder="Type to add">
+<twig:Autocomplete name="tags" multiple create createText="Add %placeholder%…" placeholder="Type to add">
     <twig:Autocomplete:Option value="apple">
         Apple
     </twig:Autocomplete:Option>
@@ -334,7 +331,7 @@ With the `Field` component: a label, a description and an error.
     placeholder="Choisir un fruit"
     noResultsText="Aucun résultat"
     create
-    createText="Ajouter {input}"
+    createText="Ajouter %placeholder%…"
     >
     <twig:Autocomplete:Option value="apple">
         Apple
@@ -350,7 +347,7 @@ With the `Field` component: a label, a description and an error.
 
 ## Accessibility
 
-- Tom Select keeps the native `<select>` in the page, hidden, so the value is submitted with the form.
+- Tom Select keeps the native `<select>` in the page, hidden, so the value is submitted with the form. The previews of this page use a stand-in for the controller of the bundle, without Ajax.
 - The search field is a real input in the tab order: arrows move in the list, Enter picks, Escape closes, Backspace removes the last chip of a multiple field.
 - `invalid` also sets `aria-invalid` on the select.
 
@@ -367,10 +364,14 @@ With the `Field` component: a label, a description and an error.
 | `disabled` | `bool` | `false` | Disables the field. |
 | `invalid` | `bool` | `false` | Draws the field as invalid. |
 | `create` | `bool` | `false` | The visitor can add a value that is not in the list. |
-| `clearable` | `bool` | `false` | Adds a button that empties the field. |
 | `maxItems` | `int` | `0` | The most values a multiple field takes, 0 for no limit. |
-| `noResultsText` | `string` | `'No results'` | The text when nothing matches. |
-| `createText` | `string` | `'Add "{input}"'` | The text of the row that adds a value, `{input}` being the typed text. |
+| `url` | `string, null` | `null` | The address of an Ajax endpoint of the bundle (the `ux_autocomplete` route). |
+| `minCharacters` | `int` | `3` | The number of characters typed before the first Ajax search. |
+| `maxOptions` | `int` | `10` | The most options an Ajax search returns. |
+| `noResultsText` | `string` | `'No results found'` | The text when nothing matches. |
+| `createText` | `string` | `'Add %placeholder%…'` | The text of the row that adds a value, `%placeholder%` being the typed text. |
+| `loadingMoreText` | `string` | `'Loading more results…'` | The text shown while an Ajax search loads more results. |
+| `noMoreResultsText` | `string` | `'No more results'` | The text shown at the end of the Ajax results. |
 
 | Block | Description |
 | --- | --- |

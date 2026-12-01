@@ -385,6 +385,7 @@ final class BuildDocsCommand extends Command
         // importing a package that their recipe does not declare (so the previews would not load it) are left out.
         $files = array_merge(
             glob($root.'/*/assets/controllers/*_controller.js') ?: [],
+            glob($this->projectDir.'/shims/*_controller.js') ?: [],
             array_filter(
                 glob($this->projectDir.'/var/ux/src/Toolkit/kits/shadcn/*/assets/controllers/*_controller.js') ?: [],
                 static function (string $file): bool {

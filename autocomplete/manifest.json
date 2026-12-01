@@ -1,14 +1,14 @@
 {
     "type": "component",
     "name": "Autocomplete",
-    "description": "A select with a search field, built on Tom Select, with a shadcn theme that also styles the fields of Symfony UX Autocomplete.",
+    "description": "A select with a search field for Symfony UX Autocomplete: a shadcn theme for Tom Select and an Autocomplete component that wires the select to the bundle.",
     "copy-files": {
         "templates/components/": "%COMPONENTS_DIR%/",
-        "assets/controllers/": "%CONTROLLERS_DIR%/",
         "assets/styles/": "assets/styles/"
     },
     "dependencies": {
         "composer": [
+            "symfony/ux-autocomplete",
             "symfony/ux-twig-component:^3.5",
             "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
             "twig/extra-bundle",

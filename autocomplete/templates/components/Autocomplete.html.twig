@@ -1,17 +1,18 @@
 {#
-  Autocomplete: a select with a search field, built on Tom Select. Style it with assets/styles/autocomplete.css.
+  Autocomplete: a <select> written in Twig and handed to the controller of symfony/ux-autocomplete (Tom Select).
+  The look comes from assets/styles/autocomplete.css.
 
   Props
     name, id, multiple, placeholder, disabled, invalid
     create          lets the visitor add a value that is not in the list
-    clearable       a button that empties the field
     maxItems        the most items a multiple field takes (0: no limit)
-    noResultsText, createText ({input} is the typed text)   texts
+    url             an Ajax endpoint of the bundle (ux_autocomplete route), minCharacters and maxOptions go with it
+    noResultsText, createText (%placeholder% is the typed text), loadingMoreText, noMoreResultsText   texts
 
-  Slot: Autocomplete:Option and Autocomplete:Group elements.
+  A single field has an empty first option, so the bundle adds its clear button. Slot: Autocomplete:Option and Autocomplete:Group.
 #}
 {%- props
-    ## string The name of the field.
+    ## string|null The name of the field.
     name = null,
     ## string|null The id of the field.
     id = null,
@@ -25,23 +26,34 @@
     invalid = false,
     ## bool The visitor can add a value that is not in the list.
     create = false,
-    ## bool Adds a button that empties the field.
-    clearable = false,
     ## int The most values a multiple field takes, 0 for no limit.
     maxItems = 0,
+    ## string|null The address of the Ajax endpoint of the bundle.
+    url = null,
+    ## int The number of characters typed before the first Ajax search.
+    minCharacters = 3,
+    ## int The most options an Ajax search returns.
+    maxOptions = 10,
     ## string The text when nothing matches.
-    noResultsText = 'No results',
-    ## string The text of the row that adds a value, {input} being the typed text.
-    createText = 'Add "{input}"'
+    noResultsText = 'No results found',
+    ## string The text of the row that adds a value, %placeholder% being the typed text.
+    createText = 'Add %placeholder%…',
+    ## string The text shown while an Ajax search loads more results.
+    loadingMoreText = 'Loading more results…',
+    ## string The text shown at the end of the Ajax results.
+    noMoreResultsText = 'No more results'
 -%}
+{%- set tomSelectOptions = {} -%}
+{%- if create %}{% set tomSelectOptions = tomSelectOptions|merge({create: true}) %}{% endif -%}
+{%- if maxItems > 0 %}{% set tomSelectOptions = tomSelectOptions|merge({maxItems: maxItems}) %}{% endif -%}
+{%- set controller = 'symfony--ux-autocomplete--autocomplete' -%}
 <select
     data-slot="autocomplete"
-    data-controller="autocomplete"
-    data-autocomplete-create-value="{{ create ? 'true' : 'false' }}"
-    data-autocomplete-clearable-value="{{ clearable ? 'true' : 'false' }}"
-    data-autocomplete-max-items-value="{{ maxItems }}"
-    data-autocomplete-no-results-text-value="{{ noResultsText }}"
-    data-autocomplete-create-text-value="{{ createText }}"
+    data-controller="{{ controller }}"
+    data-{{ controller }}-no-results-found-text-value="{{ noResultsText }}"
+    data-{{ controller }}-create-option-text-value="{{ createText }}"
+    {% if tomSelectOptions %}data-{{ controller }}-tom-select-options-value="{{ tomSelectOptions|json_encode }}"{% endif %}
+    {% if url %}data-{{ controller }}-url-value="{{ url }}" data-{{ controller }}-min-characters-value="{{ minCharacters }}" data-{{ controller }}-max-options-value="{{ maxOptions }}" data-{{ controller }}-loading-more-text-value="{{ loadingMoreText }}" data-{{ controller }}-no-more-results-text-value="{{ noMoreResultsText }}"{% endif %}
     {% if name %}name="{{ name }}{{ multiple ? '[]' : '' }}"{% endif %}
     {% if id %}id="{{ id }}"{% endif %}
     {% if multiple %}multiple{% endif %}
