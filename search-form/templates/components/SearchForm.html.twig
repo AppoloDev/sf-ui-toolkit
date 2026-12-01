@@ -1,0 +1,54 @@
+{#
+  SearchForm: a GET form with a search field, a submit button and a reset link.
+
+  Props
+    name         the query parameter (default q)
+    value        the current search
+    action       the form action (default: the current page)
+    placeholder, label (accessible name), submitLabel, resetLabel: texts
+    resetHref    the address the reset link points to; shown only when there is a search
+
+  Slots
+    default   extra fields or hidden inputs, inside the form, after the field
+    actions   replaces the submit button and the reset link
+#}
+{%- props
+    ## string The query parameter.
+    name = 'q',
+    ## string The current search.
+    value = '',
+    ## string The form action, empty for the current page.
+    action = '',
+    ## string The field placeholder.
+    placeholder = 'Search…',
+    ## string The accessible name of the field.
+    label = 'Search',
+    ## string The text of the submit button.
+    submitLabel = 'Search',
+    ## string The text of the reset link.
+    resetLabel = 'Reset',
+    ## string|null The address of the reset link, shown only while a search is active.
+    resetHref = null
+-%}
+{%- set actionsHtml %}{% block actions %}{% endblock %}{% endset -%}
+<form method="get" {% if action %}action="{{ action }}" {% endif %}role="search" {{ attributes.defaults({class: 'flex w-full flex-wrap items-center gap-2'|tailwind_classes}) }}>
+    <twig:InputGroup class="min-w-48 flex-1 sm:max-w-sm">
+        <twig:InputGroup:Addon>
+            <twig:ux:icon name="lucide:search" aria-hidden="true" />
+        </twig:InputGroup:Addon>
+        <twig:InputGroup:Input type="search" :name="name" :value="value" :placeholder="placeholder" :aria-label="label" />
+    </twig:InputGroup>
+    {%- block content %}{% endblock -%}
+    {%- if actionsHtml|trim is not empty -%}
+        {{- actionsHtml|raw -}}
+    {%- else -%}
+        <twig:Button type="submit">
+            {{- submitLabel -}}
+        </twig:Button>
+        {%- if resetHref and value is not empty -%}
+            <twig:Button as="a" :href="resetHref" variant="ghost">
+                {{- resetLabel -}}
+            </twig:Button>
+        {%- endif -%}
+    {%- endif -%}
+</form>
