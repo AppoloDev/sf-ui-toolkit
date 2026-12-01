@@ -27,10 +27,11 @@
     auto: full ~ ' group-has-[' ~ variants ~ ']/sidebar-wrapper:bottom-4 group-has-[' ~ variants ~ ']/sidebar-wrapper:mx-0 group-has-[' ~ variants ~ ']/sidebar-wrapper:md:mx-0 group-has-[' ~ variants ~ ']/sidebar-wrapper:rounded-xl group-has-[' ~ variants ~ ']/sidebar-wrapper:border group-has-[' ~ variants ~ ']/sidebar-wrapper:shadow-lg',
 } -%}
 {%- set edge = 'var(--sticky-bar-edge,var(--card-spacing,1rem))' -%}
-{%- set cardBar = 'sticky bottom-[' ~ edge ~ '] z-20 ms-[var(--sticky-bar-start,var(--card-spacing,1rem))] me-[var(--sticky-bar-end,var(--card-spacing,1rem))] flex flex-wrap items-center gap-3 rounded-none bg-transparent px-0 pb-0 pt-[' ~ edge ~ '] ring-1 ring-transparent '
+{%- set gap = 'var(--sticky-bar-gap,var(--card-spacing,1rem))' -%}
+{%- set cardBar = 'sticky bottom-[' ~ edge ~ '] z-20 ms-[var(--sticky-bar-start,var(--card-spacing,1rem))] me-[var(--sticky-bar-end,var(--card-spacing,1rem))] mt-[calc(' ~ edge ~ '-' ~ gap ~ ')] flex flex-wrap items-center gap-3 rounded-none bg-transparent px-0 pb-0 pt-[' ~ edge ~ '] ring-1 ring-transparent '
     ~ 'before:pointer-events-none before:absolute before:-start-[var(--sticky-bar-start,var(--card-spacing,1rem))] before:-end-[var(--sticky-bar-end,var(--card-spacing,1rem))] before:top-0 before:border-t before:border-border before:transition-opacity before:duration-200 '
     ~ 'transition-[padding,margin,box-shadow,background-color,border-radius] duration-200 '
-    ~ 'data-[stuck=true]:mt-[calc(' ~ edge ~ '-0.75rem)] data-[stuck=true]:-mb-3 data-[stuck=true]:rounded-xl data-[stuck=true]:bg-background/90 data-[stuck=true]:p-3 data-[stuck=true]:shadow-lg data-[stuck=true]:ring-border data-[stuck=true]:backdrop-blur-md data-[stuck=true]:before:opacity-0' -%}
+    ~ 'data-[stuck=true]:mt-[calc(2*' ~ edge ~ '-' ~ gap ~ '-0.75rem)] data-[stuck=true]:-mb-3 data-[stuck=true]:rounded-xl data-[stuck=true]:bg-background/90 data-[stuck=true]:p-3 data-[stuck=true]:shadow-lg data-[stuck=true]:ring-border data-[stuck=true]:backdrop-blur-md data-[stuck=true]:before:opacity-0' -%}
 {%- set startHtml %}{% block start %}{% endblock %}{% endset -%}
 {%- set contentHtml %}{% block content %}{% endblock %}{% endset -%}
 {%- if 'card' == variant -%}

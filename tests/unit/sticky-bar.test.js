@@ -101,6 +101,12 @@ describe('the spacing taken from the card', () => {
         expect(document.querySelector('[data-sticky-bar-sentinel]').style.marginTop).toBe('-13px');
     });
 
+    it('exposes the gap of the card', async () => {
+        const { element } = await mount();
+
+        expect(element.style.getPropertyValue('--sticky-bar-gap')).toBe('12px');
+    });
+
     it('leaves the defaults alone without padding on the card', async () => {
         const { element } = await mount(`<div class="card"><div class="content"></div><div data-controller="sticky-bar" data-stuck="false" style="bottom: 16px"></div><div data-sticky-bar-sentinel></div></div>`);
 
