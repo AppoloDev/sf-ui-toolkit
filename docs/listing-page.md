@@ -291,6 +291,44 @@ The `empty` block replaces the default empty state.
 </twig:ListingPage>
 ```
 
+### Toolbar Outside The Card
+
+`toolbarPosition="outside"` puts the toolbar between the header and the card, with no band: the search sits on the page background and only the results are in the card.
+
+<!-- height: 520 -->
+
+```twig
+<twig:ListingPage title="Users" toolbarPosition="outside">
+    <twig:block name="toolbar">
+        <twig:SearchForm resetHref="#" />
+    </twig:block>
+    <twig:block name="content">
+        <twig:Table>
+            <twig:Table:Header>
+                <twig:Table:Row>
+                    <twig:Table:Head>
+                        Name
+                    </twig:Table:Head>
+                    <twig:Table:Head>
+                        Email
+                    </twig:Table:Head>
+                </twig:Table:Row>
+            </twig:Table:Header>
+            <twig:Table:Body>
+                <twig:Table:Row>
+                    <twig:Table:Cell class="font-medium">
+                        Alice Martin
+                    </twig:Table:Cell>
+                    <twig:Table:Cell>
+                        alice@example.com
+                    </twig:Table:Cell>
+                </twig:Table:Row>
+            </twig:Table:Body>
+        </twig:Table>
+    </twig:block>
+</twig:ListingPage>
+```
+
 ### Padded Content
 
 `contentBleed` false adds padding around the results, for a list that is not a table.
@@ -561,7 +599,8 @@ Every part takes classes: they are merged with the defaults, and a conflicting u
 | `emptyTitle` | `string` | `'No results'` | The title of the default empty state. |
 | `emptyDescription` | `string` | `'Try another search or remove a filter.'` | The text of the default empty state. |
 | `emptyIcon` | `string` | `'lucide:search-x'` | The icon of the default empty state. |
-| `toolbarBleed` | `bool` | `true` | The toolbar band spans the whole card. |
+| `toolbarPosition` | `string` | `'inside'` | `inside` puts the toolbar in the card, `outside` between the header and the card. |
+| `toolbarBleed` | `bool` | `true` | Inside only: the toolbar band spans the whole card. |
 | `contentBleed` | `bool` | `true` | The results touch the edges of the card. |
 | `cardClass` | `string` | `''` | Classes added to the card. |
 | `headerClass` | `string` | `''` | Classes added to the header. |

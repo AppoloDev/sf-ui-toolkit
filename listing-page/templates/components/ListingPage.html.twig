@@ -5,7 +5,8 @@
     title, description    the default header
     empty                 shows the empty state instead of the results
     emptyTitle, emptyDescription, emptyIcon   the default empty state
-    toolbarBleed          the toolbar band spans the whole card (default), false puts it inside the padding
+    toolbarPosition       inside (default) or outside: the toolbar between the header and the card
+    toolbarBleed          inside only: the toolbar band spans the whole card (default), false puts it inside the padding
     contentBleed          the results touch the edges of the card (default for tables), false adds padding
     class, cardClass, headerClass, toolbarClass, contentClass, footerClass   replace or extend each part
 
@@ -30,7 +31,9 @@
     emptyDescription = 'Try another search or remove a filter.',
     ## string The icon of the default empty state.
     emptyIcon = 'lucide:search-x',
-    ## bool The toolbar band spans the whole card.
+    ## 'inside'|'outside' Puts the toolbar in the card, or between the header and the card.
+    toolbarPosition = 'inside',
+    ## bool The toolbar band spans the whole card (inside only).
     toolbarBleed = true,
     ## bool The results touch the edges of the card.
     contentBleed = true,
@@ -81,8 +84,13 @@
             </div>
         {% endblock -%}
     </div>
+    {%- if toolbarHtml|trim is not empty and toolbarPosition == 'outside' %}
+        <div data-slot="listing-page-toolbar" class="{{ toolbarClass|tailwind_classes }}">
+            {{- toolbarHtml|raw -}}
+        </div>
+    {%- endif %}
     <twig:Card class="{{ ('gap-0 py-0 ' ~ cardClass)|tailwind_classes }}" data-slot="listing-page-card">
-        {%- if toolbarHtml|trim is not empty %}
+        {%- if toolbarHtml|trim is not empty and toolbarPosition != 'outside' %}
             <div data-slot="listing-page-toolbar" class="{{ ((toolbarBleed ? 'border-b bg-muted/30 px-4 py-3 md:px-6 ' : 'm-4 ') ~ toolbarClass)|tailwind_classes }}">
                 {{- toolbarHtml|raw -}}
             </div>
