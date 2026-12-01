@@ -45,6 +45,22 @@
     ## string Classes added to the footer.
     footerClass = ''
 -%}
+{%- set emptyHtml %}{% block empty %}
+    <twig:Empty class="border-0">
+        <twig:Empty:Header>
+            <twig:Empty:Media variant="icon">
+                <twig:ux:icon :name="emptyIcon" aria-hidden="true" />
+            </twig:Empty:Media>
+            <twig:Empty:Title>
+                {{- emptyTitle -}}
+            </twig:Empty:Title>
+            <twig:Empty:Description>
+                {{- emptyDescription -}}
+            </twig:Empty:Description>
+        </twig:Empty:Header>
+    </twig:Empty>
+{% endblock %}{% endset -%}
+{%- set contentHtml %}{% block content %}{% endblock %}{% endset -%}
 {%- set toolbarHtml %}{% block toolbar %}{% endblock %}{% endset -%}
 {%- set footerHtml %}{% block footer %}{% endblock %}{% endset -%}
 <div data-slot="listing-page" {{ attributes.defaults({class: 'flex flex-1 flex-col gap-6'|tailwind_classes}) }}>
@@ -72,25 +88,7 @@
             </div>
         {%- endif %}
         <div data-slot="listing-page-content" class="{{ ('min-w-0 ' ~ (contentBleed ? '' : 'p-4 md:p-6 ') ~ contentClass)|tailwind_classes }}">
-            {%- if empty %}
-                {%- block empty %}
-                    <twig:Empty class="border-0">
-                        <twig:Empty:Header>
-                            <twig:Empty:Media variant="icon">
-                                <twig:ux:icon :name="emptyIcon" aria-hidden="true" />
-                            </twig:Empty:Media>
-                            <twig:Empty:Title>
-                                {{- emptyTitle -}}
-                            </twig:Empty:Title>
-                            <twig:Empty:Description>
-                                {{- emptyDescription -}}
-                            </twig:Empty:Description>
-                        </twig:Empty:Header>
-                    </twig:Empty>
-                {% endblock -%}
-            {%- else %}
-                {%- block content %}{% endblock -%}
-            {%- endif %}
+            {{- (empty ? emptyHtml : contentHtml)|raw -}}
         </div>
         {%- if footerHtml|trim is not empty %}
             <div data-slot="listing-page-footer" class="{{ ('flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 md:px-6 ' ~ footerClass)|tailwind_classes }}">
