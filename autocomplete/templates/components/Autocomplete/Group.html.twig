@@ -1,0 +1,7 @@
+{%- props
+    ## string The title of the group.
+    label
+-%}
+<optgroup label="{{ label }}" {{ attributes }}>
+    {{- block('content') -}}
+</optgroup>

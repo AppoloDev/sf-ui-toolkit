@@ -67,7 +67,11 @@ final class BuildDocsCommand extends Command
 
             return Command::FAILURE;
         }
-        $this->twig->addGlobal('kit_css', (string) file_get_contents($kitCss));
+        $recipeCss = '';
+        foreach (glob($root.'/*/assets/styles/*.css') ?: [] as $stylesheet) {
+            $recipeCss .= "\n".file_get_contents($stylesheet);
+        }
+        $this->twig->addGlobal('kit_css', file_get_contents($kitCss).$recipeCss);
 
         $pages = [];
         foreach (glob($root.'/docs/*.md') ?: [] as $file) {

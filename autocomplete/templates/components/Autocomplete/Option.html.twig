@@ -1,0 +1,11 @@
+{%- props
+    ## string The submitted value.
+    value,
+    ## bool Picked at first.
+    selected = false,
+    ## bool Cannot be picked.
+    disabled = false
+-%}
+<option value="{{ value }}"{% if selected %} selected{% endif %}{% if disabled %} disabled{% endif %} {{ attributes }}>
+    {{- block('content') -}}
+</option>

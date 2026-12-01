@@ -1,0 +1,55 @@
+{#
+  Autocomplete: a select with a search field, built on Tom Select. Style it with assets/styles/autocomplete.css.
+
+  Props
+    name, id, multiple, placeholder, disabled, invalid
+    create          lets the visitor add a value that is not in the list
+    clearable       a button that empties the field
+    maxItems        the most items a multiple field takes (0: no limit)
+    noResultsText, createText ({input} is the typed text)   texts
+
+  Slot: Autocomplete:Option and Autocomplete:Group elements.
+#}
+{%- props
+    ## string The name of the field.
+    name = null,
+    ## string|null The id of the field.
+    id = null,
+    ## bool Several values can be picked.
+    multiple = false,
+    ## string The text shown while nothing is picked.
+    placeholder = 'Select…',
+    ## bool Disables the field.
+    disabled = false,
+    ## bool Draws the field as invalid.
+    invalid = false,
+    ## bool The visitor can add a value that is not in the list.
+    create = false,
+    ## bool Adds a button that empties the field.
+    clearable = false,
+    ## int The most values a multiple field takes, 0 for no limit.
+    maxItems = 0,
+    ## string The text when nothing matches.
+    noResultsText = 'No results',
+    ## string The text of the row that adds a value, {input} being the typed text.
+    createText = 'Add "{input}"'
+-%}
+<select
+    data-slot="autocomplete"
+    data-controller="autocomplete"
+    data-autocomplete-create-value="{{ create ? 'true' : 'false' }}"
+    data-autocomplete-clearable-value="{{ clearable ? 'true' : 'false' }}"
+    data-autocomplete-max-items-value="{{ maxItems }}"
+    data-autocomplete-no-results-text-value="{{ noResultsText }}"
+    data-autocomplete-create-text-value="{{ createText }}"
+    {% if name %}name="{{ name }}{{ multiple ? '[]' : '' }}"{% endif %}
+    {% if id %}id="{{ id }}"{% endif %}
+    {% if multiple %}multiple{% endif %}
+    {% if disabled %}disabled{% endif %}
+    {% if invalid %}aria-invalid="true"{% endif %}
+    placeholder="{{ placeholder }}"
+    {{ attributes.defaults({class: invalid ? 'invalid' : ''}) }}
+>
+    {%- if not multiple %}<option value=""></option>{% endif %}
+    {%- block content %}{% endblock -%}
+</select>

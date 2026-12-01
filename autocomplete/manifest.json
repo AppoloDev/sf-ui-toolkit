@@ -1,0 +1,21 @@
+{
+    "type": "component",
+    "name": "Autocomplete",
+    "description": "A select with a search field, built on Tom Select, with a shadcn theme that also styles the fields of Symfony UX Autocomplete.",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/",
+        "assets/controllers/": "%CONTROLLERS_DIR%/",
+        "assets/styles/": "assets/styles/"
+    },
+    "dependencies": {
+        "composer": [
+            "symfony/ux-twig-component:^3.5",
+            "tales-from-a-dev/twig-tailwind-extra:^1.3.0",
+            "twig/extra-bundle",
+            "twig/html-extra:^3.24.0"
+        ],
+        "npm": [
+            "tom-select@2.4.3"
+        ]
+    }
+}
