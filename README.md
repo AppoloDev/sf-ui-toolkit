@@ -134,6 +134,7 @@ The props of each component are listed in its documentation.
 | `filters` | Schema-driven filter bar: chips with operator and value editors, add and clear, state carried in the URL query. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/filters.html) |
 | `kanban` | Board of columns with draggable cards, moved by pointer or keyboard, with the board carried by the form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/kanban.html) |
 | `org-chart` | An organization chart drawn with nested nodes: connectors in CSS, cards with a title and a subtitle, custom card content, and no JavaScript. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/org-chart.html) |
+| `results-summary` | A one-line summary of a page of results (from, to, total) with every text a prop. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/results-summary.html) |
 | `sortable` | Reorderable list or grid: drag and drop on a handle, full keyboard reordering, and the order submitted with the form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/sortable.html) |
 | `table` | Rows that expand to show a detail panel under them, for the Table component of the shadcn kit. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/table.html) |
 | `timeline` | Chronological list of events (activity feed, milestones, roadmap), vertical or horizontal, with completed and active states. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/timeline.html) |

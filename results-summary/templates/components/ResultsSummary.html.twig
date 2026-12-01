@@ -1,0 +1,27 @@
+{#
+  ResultsSummary: "Showing 1 to 20 of 134 results".
+
+  Props
+    from, to, total  the numbers of the page
+    summary          text with {from}, {to} and {count} placeholders
+    emptyText        text when total is 0
+#}
+{%- props
+    ## int The first result of the page.
+    from = 0,
+    ## int The last result of the page.
+    to = 0,
+    ## int The total number of results.
+    total = 0,
+    ## string The text, with {from}, {to} and {count} replaced.
+    summary = 'Showing {from} to {to} of {count} results',
+    ## string The text when there is no result.
+    emptyText = 'No results'
+-%}
+<p {{ attributes.defaults({class: 'text-sm text-muted-foreground'|tailwind_classes}) }}>
+    {%- if total > 0 -%}
+        {{- summary|replace({'{from}': from, '{to}': to, '{count}': total}) -}}
+    {%- else -%}
+        {{- emptyText -}}
+    {%- endif -%}
+</p>
