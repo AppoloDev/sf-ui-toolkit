@@ -5,6 +5,7 @@
 ## Installation
 
 - badge
+- `typography` of this kit
 
 ## Usage
 

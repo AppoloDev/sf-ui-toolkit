@@ -5,6 +5,7 @@
 ## Installation
 
 - accordion
+- `typography` of this kit
 
 ## Usage
 

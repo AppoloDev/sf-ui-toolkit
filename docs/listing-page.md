@@ -6,12 +6,14 @@
 ## Installation
 
 - card
+- `typography` of this kit
 - table
 - button
 - badge
 - empty
 - pagination (for the footer example)
 - `search-form` and `results-summary` of this kit
+- `typography` of this kit
 
 ## Usage
 

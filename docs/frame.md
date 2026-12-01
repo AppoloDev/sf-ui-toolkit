@@ -3,6 +3,10 @@
 > Bounded container that groups page regions into bordered panels: settings pages, dashboard sections, status lists.
 <!-- category: Layout -->
 
+## Installation
+
+- `typography` of this kit
+
 ## Usage
 
 ```twig

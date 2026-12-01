@@ -23,7 +23,7 @@
             {%- endif %}
             {%- if badge %}<twig:Badge variant="secondary">{{ badge }}</twig:Badge>{% endif %}
         </div>
-        {%- if description %}<p class="text-sm text-muted-foreground">{{ description }}</p>{% endif %}
+        {%- if description %}<twig:Text:Muted>{{ description }}</twig:Text:Muted>{% endif %}
     </div>
     <div class="shrink-0" {% if not for %}role="group" aria-labelledby="{{ uid }}"{% endif %}>{% block content %}{% endblock %}</div>
 </div>

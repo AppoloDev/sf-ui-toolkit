@@ -44,12 +44,12 @@
                 <div data-onboarding-target="fill" class="h-full rounded-full bg-primary transition-all" style="width: {{ (current / total * 100)|round(1) }}%"></div>
             </div>
         {%- endif %}
-        <p data-onboarding-target="label" class="text-xs font-medium text-muted-foreground">{{ stepLabel|replace({'{current}': current, '{total}': total}) }}</p>
+        <twig:Text:Muted size="xs" weight="medium" data-onboarding-target="label">{{ stepLabel|replace({'{current}': current, '{total}': total}) }}</twig:Text:Muted>
     </div>
     {%- if title or description %}
         <div class="grid gap-1.5">
-            {%- if title %}<{{ tag }} class="text-2xl font-semibold tracking-tight text-foreground">{{ title }}</{{ tag }}>{% endif %}
-            {%- if description %}<p class="text-sm text-muted-foreground">{{ description }}</p>{% endif %}
+            {%- if title %}<twig:Heading :as="tag" size="2xl" weight="semibold" class="text-foreground">{{ title }}</twig:Heading>{% endif %}
+            {%- if description %}<twig:Text:Muted>{{ description }}</twig:Text:Muted>{% endif %}
         </div>
     {%- endif %}
     <div class="grid gap-4 text-left">{% block content %}{% endblock %}</div>

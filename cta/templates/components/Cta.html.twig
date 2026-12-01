@@ -41,8 +41,8 @@
 <section {{ attributes.defaults({class: style.apply({tone: tone, layout: layout})|tailwind_classes}) }}>
     <div class="grid max-w-xl content-start gap-3 {{ centered ? 'justify-items-center' : '' }}">
         {%- if eyebrow_block|trim is not empty %}{{ eyebrow_block }}{% elseif eyebrow %}<twig:Badge class="h-auto px-3 py-1 {{ chip }}">{{ eyebrow }}</twig:Badge>{% endif %}
-        {%- if title %}<{{ tag }} class="text-3xl font-semibold tracking-tight text-balance">{{ title }}</{{ tag }}>{% endif %}
-        {%- if description %}<p class="text-base {{ soft }}">{{ description }}</p>{% endif %}
+        {%- if title %}<twig:Heading :as="tag" size="3xl" weight="semibold">{{ title }}</twig:Heading>{% endif %}
+        {%- if description %}<twig:Text size="base" class="{{ soft }}">{{ description }}</twig:Text>{% endif %}
         {%- if layout != 'inline' and actions|trim is not empty %}
             <div class="mt-3 flex flex-wrap gap-3 {{ centered ? 'justify-center' : '' }}">{{ actions }}</div>
         {%- endif %}

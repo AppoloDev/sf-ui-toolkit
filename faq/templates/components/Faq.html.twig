@@ -27,8 +27,8 @@
 <section {{ attributes.defaults(structuredData ? root|merge({itemscope: true, itemtype: 'https://schema.org/FAQPage'}) : root) }}>
     {%- if title or description or (split and footer|trim is not empty) %}
         <header class="grid content-start gap-3 {{ split ? 'lg:sticky lg:top-8 lg:self-start' : 'text-center' }}">
-            {%- if title %}<{{ tag }} class="text-2xl font-semibold tracking-tight text-foreground">{{ title }}</{{ tag }}>{% endif %}
-            {%- if description %}<p class="text-sm text-muted-foreground">{{ description }}</p>{% endif %}
+            {%- if title %}<twig:Heading :as="tag" size="2xl" weight="semibold" class="text-foreground">{{ title }}</twig:Heading>{% endif %}
+            {%- if description %}<twig:Text:Muted>{{ description }}</twig:Text:Muted>{% endif %}
             {%- if split and footer|trim is not empty %}<div class="mt-2">{{ footer }}</div>{% endif %}
         </header>
     {%- endif %}

@@ -16,8 +16,8 @@
 <section class="{{ ((flush ? 'overflow-hidden ' : 'p-4 ') ~ (fit ? '' : 'flex-1 ') ~ surface ~ ' ' ~ extra_class)|trim }}" {{ attributes }}>
     {%- if title or description %}
         <header class="{{ flush ? 'px-4 pt-4 ' : '' }}mb-3 grid gap-0.5">
-            {%- if title %}<h3 class="text-sm font-medium">{{ title }}</h3>{% endif %}
-            {%- if description %}<p class="text-sm text-muted-foreground">{{ description }}</p>{% endif %}
+            {%- if title %}<twig:Heading as="h3" size="sm" weight="medium">{{ title }}</twig:Heading>{% endif %}
+            {%- if description %}<twig:Text:Muted>{{ description }}</twig:Text:Muted>{% endif %}
         </header>
     {%- endif %}
     {%- block content %}{% endblock -%}

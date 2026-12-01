@@ -18,8 +18,8 @@
     {%- if title or description or actions|trim is not empty %}
         <header class="flex flex-wrap items-start justify-between gap-3">
             <div class="grid gap-1">
-                {%- if title %}<{{ tag }} class="text-base font-semibold text-foreground">{{ title }}</{{ tag }}>{% endif %}
-                {%- if description %}<p class="text-sm text-muted-foreground">{{ description }}</p>{% endif %}
+                {%- if title %}<twig:Heading :as="tag" size="base" class="text-foreground">{{ title }}</twig:Heading>{% endif %}
+                {%- if description %}<twig:Text:Muted>{{ description }}</twig:Text:Muted>{% endif %}
             </div>
             {%- if actions|trim is not empty %}<div class="flex flex-wrap gap-2">{{ actions }}</div>{% endif %}
         </header>
