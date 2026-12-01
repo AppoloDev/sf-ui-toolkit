@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T11:46:42.505Z",
- "commit": "225d0fb",
+ "updated": "2026-12-01T11:48:39.807Z",
+ "commit": "c519e05",
  "recipes": {
   "cascader": {
    "status": "passed",
@@ -302,9 +302,9 @@
   },
   "sticky-bar": {
    "status": "passed",
-   "passed": 18,
+   "passed": 19,
    "failed": 0,
-   "total": 18,
+   "total": 19,
    "tests": [
     {
      "suite": "the sticky state",
@@ -345,6 +345,12 @@
     {
      "suite": "the spacing taken from the card",
      "name": "skips the elements without padding to find the content",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the spacing taken from the card",
+     "name": "finds the content inside a form placed before the bar",
      "status": "passed",
      "error": null
     },
