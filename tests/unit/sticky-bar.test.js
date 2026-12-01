@@ -95,6 +95,13 @@ describe('the spacing taken from the card', () => {
         expect(element.style.getPropertyValue('--sticky-bar-start')).toBe('8px');
     });
 
+    it('finds the content inside a form placed before the bar', async () => {
+        const { element } = await mount(`<div class="card"><form><div style="padding-left: 16px; padding-right: 16px"></div></form><div data-controller="sticky-bar" data-stuck="false" style="bottom: 16px"></div><div data-sticky-bar-sentinel></div></div>`);
+
+        expect(element.style.getPropertyValue('--sticky-bar-start')).toBe('16px');
+        expect(element.style.getPropertyValue('--sticky-bar-end')).toBe('16px');
+    });
+
     it('uses the bottom padding of the card as its edge distance', async () => {
         const { element } = await mount();
 
