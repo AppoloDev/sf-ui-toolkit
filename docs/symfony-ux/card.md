@@ -27,6 +27,33 @@
 </twig:Card>
 ```
 
+### Borderless Muted
+
+The border of the card is a ring: `ring-0` removes it, and `bg-muted/50` gives it a light grey background. The footer keeps no line of its own.
+
+```twig
+<twig:Card class="max-w-sm bg-muted/50 ring-0">
+    <twig:Card:Header>
+        <twig:Card:Title>
+            Team plan
+        </twig:Card:Title>
+        <twig:Card:Description>
+            Up to 10 members, billed monthly.
+        </twig:Card:Description>
+    </twig:Card:Header>
+    <twig:Card:Content>
+        <p class="text-sm">
+            Shared projects, unlimited history and priority support.
+        </p>
+    </twig:Card:Content>
+    <twig:Card:Footer class="border-t-0 bg-transparent">
+        <twig:Button class="w-full">
+            Upgrade
+        </twig:Button>
+    </twig:Card:Footer>
+</twig:Card>
+```
+
 ### Bordered Header
 
 ```twig
