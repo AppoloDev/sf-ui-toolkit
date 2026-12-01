@@ -5,6 +5,10 @@
     title, description    the default header
     empty                 shows the empty state instead of the results
     emptyTitle, emptyDescription, emptyIcon   the default empty state
+    The card sets --listing-page-gutter (1rem, 1.5rem from md): the toolbar, the content and the footer start at
+    that distance from its edge, and so do the first and last cells of a table when contentBleed is on.
+    Change it with cardClass (`[--listing-page-gutter:2rem]`).
+
     toolbarPosition       inside (default) or outside: the toolbar between the header and the card
     toolbarBleed          inside only: the toolbar band spans the whole card (default), false puts it inside the padding
     contentBleed          the results touch the edges of the card (default for tables), false adds padding
@@ -89,17 +93,17 @@
             {{- toolbarHtml|raw -}}
         </div>
     {%- endif %}
-    <twig:Card class="{{ ('gap-0 py-0 ' ~ cardClass)|tailwind_classes }}" data-slot="listing-page-card">
+    <twig:Card class="{{ ('gap-0 py-0 [--listing-page-gutter:1rem] md:[--listing-page-gutter:1.5rem] ' ~ cardClass)|tailwind_classes }}" data-slot="listing-page-card">
         {%- if toolbarHtml|trim is not empty and toolbarPosition != 'outside' %}
-            <div data-slot="listing-page-toolbar" class="{{ ((toolbarBleed ? 'border-b bg-muted/30 px-4 py-3 md:px-6 ' : 'm-4 ') ~ toolbarClass)|tailwind_classes }}">
+            <div data-slot="listing-page-toolbar" class="{{ ((toolbarBleed ? 'border-b bg-muted/30 px-(--listing-page-gutter) py-3 ' : 'mx-(--listing-page-gutter) my-4 ') ~ toolbarClass)|tailwind_classes }}">
                 {{- toolbarHtml|raw -}}
             </div>
         {%- endif %}
-        <div data-slot="listing-page-content" class="{{ ('min-w-0 ' ~ (contentBleed ? '' : 'p-4 md:p-6 ') ~ contentClass)|tailwind_classes }}">
+        <div data-slot="listing-page-content" class="{{ ('min-w-0 ' ~ (contentBleed ? '[&_th:first-child]:ps-(--listing-page-gutter) [&_td:first-child]:ps-(--listing-page-gutter) [&_th:last-child]:pe-(--listing-page-gutter) [&_td:last-child]:pe-(--listing-page-gutter) ' : 'px-(--listing-page-gutter) py-4 md:py-6 ') ~ contentClass)|tailwind_classes }}">
             {{- (empty ? emptyHtml : contentHtml)|raw -}}
         </div>
         {%- if footerHtml|trim is not empty %}
-            <div data-slot="listing-page-footer" class="{{ ('flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 md:px-6 ' ~ footerClass)|tailwind_classes }}">
+            <div data-slot="listing-page-footer" class="{{ ('flex flex-wrap items-center justify-between gap-3 border-t px-(--listing-page-gutter) py-3 ' ~ footerClass)|tailwind_classes }}">
                 {{- footerHtml|raw -}}
             </div>
         {%- endif %}

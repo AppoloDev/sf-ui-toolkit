@@ -91,6 +91,8 @@ The page holds no data and no request: the search form, the table and the summar
 </twig:ListingPage>
 ```
 
+The card defines one horizontal gutter, the `--listing-page-gutter` custom property (`1rem`, then `1.5rem` from the `md` breakpoint). The toolbar, the padded content and the footer use it, and when `contentBleed` is on the first and last cells of a table take it too, so the search, the first column and the summary start at the same distance from the edge. The Table of the shadcn kit is not changed: the card styles its cells from the outside. A toolbar placed outside the card sits on the edge of the card instead.
+
 ## Examples
 
 ### Default
@@ -498,6 +500,47 @@ The `dialogs` block comes after the page: put the confirmation dialogs there. Th
         <p class="text-xs text-muted-foreground">
             Dialogs are rendered here.
         </p>
+    </twig:block>
+</twig:ListingPage>
+```
+
+### Another Gutter
+
+The gutter is a custom property of the card: give it another value with `cardClass`.
+
+<!-- height: 520 -->
+
+```twig
+<twig:ListingPage title="Users" cardClass="[--listing-page-gutter:2rem] md:[--listing-page-gutter:2.5rem]">
+    <twig:block name="toolbar">
+        <twig:SearchForm resetHref="#" />
+    </twig:block>
+    <twig:block name="content">
+        <twig:Table>
+            <twig:Table:Header>
+                <twig:Table:Row>
+                    <twig:Table:Head>
+                        Name
+                    </twig:Table:Head>
+                    <twig:Table:Head>
+                        Email
+                    </twig:Table:Head>
+                </twig:Table:Row>
+            </twig:Table:Header>
+            <twig:Table:Body>
+                <twig:Table:Row>
+                    <twig:Table:Cell class="font-medium">
+                        Alice Martin
+                    </twig:Table:Cell>
+                    <twig:Table:Cell>
+                        alice@example.com
+                    </twig:Table:Cell>
+                </twig:Table:Row>
+            </twig:Table:Body>
+        </twig:Table>
+    </twig:block>
+    <twig:block name="footer">
+        <twig:ResultsSummary :from="1" :to="1" :total="1" />
     </twig:block>
 </twig:ListingPage>
 ```
