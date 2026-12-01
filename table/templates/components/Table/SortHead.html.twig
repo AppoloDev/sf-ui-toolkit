@@ -1,0 +1,40 @@
+{#
+  Table:SortHead: a column header that sorts by a link, for the server to do the work.
+
+  Props
+    href        the address that sorts by this column (it holds the NEXT sort); without it the header is not sortable
+    direction   the current sort of this column: asc, desc or null
+    align       start | end (numbers)
+
+  The slot is the label.
+#}
+{%- props
+    ## string|null The address that sorts by this column, the next sort. Without it the header is plain.
+    href = null,
+    ## 'asc'|'desc'|null The current sort of this column.
+    direction = null,
+    ## 'start'|'end' The alignment of the label.
+    align = 'start'
+-%}
+{%- set label %}{% block content %}{% endblock %}{% endset -%}
+{%- set icon = direction == 'asc' ? 'lucide:arrow-up' : (direction == 'desc' ? 'lucide:arrow-down' : 'lucide:chevrons-up-down') -%}
+{%- set sortValue = direction == 'asc' ? 'ascending' : (direction == 'desc' ? 'descending' : null) -%}
+<th
+    data-slot="table-head"
+    {% if href and sortValue %}aria-sort="{{ sortValue }}"{% endif %}
+    {{ attributes.defaults({class: ('h-10 px-2 align-middle font-medium whitespace-nowrap text-foreground ' ~ (align == 'end' ? 'text-end' : 'text-start'))|tailwind_classes}) }}
+>
+    {%- if href %}
+        <a
+            href="{{ href }}"
+            data-slot="table-sort-link"
+            data-direction="{{ direction ?? 'none' }}"
+            class="{{ ('-mx-2 inline-flex h-8 items-center gap-1.5 rounded-md px-2 outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 ' ~ (align == 'end' ? 'flex-row-reverse' : ''))|tailwind_classes }}"
+        >
+            {{- label|raw -}}
+            <twig:ux:icon :name="icon" class="{{ direction ? 'size-3.5' : 'size-3.5 text-muted-foreground' }}" aria-hidden="true" />
+        </a>
+    {%- else %}
+        {{- label|raw -}}
+    {%- endif %}
+</th>

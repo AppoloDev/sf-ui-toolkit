@@ -1,7 +1,7 @@
 {
     "type": "component",
     "name": "Table",
-    "description": "Rows that expand to show a detail panel under them, for the Table component of the shadcn kit.",
+    "description": "Rows that expand to show a detail panel under them, headers that sort by a link, for the Table component of the shadcn kit.",
     "copy-files": {
         "assets/controllers/": "%CONTROLLERS_DIR%/",
         "templates/components/": "%COMPONENTS_DIR%/"

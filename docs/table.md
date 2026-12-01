@@ -1,11 +1,12 @@
 # Table
 
-> Rows that expand to show a detail panel under them, and the examples of the Table component of the shadcn kit that its own documentation does not have.
+> Rows that expand to show a detail panel under them, headers that sort by a link, and the examples of the Table component of the shadcn kit that its own documentation does not have.
 <!-- category: Data and lists -->
 
 ## Installation
 
 - table
+- `listing-page` and `search-form` of this kit (for the last sort example)
 
 ## Usage
 
@@ -3091,6 +3092,280 @@ A box narrower than the table scrolls sideways.
 </twig:Table>
 ```
 
+### Sortable Headers
+
+`Table:SortHead` is a header cell that is a link: its `href` holds the next sort, `direction` the current one. The server sorts; the component only draws the link, the arrow and `aria-sort`.
+
+<!-- height: 260 -->
+
+```twig
+<twig:Table>
+    <twig:Table:Header>
+        <twig:Table:Row>
+            <twig:Table:SortHead href="?sort=name&dir=desc" direction="asc">
+                Name
+            </twig:Table:SortHead>
+            <twig:Table:SortHead href="?sort=email&dir=asc">
+                Email
+            </twig:Table:SortHead>
+            <twig:Table:SortHead href="?sort=orders&dir=asc" align="end">
+                Orders
+            </twig:Table:SortHead>
+        </twig:Table:Row>
+    </twig:Table:Header>
+    <twig:Table:Body>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Alice Martin
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                alice@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                42
+            </twig:Table:Cell>
+        </twig:Table:Row>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Bob Durand
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                bob@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                17
+            </twig:Table:Cell>
+        </twig:Table:Row>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Chloé Petit
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                chloe@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                8
+            </twig:Table:Cell>
+        </twig:Table:Row>
+    </twig:Table:Body>
+</twig:Table>
+```
+
+### Descending
+
+A descending column shows the down arrow; its link asks for ascending again.
+
+<!-- height: 260 -->
+
+```twig
+<twig:Table>
+    <twig:Table:Header>
+        <twig:Table:Row>
+            <twig:Table:SortHead href="?sort=name&dir=asc">
+                Name
+            </twig:Table:SortHead>
+            <twig:Table:SortHead href="?sort=email&dir=asc">
+                Email
+            </twig:Table:SortHead>
+            <twig:Table:SortHead href="?sort=orders&dir=asc" direction="desc" align="end">
+                Orders
+            </twig:Table:SortHead>
+        </twig:Table:Row>
+    </twig:Table:Header>
+    <twig:Table:Body>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Alice Martin
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                alice@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                42
+            </twig:Table:Cell>
+        </twig:Table:Row>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Bob Durand
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                bob@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                17
+            </twig:Table:Cell>
+        </twig:Table:Row>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Chloé Petit
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                chloe@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                8
+            </twig:Table:Cell>
+        </twig:Table:Row>
+    </twig:Table:Body>
+</twig:Table>
+```
+
+### Not Sorted Yet
+
+Without `direction` every header shows the neutral arrows.
+
+<!-- height: 260 -->
+
+```twig
+<twig:Table>
+    <twig:Table:Header>
+        <twig:Table:Row>
+            <twig:Table:SortHead href="?sort=name&dir=asc">
+                Name
+            </twig:Table:SortHead>
+            <twig:Table:SortHead href="?sort=email&dir=asc">
+                Email
+            </twig:Table:SortHead>
+            <twig:Table:SortHead href="?sort=orders&dir=asc" align="end">
+                Orders
+            </twig:Table:SortHead>
+        </twig:Table:Row>
+    </twig:Table:Header>
+    <twig:Table:Body>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Alice Martin
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                alice@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                42
+            </twig:Table:Cell>
+        </twig:Table:Row>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Bob Durand
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                bob@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                17
+            </twig:Table:Cell>
+        </twig:Table:Row>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Chloé Petit
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                chloe@example.com
+            </twig:Table:Cell>
+            <twig:Table:Cell class="text-end">
+                8
+            </twig:Table:Cell>
+        </twig:Table:Row>
+    </twig:Table:Body>
+</twig:Table>
+```
+
+### Plain Header
+
+Without `href` the cell is a normal header, next to the sortable ones.
+
+<!-- height: 200 -->
+
+```twig
+<twig:Table>
+    <twig:Table:Header>
+        <twig:Table:Row>
+            <twig:Table:SortHead href="?sort=name&dir=desc" direction="asc">
+                Name
+            </twig:Table:SortHead>
+            <twig:Table:SortHead>
+                Notes
+            </twig:Table:SortHead>
+        </twig:Table:Row>
+    </twig:Table:Header>
+    <twig:Table:Body>
+        <twig:Table:Row>
+            <twig:Table:Cell class="font-medium">
+                Alice Martin
+            </twig:Table:Cell>
+            <twig:Table:Cell>
+                Not sortable
+            </twig:Table:Cell>
+        </twig:Table:Row>
+    </twig:Table:Body>
+</twig:Table>
+```
+
+### In A Listing Page
+
+The table of a `ListingPage`, sorted from the address.
+
+<!-- height: 520 -->
+
+```twig
+<twig:ListingPage title="Users">
+    <twig:block name="toolbar">
+        <twig:SearchForm />
+    </twig:block>
+    <twig:block name="content">
+        <twig:Table>
+            <twig:Table:Header>
+                <twig:Table:Row>
+                    <twig:Table:SortHead href="?sort=name&dir=desc" direction="asc">
+                        Name
+                    </twig:Table:SortHead>
+                    <twig:Table:SortHead href="?sort=email&dir=asc">
+                        Email
+                    </twig:Table:SortHead>
+                    <twig:Table:SortHead href="?sort=orders&dir=asc" align="end">
+                        Orders
+                    </twig:Table:SortHead>
+                </twig:Table:Row>
+            </twig:Table:Header>
+            <twig:Table:Body>
+                <twig:Table:Row>
+                    <twig:Table:Cell class="font-medium">
+                        Alice Martin
+                    </twig:Table:Cell>
+                    <twig:Table:Cell>
+                        alice@example.com
+                    </twig:Table:Cell>
+                    <twig:Table:Cell class="text-end">
+                        42
+                    </twig:Table:Cell>
+                </twig:Table:Row>
+                <twig:Table:Row>
+                    <twig:Table:Cell class="font-medium">
+                        Bob Durand
+                    </twig:Table:Cell>
+                    <twig:Table:Cell>
+                        bob@example.com
+                    </twig:Table:Cell>
+                    <twig:Table:Cell class="text-end">
+                        17
+                    </twig:Table:Cell>
+                </twig:Table:Row>
+                <twig:Table:Row>
+                    <twig:Table:Cell class="font-medium">
+                        Chloé Petit
+                    </twig:Table:Cell>
+                    <twig:Table:Cell>
+                        chloe@example.com
+                    </twig:Table:Cell>
+                    <twig:Table:Cell class="text-end">
+                        8
+                    </twig:Table:Cell>
+                </twig:Table:Row>
+            </twig:Table:Body>
+        </twig:Table>
+    </twig:block>
+</twig:ListingPage>
+```
+
 ## Accessibility
 
 - The toggle is a native button: Tab reaches it, Space and Enter use it. It has `aria-expanded`, kept up to date, and `aria-controls` pointing to the detail row.
@@ -3098,6 +3373,7 @@ A box narrower than the table scrolls sideways.
 - With the clickable row, the click is a mouse help only: the chevron stays the way in for the keyboard and for screen readers, so keep it in every row.
 - A closed detail row is `hidden`: it is neither shown nor read.
 - The toggle of the header (`all`) is open when every row is, and has its own labels.
+- A sorted `Table:SortHead` carries `aria-sort` (`ascending` or `descending`). The sort is a link, so it works without JavaScript and keeps its place in the address.
 
 ## API
 
@@ -3114,6 +3390,18 @@ A box narrower than the table scrolls sideways.
 | Block | Description |
 | --- | --- |
 | `default` | Replaces the chevron, which turns when the row is open. |
+
+### `<twig:Table:SortHead>`
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | string or null | `null` | The address that sorts by this column, the next sort. Without it the header is not sortable. |
+| `direction` | string or null | `null` | The current sort of this column: `asc`, `desc` or `null`. |
+| `align` | string | `'start'` | `start`, or `end` for a column of numbers. |
+
+| Block | Description |
+| --- | --- |
+| `default` | The label of the column. |
 
 ### `<twig:Table:RowExpansion>`
 
