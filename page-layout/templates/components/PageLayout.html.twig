@@ -32,8 +32,10 @@
     container = 'full',
     ## bool Keep the header at the top while the page scrolls.
     stickyHeader = true,
-    ## string The minimum height of the layout, any CSS length (100svh by default); set a fixed value to embed it in a box.
+    ## string The minimum height of the layout, any CSS length (100svh by default).
     minHeight = '100svh',
+    ## bool Set it when the layout sits in a box instead of taking the whole screen: the sidebar then follows the height of the layout instead of the height of the window.
+    embedded = false,
     ## string Unique id of the layout, used by the sidebar and the drawer; generated when omitted.
     id = null,
     ## string Accessible name of the sidebar.
@@ -104,8 +106,8 @@
     :defaultOpen="defaultOpen"
     :cookieName="cookieName"
     :keyboardShortcut="keyboardShortcut"
-    class="group/sidebar-wrapper flex w-full has-[[data-variant=inset]]:bg-sidebar"
-    style="min-height: {{ minHeight }}; --sidebar-width: 16rem; --sidebar-width-icon: 3rem; --sidebar-width-mobile: 18rem;"
+    class="group/sidebar-wrapper flex w-full has-[[data-variant=inset]]:bg-sidebar{{ embedded ? ' [&_[data-slot=sidebar-container]]:h-full' : '' }}"
+    style="min-height: {{ minHeight }}; --sidebar-width: 16rem; --sidebar-width-icon: 3rem; --sidebar-width-mobile: 18rem;{{ embedded ? ' transform: translate(0);' : '' }}"
 >
     <twig:Sidebar :variant="variant" :side="side" :collapsible="collapsible" :label="sidebarLabel">
         {{ sidebarHtml|raw }}

@@ -21,7 +21,7 @@
 <!-- height: 360 -->
 
 ```twig
-<twig:PageLayout variant="inset" cookieName="" minHeight="320px">
+<twig:PageLayout variant="inset" cookieName="" embedded minHeight="320px">
     <twig:block name="sidebar">
         <twig:Sidebar:Content>
             <twig:Sidebar:Group>
@@ -67,7 +67,7 @@ For a rail of icons with a navigation panel, use `AppShell` (see "Extending").
 <!-- height: 480 -->
 
 ```twig
-<twig:PageLayout variant="inset" cookieName="" minHeight="440px">
+<twig:PageLayout variant="inset" cookieName="" embedded minHeight="440px">
 <twig:block name="sidebar">
     <twig:Sidebar:Header>
         <twig:Sidebar:Menu>
@@ -176,7 +176,7 @@ For a rail of icons with a navigation panel, use `AppShell` (see "Extending").
 <!-- height: 480 -->
 
 ```twig
-<twig:PageLayout variant="sidebar" cookieName="" minHeight="440px">
+<twig:PageLayout variant="sidebar" cookieName="" embedded minHeight="440px">
 <twig:block name="sidebar">
     <twig:Sidebar:Header>
         <twig:Sidebar:Menu>
@@ -282,7 +282,7 @@ For a rail of icons with a navigation panel, use `AppShell` (see "Extending").
 <!-- height: 480 -->
 
 ```twig
-<twig:PageLayout variant="floating" cookieName="" minHeight="440px">
+<twig:PageLayout variant="floating" cookieName="" embedded minHeight="440px">
 <twig:block name="sidebar">
     <twig:Sidebar:Header>
         <twig:Sidebar:Menu>
@@ -391,7 +391,7 @@ For a rail of icons with a navigation panel, use `AppShell` (see "Extending").
 <!-- height: 480 -->
 
 ```twig
-<twig:PageLayout variant="inset" collapsible="icon" :defaultOpen="false" cookieName="" minHeight="440px">
+<twig:PageLayout variant="inset" collapsible="icon" :defaultOpen="false" cookieName="" embedded minHeight="440px">
 <twig:block name="sidebar">
     <twig:Sidebar:Header>
         <twig:Sidebar:Menu>
@@ -475,7 +475,7 @@ For a rail of icons with a navigation panel, use `AppShell` (see "Extending").
 <!-- height: 480 -->
 
 ```twig
-<twig:PageLayout variant="sidebar" side="right" cookieName="" minHeight="440px">
+<twig:PageLayout variant="sidebar" side="right" cookieName="" embedded minHeight="440px">
 <twig:block name="sidebar">
         <twig:Sidebar:Content>
             <twig:Sidebar:Group>
@@ -545,7 +545,7 @@ For a rail of icons with a navigation panel, use `AppShell` (see "Extending").
 <!-- height: 480 -->
 
 ```twig
-<twig:PageLayout variant="inset" container="narrow" cookieName="" minHeight="440px">
+<twig:PageLayout variant="inset" container="narrow" cookieName="" embedded minHeight="440px">
 <twig:block name="sidebar">
     <twig:Sidebar:Header>
         <twig:Sidebar:Menu>
@@ -831,6 +831,7 @@ A layout with an icon rail and a collapsible panel is the job of the `AppShell` 
 | `container` | `string` | `full` | Width of the content: `full`, `wide` (80rem) or `narrow` (48rem). |
 | `stickyHeader` | `bool` | `true` | Keep the header at the top while the page scrolls. |
 | `minHeight` | `string` | `100svh` | Minimum height of the layout, any CSS length. |
+| `embedded` | `bool` | `false` | Set it when the layout sits in a box instead of taking the whole screen: the sidebar then follows the height of the layout, not of the window. |
 | `id` | `string` | generated | Unique id of the layout, used by the sidebar and the drawer. |
 | `sidebarLabel` | `string` | `Sidebar` | Accessible name of the sidebar. |
 | `toggleLabel` | `string` | `Toggle sidebar` | Accessible name of the sidebar toggle. |
