@@ -1,0 +1,29 @@
+{#
+  Flashes: the flash messages of the session shown as toasts, once the page is loaded.
+
+  Props
+    types      the flash types to read from the session (default success and error)
+    messages   a list of {type, text} that replaces the session, for pages without one
+
+  Every other attribute (position, duration, richColors, class...) goes to the SonnerHtml it wraps.
+  Needs the sonner and sonner-html recipes.
+#}
+{%- props
+    ## array The flash types read from the session.
+    types = ['success', 'error'],
+    ## array|null A list of items with type and text keys, used instead of the session.
+    messages = null
+-%}
+{%- set items = messages ?? [] -%}
+{%- if messages is null and app is defined -%}
+    {%- for type in types -%}
+        {%- for message in app.flashes(type) -%}
+            {%- set items = items|merge([{type: type, text: message}]) -%}
+        {%- endfor -%}
+    {%- endfor -%}
+{%- endif -%}
+<twig:SonnerHtml {{ ...attributes }}>
+    {%- for item in items %}
+        <twig:Sonner:Toast :type="item.type" :title="item.text" />
+    {%- endfor %}
+</twig:SonnerHtml>

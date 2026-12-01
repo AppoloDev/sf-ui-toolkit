@@ -1,0 +1,13 @@
+{
+    "type": "component",
+    "name": "Flashes",
+    "description": "Shows the flash messages of the session as toasts, or any list of messages.",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "composer": [
+            "symfony/ux-twig-component:^3.5"
+        ]
+    }
+}

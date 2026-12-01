@@ -121,6 +121,7 @@ The props of each component are listed in its documentation.
 | `block-ui` | Covers a region with a translucent layer and a spinner while something loads: blocked from a prop, from code, or automatically while a form inside it is submitted. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/block-ui.html) |
 | `circular-progress` | A circular progress ring or a half-circle gauge: determinate or indeterminate, sizes, thickness, colors by threshold, and any content in the middle. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/circular-progress.html) |
 | `count-up` | A number that counts up (or down) to its value when it comes into view: decimals, prefix and suffix, locale formatting, duration, and a quiet version for people who prefer reduced motion. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/count-up.html) |
+| `flashes` | The flash messages of the session shown as toasts when the page loads, or any list of messages. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/flashes.html) |
 | `sonner-html` | A Sonner whose toasts can hold any markup, and that can follow a request from a loading toast to its result. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/sonner-html.html) |
 | `spinner` | The shadcn Spinner with an icon prop to swap the spinning icon. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/spinner.html) |
 
