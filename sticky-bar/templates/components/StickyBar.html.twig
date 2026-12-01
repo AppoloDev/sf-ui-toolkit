@@ -26,9 +26,9 @@
     floating: floating,
     auto: full ~ ' group-has-[' ~ variants ~ ']/sidebar-wrapper:bottom-4 group-has-[' ~ variants ~ ']/sidebar-wrapper:mx-0 group-has-[' ~ variants ~ ']/sidebar-wrapper:md:mx-0 group-has-[' ~ variants ~ ']/sidebar-wrapper:rounded-xl group-has-[' ~ variants ~ ']/sidebar-wrapper:border group-has-[' ~ variants ~ ']/sidebar-wrapper:shadow-lg',
 } -%}
-{%- set cardBar = 'sticky bottom-[calc(var(--card-spacing,1rem)+0.75rem)] z-20 mx-[var(--card-spacing,1rem)] flex flex-wrap items-center gap-3 rounded-none bg-transparent p-0 ring-1 ring-transparent '
+{%- set cardBar = 'sticky bottom-[var(--card-spacing,1rem)] z-20 mx-[var(--card-spacing,1rem)] flex flex-wrap items-center gap-3 rounded-none border-0 border-solid bg-transparent p-0 ring-1 ring-transparent '
     ~ 'transition-[padding,margin,box-shadow,background-color,border-radius] duration-200 '
-    ~ 'data-[stuck=true]:-my-3 data-[stuck=true]:rounded-xl data-[stuck=true]:bg-background/90 data-[stuck=true]:p-3 data-[stuck=true]:shadow-lg data-[stuck=true]:ring-border data-[stuck=true]:backdrop-blur-md' -%}
+    ~ 'data-[stuck=true]:-mt-[calc(0.75rem+1px)] data-[stuck=true]:-mb-3 data-[stuck=true]:border-t data-[stuck=true]:border-t-border data-[stuck=true]:rounded-xl data-[stuck=true]:bg-background/90 data-[stuck=true]:p-3 data-[stuck=true]:shadow-lg data-[stuck=true]:ring-border data-[stuck=true]:backdrop-blur-md' -%}
 {%- set startHtml %}{% block start %}{% endblock %}{% endset -%}
 {%- set contentHtml %}{% block content %}{% endblock %}{% endset -%}
 {%- if 'card' == variant -%}
