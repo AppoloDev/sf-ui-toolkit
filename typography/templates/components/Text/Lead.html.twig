@@ -1,0 +1,14 @@
+{#
+ # The introduction of a page: a larger, muted paragraph.
+ #}
+{%- props
+    ## string The HTML element.
+    as = 'p',
+    ## 'xs'|'sm'|'base'|'lg'|'xl'|'2xl'|null Replaces the size of the variant.
+    size = null,
+    ## 'normal'|'medium'|'semibold'|'bold'|null Replaces the weight of the variant.
+    weight = null
+-%}
+<twig:Text variant="lead" :as="as" :size="size" :weight="weight" {{ ...attributes }}>
+    {%- block content %}{% endblock -%}
+</twig:Text>

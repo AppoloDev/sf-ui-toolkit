@@ -1,0 +1,50 @@
+{#
+ # A heading whose look does not depend on its HTML element: `as` is the element, `size` and `weight` the look.
+ # Without `size` and `weight` the look follows the element (h1 is the largest and the boldest).
+ #
+ # Slot `default`: the text of the heading.
+ #}
+{%- props
+    ## string The HTML element: h1 to h6, or div, p, span... for a title that is not a heading of the page.
+    as = 'h2',
+    ## 'xs'|'sm'|'base'|'lg'|'xl'|'2xl'|'3xl'|'4xl'|'5xl'|null Visual size; by default it follows the element. 4xl grows to 5xl from lg.
+    size = null,
+    ## 'normal'|'medium'|'semibold'|'bold'|'extrabold'|null Font weight; by default it follows the element.
+    weight = null
+-%}
+{%- set levels = {
+    h1: ['4xl', 'extrabold'],
+    h2: ['3xl', 'semibold'],
+    h3: ['2xl', 'semibold'],
+    h4: ['xl', 'semibold'],
+    h5: ['lg', 'semibold'],
+    h6: ['base', 'semibold'],
+} -%}
+{%- set sizes = {
+    'xs': 'text-xs',
+    'sm': 'text-sm',
+    'base': 'text-base',
+    'lg': 'text-lg',
+    'xl': 'text-xl',
+    '2xl': 'text-2xl',
+    '3xl': 'text-3xl',
+    '4xl': 'text-4xl lg:text-5xl',
+    '5xl': 'text-5xl',
+} -%}
+{%- set weights = {
+    'normal': 'font-normal',
+    'medium': 'font-medium',
+    'semibold': 'font-semibold',
+    'bold': 'font-bold',
+    'extrabold': 'font-extrabold',
+} -%}
+{%- set sizeKey = size ?? (levels[as][0] ?? 'base') -%}
+{%- set weightKey = weight ?? (levels[as][1] ?? 'semibold') -%}
+<{{ as }}
+    data-slot="heading"
+    {{ attributes.defaults({
+        class: ('scroll-m-20 tracking-tight text-balance ' ~ (sizes[sizeKey] ?? sizes.base) ~ ' ' ~ (weights[weightKey] ?? weights.semibold))|tailwind_classes,
+    }) }}
+>
+    {%- block content %}{% endblock -%}
+</{{ as }}>

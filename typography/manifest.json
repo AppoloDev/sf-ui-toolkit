@@ -1,0 +1,16 @@
+{
+    "type": "component",
+    "name": "Typography",
+    "description": "Headings and text with a size, a weight and a variant that do not depend on the HTML element: Heading, Heading:H1 to H6, Text, Text:Lead, Large, Small, Muted, Code and Quote.",
+    "copy-files": {
+        "templates/components/": "%COMPONENTS_DIR%/"
+    },
+    "dependencies": {
+        "composer": [
+            "twig/extra-bundle",
+            "twig/html-extra:^3.24.0",
+            "symfony/ux-twig-component:^3.5",
+            "tales-from-a-dev/twig-tailwind-extra:^1.3.0"
+        ]
+    }
+}

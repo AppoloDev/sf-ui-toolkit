@@ -1,0 +1,14 @@
+{#
+ # A quotation, with a line on its start side.
+ #}
+{%- props
+    ## string The HTML element.
+    as = 'blockquote',
+    ## 'xs'|'sm'|'base'|'lg'|'xl'|'2xl'|null Replaces the size of the variant.
+    size = null,
+    ## 'normal'|'medium'|'semibold'|'bold'|null Replaces the weight of the variant.
+    weight = null
+-%}
+<twig:Text variant="quote" :as="as" :size="size" :weight="weight" {{ ...attributes }}>
+    {%- block content %}{% endblock -%}
+</twig:Text>

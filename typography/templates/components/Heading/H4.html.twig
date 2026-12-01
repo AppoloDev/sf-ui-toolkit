@@ -1,0 +1,14 @@
+{#
+ # The level 4 heading: an h4 with the look of a level 4 title. `as` changes the element and keeps the look.
+ #}
+{%- props
+    ## string The HTML element.
+    as = 'h4',
+    ## 'xs'|'sm'|'base'|'lg'|'xl'|'2xl'|'3xl'|'4xl'|'5xl' Visual size.
+    size = 'xl',
+    ## 'normal'|'medium'|'semibold'|'bold'|'extrabold' Font weight.
+    weight = 'semibold'
+-%}
+<twig:Heading :as="as" :size="size" :weight="weight" {{ ...attributes }}>
+    {%- block content %}{% endblock -%}
+</twig:Heading>

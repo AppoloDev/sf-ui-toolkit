@@ -1,0 +1,14 @@
+{#
+ # The level 3 heading: an h3 with the look of a level 3 title. `as` changes the element and keeps the look.
+ #}
+{%- props
+    ## string The HTML element.
+    as = 'h3',
+    ## 'xs'|'sm'|'base'|'lg'|'xl'|'2xl'|'3xl'|'4xl'|'5xl' Visual size.
+    size = '2xl',
+    ## 'normal'|'medium'|'semibold'|'bold'|'extrabold' Font weight.
+    weight = 'semibold'
+-%}
+<twig:Heading :as="as" :size="size" :weight="weight" {{ ...attributes }}>
+    {%- block content %}{% endblock -%}
+</twig:Heading>

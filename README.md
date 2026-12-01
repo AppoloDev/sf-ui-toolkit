@@ -169,6 +169,7 @@ The props of each component are listed in its documentation.
 | `floating-panel` | A small window that floats above the page: draggable by its header, movable with the keyboard, with minimize and close buttons, a position that stays on screen, and opened from any button. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/floating-panel.html) |
 | `frame` | Bounded container that groups page regions into bordered panels: settings pages, dashboard sections, status lists. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/frame.html) |
 | `sticky-bar` | A bar of actions stuck to the bottom of the page: full width, a floating rounded bar inside an inset or floating PageLayout, or docked into a Card. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/sticky-bar.html) |
+| `typography` | Headings and text whose size, weight and variant do not depend on the HTML element: Heading, Heading:H1 to H6, Text, and its Lead, Large, Small, Muted, Code and Quote variants. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/typography.html) |
 
 ### Chat and AI
 

@@ -1,0 +1,14 @@
+{#
+ # A larger, semibold line of text.
+ #}
+{%- props
+    ## string The HTML element.
+    as = 'div',
+    ## 'xs'|'sm'|'base'|'lg'|'xl'|'2xl'|null Replaces the size of the variant.
+    size = null,
+    ## 'normal'|'medium'|'semibold'|'bold'|null Replaces the weight of the variant.
+    weight = null
+-%}
+<twig:Text variant="large" :as="as" :size="size" :weight="weight" {{ ...attributes }}>
+    {%- block content %}{% endblock -%}
+</twig:Text>
