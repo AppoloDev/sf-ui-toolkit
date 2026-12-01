@@ -622,6 +622,96 @@ For a rail of icons with a navigation panel, use `AppShell` (see "Extending").
 </twig:PageLayout>
 ```
 
+### Content Wrapper
+
+In the inset variant the content sits in a rounded card by default (`min-h-full space-y-6 rounded-xl bg-card p-4 md:p-6`); `contentClass` replaces those classes.
+
+<!-- height: 360 -->
+
+```twig
+<twig:PageLayout variant="inset" contentClass="space-y-4 rounded-none bg-transparent p-0" cookieName="" embedded minHeight="320px">
+    <twig:block name="sidebar">
+        <twig:Sidebar:Content>
+            <twig:Sidebar:Group>
+                <twig:Sidebar:GroupContent>
+                    <twig:Sidebar:Menu>
+                        <twig:Sidebar:MenuItem>
+                            <twig:Sidebar:MenuButton as="a" href="#" active>
+                                Dashboard
+                            </twig:Sidebar:MenuButton>
+                        </twig:Sidebar:MenuItem>
+                    </twig:Sidebar:Menu>
+                </twig:Sidebar:GroupContent>
+            </twig:Sidebar:Group>
+        </twig:Sidebar:Content>
+    </twig:block>
+    <twig:block name="header">
+        Dashboard
+    </twig:block>
+    <twig:block name="content">
+        <twig:Card>
+            <twig:Card:Header>
+                <twig:Card:Title>
+                    Overview
+                </twig:Card:Title>
+            </twig:Card:Header>
+        </twig:Card>
+        <twig:Card>
+            <twig:Card:Header>
+                <twig:Card:Title>
+                    Activity
+                </twig:Card:Title>
+            </twig:Card:Header>
+        </twig:Card>
+    </twig:block>
+</twig:PageLayout>
+```
+
+### Content Wrapper In A Plain Sidebar
+
+The other variants have no wrapper styles; give `contentClass` to add some.
+
+<!-- height: 360 -->
+
+```twig
+<twig:PageLayout variant="sidebar" contentClass="space-y-6 rounded-xl border bg-card p-6" cookieName="" embedded minHeight="320px">
+    <twig:block name="sidebar">
+        <twig:Sidebar:Content>
+            <twig:Sidebar:Group>
+                <twig:Sidebar:GroupContent>
+                    <twig:Sidebar:Menu>
+                        <twig:Sidebar:MenuItem>
+                            <twig:Sidebar:MenuButton as="a" href="#" active>
+                                Dashboard
+                            </twig:Sidebar:MenuButton>
+                        </twig:Sidebar:MenuItem>
+                    </twig:Sidebar:Menu>
+                </twig:Sidebar:GroupContent>
+            </twig:Sidebar:Group>
+        </twig:Sidebar:Content>
+    </twig:block>
+    <twig:block name="header">
+        Dashboard
+    </twig:block>
+    <twig:block name="content">
+        <twig:Card>
+            <twig:Card:Header>
+                <twig:Card:Title>
+                    Overview
+                </twig:Card:Title>
+            </twig:Card:Header>
+        </twig:Card>
+        <twig:Card>
+            <twig:Card:Header>
+                <twig:Card:Title>
+                    Activity
+                </twig:Card:Title>
+            </twig:Card:Header>
+        </twig:Card>
+    </twig:block>
+</twig:PageLayout>
+```
+
 ### Top Navigation
 
 `variant="top-nav"`: no sidebar. The `brand`, `nav` and `actions` slots fill the header; below `md` the `nav` is replaced by a menu button that opens the `mobile` slot in a drawer (narrow the preview to see it).
@@ -832,6 +922,7 @@ A layout with an icon rail and a collapsible panel is the job of the `AppShell` 
 | `stickyHeader` | `bool` | `true` | Keep the header at the top while the page scrolls. |
 | `minHeight` | `string` | `100svh` | Minimum height of the layout, any CSS length. |
 | `embedded` | `bool` | `false` | Set it when the layout sits in a box instead of taking the whole screen: the sidebar then follows the height of the layout, not of the window. |
+| `contentClass` | `string` | `null` | Classes of the wrapper around the content, replacing the default ones (a rounded card with padding in the inset variant, none in the others); an empty string removes the wrapper styles. |
 | `id` | `string` | generated | Unique id of the layout, used by the sidebar and the drawer. |
 | `sidebarLabel` | `string` | `Sidebar` | Accessible name of the sidebar. |
 | `toggleLabel` | `string` | `Toggle sidebar` | Accessible name of the sidebar toggle. |
