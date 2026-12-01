@@ -12,3 +12,4 @@ services:
     # one by one as an application that installed them would get them (a glob would break the namespace mapping).
     App\Twig\HighlightExtension: ~
     App\Twig\QrCodeExtension: ~
+    App\Twig\FormStubExtension: ~

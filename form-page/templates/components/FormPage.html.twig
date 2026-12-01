@@ -1,0 +1,79 @@
+{#
+  FormPage: a form inside a card, with its action bar.
+
+  Props
+    form          a Symfony form view; without it a plain <form> is written (action, method)
+    formId        the id of the form, the buttons are tied to it
+    submitLabel, resetLabel, stickyLabel   texts
+    maxWidth      sm | md | lg | xl | 2xl | 3xl | 4xl | 5xl | 6xl | 7xl: a centered column
+    sticky        the action bar is a StickyBar docked into the card instead of a bar under the form
+
+  Blocks
+    content   the fields
+    end       an action on the other side of the bar (a delete); hidden when empty
+
+  Needs the card and button recipes, and the form-actions and sticky-bar recipes of this kit.
+#}
+{%- props
+    ## object|null A Symfony form view, rendered with form_start and form_end.
+    form = null,
+    ## string The id of the form, used by the buttons.
+    formId = 'form-page-form',
+    ## string The action of the plain form, when there is no form view.
+    action = '',
+    ## string The method of the plain form, when there is no form view.
+    method = 'post',
+    ## string The text of the submit button.
+    submitLabel = 'Save',
+    ## string The text of the reset button.
+    resetLabel = 'Reset',
+    ## string The accessible name of the sticky bar.
+    stickyLabel = 'Form actions',
+    ## 'sm'|'md'|'lg'|'xl'|'2xl'|'3xl'|'4xl'|'5xl'|'6xl'|'7xl'|null A centered column of this width.
+    maxWidth = null,
+    ## bool Dock the action bar into the card as a sticky bar.
+    sticky = false
+-%}
+{%- set fieldsHtml %}{% block content %}{% endblock %}{% endset -%}
+{%- set endHtml %}{% block end %}{% endblock %}{% endset -%}
+{%- set widths = {
+    sm: 'mx-auto max-w-sm', md: 'mx-auto max-w-md', lg: 'mx-auto max-w-lg', xl: 'mx-auto max-w-xl',
+    '2xl': 'mx-auto max-w-2xl', '3xl': 'mx-auto max-w-3xl', '4xl': 'mx-auto max-w-4xl', '5xl': 'mx-auto max-w-5xl',
+    '6xl': 'mx-auto max-w-6xl', '7xl': 'mx-auto max-w-7xl',
+} -%}
+<twig:Card data-slot="form-page" class="{{ (widths[maxWidth] ?? '')|tailwind_classes }}">
+    {%- if form is not null %}
+        {{- form_start(form, {attr: {id: formId}}) -}}
+    {%- else %}
+        <form id="{{ formId }}" method="{{ method }}"{% if action %} action="{{ action }}"{% endif %}>
+    {%- endif %}
+    <twig:Card:Content>
+        {{- fieldsHtml|raw -}}
+    </twig:Card:Content>
+    {%- if form is not null %}
+        {{- form_end(form) -}}
+    {%- else %}
+        </form>
+    {%- endif %}
+    {%- if sticky %}
+        <twig:StickyBar variant="card" :label="stickyLabel">
+            <twig:block name="start">
+                {{- endHtml|raw -}}
+            </twig:block>
+            <twig:Button type="reset" variant="secondary" :form="formId">
+                {{- resetLabel -}}
+            </twig:Button>
+            <twig:Button type="submit" :form="formId">
+                {{- submitLabel -}}
+            </twig:Button>
+        </twig:StickyBar>
+    {%- else %}
+        <twig:Card:Content>
+            <twig:FormActions :formId="formId" :submitLabel="submitLabel" :resetLabel="resetLabel">
+                <twig:block name="end">
+                    {{- endHtml|raw -}}
+                </twig:block>
+            </twig:FormActions>
+        </twig:Card:Content>
+    {%- endif %}
+</twig:Card>
