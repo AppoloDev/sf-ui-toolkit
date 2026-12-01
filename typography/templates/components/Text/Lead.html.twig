@@ -9,6 +9,7 @@
     ## 'normal'|'medium'|'semibold'|'bold'|null Replaces the weight of the variant.
     weight = null
 -%}
+{%- set content %}{% block content %}{% endblock %}{% endset -%}
 <twig:Text variant="lead" :as="as" :size="size" :weight="weight" {{ ...attributes }}>
-    {%- block content %}{% endblock -%}
+    {{- content|raw -}}
 </twig:Text>

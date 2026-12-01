@@ -9,6 +9,7 @@
     ## 'normal'|'medium'|'semibold'|'bold'|'extrabold' Font weight.
     weight = 'semibold'
 -%}
+{%- set content %}{% block content %}{% endblock %}{% endset -%}
 <twig:Heading :as="as" :size="size" :weight="weight" {{ ...attributes }}>
-    {%- block content %}{% endblock -%}
+    {{- content|raw -}}
 </twig:Heading>
