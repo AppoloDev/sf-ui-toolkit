@@ -106,7 +106,7 @@
     :defaultOpen="defaultOpen"
     :cookieName="cookieName"
     :keyboardShortcut="keyboardShortcut"
-    class="group/sidebar-wrapper flex w-full has-[[data-variant=inset]]:bg-sidebar{{ embedded ? ' [&_[data-slot=sidebar-container]]:h-full' : '' }}"
+    class="group/sidebar-wrapper flex w-full has-[[data-variant=inset]]:bg-sidebar{{ 'right' == side ? ' flex-row-reverse' : '' }}{{ embedded ? ' [&_[data-slot=sidebar-container]]:h-full' : '' }}"
     style="min-height: {{ minHeight }}; --sidebar-width: 16rem; --sidebar-width-icon: 3rem; --sidebar-width-mobile: 18rem;{{ embedded ? ' transform: translate(0);' : '' }}"
 >
     <twig:Sidebar :variant="variant" :side="side" :collapsible="collapsible" :label="sidebarLabel">
