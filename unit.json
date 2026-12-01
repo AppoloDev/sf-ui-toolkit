@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T11:04:54.484Z",
- "commit": "2bab806",
+ "updated": "2026-12-01T11:46:42.505Z",
+ "commit": "225d0fb",
  "recipes": {
   "cascader": {
    "status": "passed",
@@ -302,9 +302,9 @@
   },
   "sticky-bar": {
    "status": "passed",
-   "passed": 17,
+   "passed": 18,
    "failed": 0,
-   "total": 17,
+   "total": 18,
    "tests": [
     {
      "suite": "the sticky state",
@@ -339,6 +339,12 @@
     {
      "suite": "the spacing taken from the card",
      "name": "uses the padding of the content before the bar as its side margins",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the spacing taken from the card",
+     "name": "skips the elements without padding to find the content",
      "status": "passed",
      "error": null
     },
