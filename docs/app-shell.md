@@ -463,6 +463,82 @@ The `footer` block of `AppShell:Content` sits under the page, outside its paddin
 </twig:AppShell>
 ```
 
+### Inset
+
+`variant="inset"` makes the page a rounded panel on a tinted background, and the rail and the panel lose their frame: the layout feels lighter. The panel still collapses with the button or Ctrl or Cmd+B; on small screens the layout is the same as the default one.
+
+<!-- height: 520 -->
+```twig
+<twig:AppShell variant="inset" height="480px" :storageKey="false">
+    <twig:AppShell:Sidebar>
+        <twig:AppShell:Rail>
+            <twig:block name="brand">
+                <twig:ux:icon name="lucide:hexagon" class="size-6 text-primary" />
+            </twig:block>
+            <twig:AppShell:RailItem label="Overview" group="overview" active>
+                <twig:ux:icon name="lucide:layout-dashboard" class="size-5" />
+            </twig:AppShell:RailItem>
+            <twig:AppShell:RailItem label="Projects" group="projects">
+                <twig:ux:icon name="lucide:folder" class="size-5" />
+            </twig:AppShell:RailItem>
+            <twig:AppShell:RailItem label="Team" group="team">
+                <twig:ux:icon name="lucide:users" class="size-5" />
+            </twig:AppShell:RailItem>
+        </twig:AppShell:Rail>
+        <twig:AppShell:Panel>
+            <twig:AppShell:PanelGroup group="overview" title="Overview" active class="grid gap-0.5">
+                <a href="#" class="flex items-center rounded-md px-2 py-2 hover:bg-accent hover:text-accent-foreground bg-accent font-medium">
+                    Dashboard
+                </a>
+                <a href="#" class="flex items-center rounded-md px-2 py-2 hover:bg-accent hover:text-accent-foreground">
+                    Activity
+                </a>
+            </twig:AppShell:PanelGroup>
+            <twig:AppShell:PanelGroup group="projects" title="Projects" class="grid gap-0.5">
+                <a href="#" class="flex items-center rounded-md px-2 py-2 hover:bg-accent hover:text-accent-foreground">
+                    Website
+                </a>
+                <a href="#" class="flex items-center rounded-md px-2 py-2 hover:bg-accent hover:text-accent-foreground">
+                    Mobile app
+                </a>
+            </twig:AppShell:PanelGroup>
+            <twig:AppShell:PanelGroup group="team" title="Team" class="grid gap-0.5">
+                <a href="#" class="flex items-center rounded-md px-2 py-2 hover:bg-accent hover:text-accent-foreground">
+                    Members
+                </a>
+                <a href="#" class="flex items-center rounded-md px-2 py-2 hover:bg-accent hover:text-accent-foreground">
+                    Roles
+                </a>
+            </twig:AppShell:PanelGroup>
+        </twig:AppShell:Panel>
+    </twig:AppShell:Sidebar>
+    <twig:AppShell:Main>
+        <twig:AppShell:Header>
+            <twig:AppShell:MenuButton />
+            <twig:AppShell:Toggle />
+            <span class="mx-2 hidden h-4 w-px bg-border md:block">
+            </span>
+            <span class="text-sm text-muted-foreground">
+                Dashboard
+            </span>
+        </twig:AppShell:Header>
+        <twig:AppShell:Content>
+            <h1 class="text-lg font-semibold">
+                Dashboard
+            </h1>
+            <p class="text-sm text-muted-foreground">
+                Page content goes here.
+            </p>
+            <twig:block name="footer">
+                <p class="border-t border-border px-4 py-3 text-xs text-muted-foreground md:px-8">
+                    &copy; Acme Inc.
+                </p>
+            </twig:block>
+        </twig:AppShell:Content>
+    </twig:AppShell:Main>
+</twig:AppShell>
+```
+
 ## Extending
 
 Every part accepts your own classes and attributes. Rail items can hold anything (an avatar, a badge), the panel accepts any navigation (a shadcn `Accordion`, a tree), and the controller emits `app-shell:toggle` and `app-shell:select` on the root.
@@ -490,6 +566,7 @@ document.querySelector('[data-controller~="app-shell"]').addEventListener('app-s
 | `collapsed` | `bool` | `false` | Starts with the panel collapsed; a remembered choice wins. |
 | `storageKey` | `string, false` | `app-shell:collapsed` | `localStorage` key remembering the choice; `false` to not remember it. |
 | `shortcut` | `string, false` | `b` | Letter used with Ctrl or Cmd to toggle the panel; `false` for none. |
+| `variant` | `string` | `default` | `default` (the page is flush with the sidebar) or `inset` (the page is a rounded panel on a tinted background). |
 | `height` | `string` | `100vh` | Height of the layout and of the sticky sidebar, any CSS length. |
 
 | Block | Description |
