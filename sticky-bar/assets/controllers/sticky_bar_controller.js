@@ -41,7 +41,6 @@ export default class extends Controller {
     observe() {
         this.observer?.disconnect();
         this.measure();
-        set('--sticky-bar-gap', Number.isNaN(gap) ? null : gap);
         const sentinel = this.element.nextElementSibling;
         if (!sentinel?.hasAttribute('data-sticky-bar-sentinel')) {
             return;
