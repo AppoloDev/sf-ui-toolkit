@@ -128,6 +128,7 @@ The props of each component are listed in its documentation.
 | Component | Description | Docs |
 |---|---|---|
 | `contribution-graph` | A calendar heatmap like the contribution graph of a code host: one square per day over a year, intensity levels, month labels, a legend, and a tooltip text for every day. Twig and CSS only. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/contribution-graph.html) |
+| `detail-list` | A list of label and value pairs for a record: inline or stacked, with optional dividers, sizes and a fallback for empty values. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/detail-list.html) |
 | `file-type` | File icon with a colored extension label for documents, spreadsheets, images, archives and code, in four variants and six sizes. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/file-type.html) |
 | `filters` | Schema-driven filter bar: chips with operator and value editors, add and clear, state carried in the URL query. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/filters.html) |
 | `kanban` | Board of columns with draggable cards, moved by pointer or keyboard, with the board carried by the form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/kanban.html) |

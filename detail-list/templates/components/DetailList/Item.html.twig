@@ -1,0 +1,26 @@
+{#
+ # One row of a DetailList: a label and its value.
+ #
+ # Slot `default`: the value (text, a badge, a link). When it is empty, `emptyText` is shown in muted text.
+ # Slot `label`: replaces the `label` prop, for a label with an icon.
+ #}
+{%- props
+    ## string The label, shown in muted text.
+    label = '',
+    ## string The text shown when the value is empty.
+    emptyText = '—'
+-%}
+{%- set value %}{% block content %}{% endblock %}{% endset -%}
+{%- set custom %}{% block label %}{% endblock %}{% endset -%}
+{%- set blank = value|trim is empty -%}
+<div
+    data-slot="detail-list-item"
+    {{ attributes.defaults({class: 'flex min-w-0 items-center justify-between gap-4 text-sm group-data-[size=sm]/detail:text-xs group-data-[size=lg]/detail:text-base group-data-[layout=stacked]/detail:flex-col group-data-[layout=stacked]/detail:items-start group-data-[layout=stacked]/detail:justify-start group-data-[layout=stacked]/detail:gap-1 group-data-[divided=true]/detail:py-3 group-data-[divided=true]/detail:first:pt-0 group-data-[divided=true]/detail:last:pb-0'|tailwind_classes}) }}
+>
+    <dt class="shrink-0 text-muted-foreground">
+        {%- if custom|trim is not empty %}{{ custom|raw }}{% else %}{{ label }}{% endif -%}
+    </dt>
+    <dd class="{{ blank ? 'text-muted-foreground' : 'font-medium' }} m-0 min-w-0 truncate text-right group-data-[layout=stacked]/detail:w-full group-data-[layout=stacked]/detail:text-left group-data-[layout=stacked]/detail:whitespace-normal group-data-[layout=stacked]/detail:break-words">
+        {%- if blank %}{{ emptyText }}{% else %}{{ value|raw }}{% endif -%}
+    </dd>
+</div>

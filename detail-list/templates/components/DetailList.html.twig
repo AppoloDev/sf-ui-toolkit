@@ -1,0 +1,25 @@
+{#
+ # A description list: label and value pairs of a record (a customer, an order, a device).
+ #
+ # Slot `default`: the `DetailList:Item` rows.
+ #}
+{%- props
+    ## 'inline'|'stacked' Inline puts the label and the value on one line; stacked puts the label above the value.
+    layout = 'inline',
+    ## bool Draw a line between the rows.
+    divided = false,
+    ## 'sm'|'default'|'lg' The text size and the spacing of the rows.
+    size = 'default'
+-%}
+{%- set gaps = {sm: 'gap-2', default: 'gap-3', lg: 'gap-4'} -%}
+{%- set dividers = divided ? 'divide-y divide-border' : '' -%}
+<dl
+    data-slot="detail-list"
+    data-layout="{{ layout }}"
+    data-size="{{ size }}"
+    data-divided="{{ divided ? 'true' : 'false' }}"
+    {{ attributes.defaults({class: ('group/detail flex flex-col ' ~ (divided ? '' : (gaps[size] ?? gaps.default)) ~ ' ' ~ dividers)|tailwind_classes}) }}
+>
+    {##- The DetailList:Item rows. -#}
+    {%- block content %}{% endblock -%}
+</dl>
