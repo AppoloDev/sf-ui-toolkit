@@ -371,6 +371,115 @@ Full width: the sidebar is a plain column, so the bar spans the content.
 </div>
 ```
 
+### Card With Another Padding
+The bar reads its spacing from the card, so a different padding needs no option: here the card has `p-10`.
+
+<!-- height: 480 -->
+
+```twig
+<div class="p-4">
+    <twig:Card class="p-10">
+        <twig:Card:Header>
+            <twig:Card:Title>
+                Profile
+            </twig:Card:Title>
+            <twig:Card:Description>
+                Scroll down: the bar floats until the end of the card.
+            </twig:Card:Description>
+        </twig:Card:Header>
+        <twig:Card:Content>
+            <form id="padded-form" class="flex flex-col gap-4">
+                <twig:Field>
+                    <twig:Field:Label for="padded-first-name">
+                        First name
+                    </twig:Field:Label>
+                    <twig:Input id="padded-first-name" name="first-name" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="padded-last-name">
+                        Last name
+                    </twig:Field:Label>
+                    <twig:Input id="padded-last-name" name="last-name" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="padded-email">
+                        Email
+                    </twig:Field:Label>
+                    <twig:Input id="padded-email" name="email" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="padded-company">
+                        Company
+                    </twig:Field:Label>
+                    <twig:Input id="padded-company" name="company" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="padded-job-title">
+                        Job title
+                    </twig:Field:Label>
+                    <twig:Input id="padded-job-title" name="job-title" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="padded-phone">
+                        Phone
+                    </twig:Field:Label>
+                    <twig:Input id="padded-phone" name="phone" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="padded-website">
+                        Website
+                    </twig:Field:Label>
+                    <twig:Input id="padded-website" name="website" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="padded-city">
+                        City
+                    </twig:Field:Label>
+                    <twig:Input id="padded-city" name="city" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="padded-country">
+                        Country
+                    </twig:Field:Label>
+                    <twig:Input id="padded-country" name="country" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="padded-time-zone">
+                        Time zone
+                    </twig:Field:Label>
+                    <twig:Input id="padded-time-zone" name="time-zone" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="padded-language">
+                        Language
+                    </twig:Field:Label>
+                    <twig:Input id="padded-language" name="language" />
+                </twig:Field>
+                <twig:Field>
+                    <twig:Field:Label for="padded-referral">
+                        Referral
+                    </twig:Field:Label>
+                    <twig:Input id="padded-referral" name="referral" />
+                </twig:Field>
+            </form>
+        </twig:Card:Content>
+        <twig:StickyBar variant="card">
+            <twig:block name="start">
+                <twig:Badge variant="warning">
+                    Unsaved changes
+                </twig:Badge>
+            </twig:block>
+            <twig:Button variant="outline" type="reset" form="padded-form">
+                Cancel
+            </twig:Button>
+            <twig:Button type="submit" form="padded-form">
+                Save
+            </twig:Button>
+        </twig:StickyBar>
+    </twig:Card>
+</div>
+```
+
 ### Card Without A Border
 
 The docked bar has no style of its own, so it works in a card with no ring and no background: it looks like plain content of the page.
@@ -490,7 +599,7 @@ The docked bar has no style of its own, so it works in a card with no ring and n
 
 ## Extending
 
-The `card` variant sets `data-stuck="true"` while the bar floats and `data-stuck="false"` once it is docked, and dispatches `sticky-bar:change` with `detail.stuck` on every change. The bar is its own surface: its side margins are the `--card-spacing` of the Card, so the floating bar is exactly as wide as the card content. Its look is keyed on that attribute (`data-[stuck=true]:...`), so a class passed to the bar can restyle either state. Floating, it has `p-3`, a ring, a shadow, a background and a blur; docked, it has no surface, its buttons align with the fields above, and a line across the card separates it from the form, like the border of a card footer, with `--card-spacing` above and below it. The padding and the margins change together, so the buttons stay at the same place and the bar takes the same space in the card in both states. The ring is a `box-shadow` and the line is a pseudo-element, so neither takes any space. Every distance follows the `--card-spacing` of the Card (`size="sm"`, or your own value), except the `p-3` of the floating surface. The state is detected with an IntersectionObserver on a 1px element placed after the bar, in every browser.
+The `card` variant sets `data-stuck="true"` while the bar floats and `data-stuck="false"` once it is docked, and dispatches `sticky-bar:change` with `detail.stuck` on every change. The bar is its own surface: its side margins are the `--card-spacing` of the Card, so the floating bar is exactly as wide as the card content. Its look is keyed on that attribute (`data-[stuck=true]:...`), so a class passed to the bar can restyle either state. The side margins are the left and right padding of the element before the bar (the card content) and the distance from the bottom is the bottom padding of the card, both read by the controller when it connects and when the window is resized (`--sticky-bar-start`, `--sticky-bar-end` and `--sticky-bar-edge`, with `--card-spacing` as the fallback), so a card with its own padding needs no option. Floating, it has `p-3`, a ring, a shadow, a background and a blur; docked, it has no surface, its buttons align with the fields above, and a line across the card separates it from the form, like the border of a card footer, with `--card-spacing` above and below it. The padding and the margins change together, so the buttons stay at the same place and the bar takes the same space in the card in both states. The ring is a `box-shadow` and the line is a pseudo-element, so neither takes any space. Only the `p-3` of the floating surface is fixed. The state is detected with an IntersectionObserver on a 1px element placed after the bar, in every browser.
 
 ## API
 

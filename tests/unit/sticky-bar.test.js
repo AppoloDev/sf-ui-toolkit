@@ -2,7 +2,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import StickyBar from '../../sticky-bar/assets/controllers/sticky_bar_controller.js';
 import { start } from './helpers.js';
 
-const markup = (bottom = '28px') => `<div class="card">
+const markup = (bottom = '28px') => `<div class="card" style="padding-bottom: 20px; row-gap: 12px">
+    <div class="content" style="padding-left: 16px; padding-right: 24px"></div>
     <div data-controller="sticky-bar" data-stuck="false" style="bottom: ${bottom}"></div>
     <div data-sticky-bar-sentinel></div>
 </div>`;
@@ -77,6 +78,40 @@ describe('the sticky state', () => {
         report({ intersecting: true, top: 600 });
 
         expect(changes).toEqual([true, false]);
+    });
+});
+
+describe('the spacing taken from the card', () => {
+    it('uses the padding of the content before the bar as its side margins', async () => {
+        const { element } = await mount();
+
+        expect(element.style.getPropertyValue('--sticky-bar-start')).toBe('16px');
+        expect(element.style.getPropertyValue('--sticky-bar-end')).toBe('24px');
+    });
+
+    it('uses the bottom padding of the card as its edge distance', async () => {
+        const { element } = await mount();
+
+        expect(element.style.getPropertyValue('--sticky-bar-edge')).toBe('20px');
+    });
+
+    it('pulls the sentinel back by the gap of the card', async () => {
+        await mount();
+
+        expect(document.querySelector('[data-sticky-bar-sentinel]').style.marginTop).toBe('-13px');
+    });
+
+    it('leaves the defaults alone without padding on the card', async () => {
+        const { element } = await mount(`<div class="card"><div class="content"></div><div data-controller="sticky-bar" data-stuck="false" style="bottom: 16px"></div><div data-sticky-bar-sentinel></div></div>`);
+
+        expect(element.style.getPropertyValue('--sticky-bar-edge')).toBe('');
+        expect(element.style.getPropertyValue('--sticky-bar-start')).toBe('0px');
+    });
+
+    it('leaves the side margins alone without an element before the bar', async () => {
+        const { element } = await mount('<div class="card"><div data-controller="sticky-bar" data-stuck="false" style="bottom: 16px"></div><div data-sticky-bar-sentinel></div></div>');
+
+        expect(element.style.getPropertyValue('--sticky-bar-start')).toBe('');
     });
 });
 
