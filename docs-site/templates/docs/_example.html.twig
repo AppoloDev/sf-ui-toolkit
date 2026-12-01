@@ -29,7 +29,7 @@
         </div>
     </div>
     <div data-panel="preview" class="bg-muted/30 p-3">
-        <iframe data-preview src="{{ example.preview }}" title="Preview: {{ example.title }}" loading="lazy" class="mx-auto block max-w-full rounded border border-dashed border-border bg-background" style="width: 100%; height: 160px; min-height: {{ example.min_height|default(0) }}px"></iframe>
+        <iframe data-preview{% if example.autoscroll|default(false) %} data-fixed{% endif %} src="{{ example.preview }}" title="Preview: {{ example.title }}" loading="lazy" class="mx-auto block max-w-full rounded border border-dashed border-border bg-background" style="width: 100%; height: {{ example.autoscroll|default(false) ? (example.min_height|default(480)) ~ 'px' : '160px' }}; min-height: {{ example.min_height|default(0) }}px"></iframe>
     </div>
     <div data-panel="code" class="relative" hidden>
         <twig:CodeBlock class="rounded-none! border-0!">

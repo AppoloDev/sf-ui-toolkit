@@ -21,7 +21,7 @@ window.addEventListener('message', (event) => {
         return;
     }
     document.querySelectorAll('iframe[data-preview]').forEach((frame) => {
-        if (frame.contentWindow === event.source) {
+        if (frame.contentWindow === event.source && !('fixed' in frame.dataset)) {
             frame.style.height = `${Math.ceil(event.data.height)}px`;
         }
     });
