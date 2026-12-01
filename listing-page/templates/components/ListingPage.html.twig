@@ -1,0 +1,102 @@
+{#
+  ListingPage: the page of a list: header, toolbar, results and footer inside one card.
+
+  Props
+    title, description    the default header
+    empty                 shows the empty state instead of the results
+    emptyTitle, emptyDescription, emptyIcon   the default empty state
+    toolbarBleed          the toolbar band spans the whole card (default), false puts it inside the padding
+    contentBleed          the results touch the edges of the card (default for tables), false adds padding
+    class, cardClass, headerClass, toolbarClass, contentClass, footerClass   replace or extend each part
+
+  Blocks
+    header    replaces the title row; the `actions` block is the right side of the default one
+    toolbar   search form and filters; hidden when empty
+    content   the results (a Table, a list...)
+    empty     replaces the default empty state
+    footer    summary and pagination; hidden when empty
+    dialogs   after the page, for confirmation dialogs and sheets
+#}
+{%- props
+    ## string The title of the default header.
+    title = '',
+    ## string The text under the title.
+    description = '',
+    ## bool Shows the empty state instead of the content.
+    empty = false,
+    ## string The title of the default empty state.
+    emptyTitle = 'No results',
+    ## string The text of the default empty state.
+    emptyDescription = 'Try another search or remove a filter.',
+    ## string The icon of the default empty state.
+    emptyIcon = 'lucide:search-x',
+    ## bool The toolbar band spans the whole card.
+    toolbarBleed = true,
+    ## bool The results touch the edges of the card.
+    contentBleed = true,
+    ## string Classes added to the card.
+    cardClass = '',
+    ## string Classes added to the header.
+    headerClass = '',
+    ## string Classes added to the toolbar.
+    toolbarClass = '',
+    ## string Classes added to the results.
+    contentClass = '',
+    ## string Classes added to the footer.
+    footerClass = ''
+-%}
+{%- set toolbarHtml %}{% block toolbar %}{% endblock %}{% endset -%}
+{%- set footerHtml %}{% block footer %}{% endblock %}{% endset -%}
+<div data-slot="listing-page" {{ attributes.defaults({class: 'flex flex-1 flex-col gap-6'|tailwind_classes}) }}>
+    <div data-slot="listing-page-header" class="{{ ('flex flex-wrap items-start justify-between gap-4 ' ~ headerClass)|tailwind_classes }}">
+        {%- block header %}
+            <div class="flex min-w-0 flex-col gap-1">
+                <h1 class="text-2xl font-semibold tracking-tight">
+                    {{- title -}}
+                </h1>
+                {%- if description %}
+                    <p class="text-sm text-muted-foreground">
+                        {{- description -}}
+                    </p>
+                {%- endif %}
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                {%- block actions %}{% endblock -%}
+            </div>
+        {% endblock -%}
+    </div>
+    <twig:Card class="{{ ('gap-0 py-0 ' ~ cardClass)|tailwind_classes }}" data-slot="listing-page-card">
+        {%- if toolbarHtml|trim is not empty %}
+            <div data-slot="listing-page-toolbar" class="{{ ((toolbarBleed ? 'border-b bg-muted/30 px-4 py-3 md:px-6 ' : 'm-4 ') ~ toolbarClass)|tailwind_classes }}">
+                {{- toolbarHtml|raw -}}
+            </div>
+        {%- endif %}
+        <div data-slot="listing-page-content" class="{{ ('min-w-0 ' ~ (contentBleed ? '' : 'p-4 md:p-6 ') ~ contentClass)|tailwind_classes }}">
+            {%- if empty %}
+                {%- block empty %}
+                    <twig:Empty class="border-0">
+                        <twig:Empty:Header>
+                            <twig:Empty:Media variant="icon">
+                                <twig:ux:icon :name="emptyIcon" aria-hidden="true" />
+                            </twig:Empty:Media>
+                            <twig:Empty:Title>
+                                {{- emptyTitle -}}
+                            </twig:Empty:Title>
+                            <twig:Empty:Description>
+                                {{- emptyDescription -}}
+                            </twig:Empty:Description>
+                        </twig:Empty:Header>
+                    </twig:Empty>
+                {% endblock -%}
+            {%- else %}
+                {%- block content %}{% endblock -%}
+            {%- endif %}
+        </div>
+        {%- if footerHtml|trim is not empty %}
+            <div data-slot="listing-page-footer" class="{{ ('flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 md:px-6 ' ~ footerClass)|tailwind_classes }}">
+                {{- footerHtml|raw -}}
+            </div>
+        {%- endif %}
+    </twig:Card>
+    {% block dialogs %}{% endblock %}
+</div>
