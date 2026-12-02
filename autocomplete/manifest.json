@@ -4,7 +4,8 @@
     "description": "A select with a search field for Symfony UX Autocomplete: a shadcn theme for Tom Select and an Autocomplete component that wires the select to the bundle.",
     "copy-files": {
         "templates/components/": "%COMPONENTS_DIR%/",
-        "assets/styles/": "assets/styles/"
+        "assets/styles/": "assets/styles/",
+        "assets/modules/": "assets/modules/"
     },
     "dependencies": {
         "composer": [

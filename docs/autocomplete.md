@@ -5,7 +5,7 @@
 
 ## Installation
 
-- field (for the examples)
+- card and field (for the examples)
 
 ## Usage
 
@@ -43,7 +43,24 @@ This recipe does not replace `symfony/ux-autocomplete`: it dresses it. The bundl
 ```
 
 3. Make sure the application loads the Tom Select package: with AssetMapper it comes with the bundle, otherwise run `php bin/console importmap:require tom-select`.
-4. Check that the theme tokens of the shadcn kit (`--input`, `--ring`, `--popover`, `--accent`, `--secondary`, `--border`, `--destructive`, `--radius`) are defined in your CSS, as the kit does in `kit.css`.
+4. Import the dropdown module once, in `assets/app.js`, before Stimulus starts (see "Dropdown and clipping containers"):
+
+```js
+import './modules/autocomplete-dropdown.js';
+```
+
+5. Check that the theme tokens of the shadcn kit (`--input`, `--ring`, `--popover`, `--accent`, `--secondary`, `--border`, `--destructive`, `--radius`) are defined in your CSS, as the kit does in `kit.css`.
+
+### Dropdown and clipping containers
+
+Tom Select draws the dropdown inside the field, so a parent with `overflow: clip`, `hidden` or `auto` cuts it, whatever its `z-index`: the `Card` of this kit and of the shadcn kit, a `Table` wrapper, a scroll area. `assets/modules/autocomplete-dropdown.js` fixes it for every field of the bundle, form fields included, with no change to the fields: on the `autocomplete:pre-connect` event it sets the Tom Select option `dropdownParent` to `'body'`.
+
+- The dropdown keeps the width of the field, follows it when the window or any container scrolls, and gets the `.dark` class of the field's ancestor when the dark mode is not set on `<html>`, so its theme tokens stay right.
+- A field inside a `<dialog>` or a `[popover]` (`Dialog`, `Sheet`, `Drawer`, `Popover`) is left alone: those elements sit in the top layer, which no `z-index` can overtake, so a dropdown moved to `<body>` would stay hidden behind them.
+- A field whose `options.dropdownParent` is already set by your own `autocomplete:pre-connect` listener is left alone too.
+- `z-index` is `50`, like the overlays of the shadcn kit.
+
+Remove any listener of your own that sets `dropdownParent` once the module is imported.
 
 ### Form fields
 
@@ -251,6 +268,36 @@ A single field has an empty first option, so the bundle adds its clear button, s
 </twig:Autocomplete>
 ```
 
+### In A Clipping Card
+
+The card clips what overflows it. The dropdown is moved to the page, so it stays whole, and it follows the field when the page scrolls. This needs the module `assets/modules/autocomplete-dropdown.js`, which the previews load.
+
+<!-- height: 400 -->
+
+```twig
+<twig:Card class="max-w-sm">
+    <twig:Card:Content>
+        <twig:Autocomplete name="fruit" placeholder="Pick a fruit">
+            <twig:Autocomplete:Option value="apple">
+                Apple
+            </twig:Autocomplete:Option>
+            <twig:Autocomplete:Option value="banana">
+                Banana
+            </twig:Autocomplete:Option>
+            <twig:Autocomplete:Option value="cherry">
+                Cherry
+            </twig:Autocomplete:Option>
+            <twig:Autocomplete:Option value="grape">
+                Grape
+            </twig:Autocomplete:Option>
+            <twig:Autocomplete:Option value="mango">
+                Mango
+            </twig:Autocomplete:Option>
+        </twig:Autocomplete>
+    </twig:Card:Content>
+</twig:Card>
+```
+
 ### Invalid And Disabled
 
 `invalid` draws the error state, `disabled` blocks the field.
@@ -347,6 +394,7 @@ With the `Field` component: a label, a description and an error.
 
 ## Accessibility
 
+- The dropdown moved to `<body>` keeps the roles Tom Select gives it (`listbox`, `option`, `aria-controls` of the search input), so it stays tied to its field for assistive technologies.
 - Tom Select keeps the native `<select>` in the page, hidden, so the value is submitted with the form. The previews of this page use a stand-in for the controller of the bundle, without Ajax.
 - The search field is a real input in the tab order: arrows move in the list, Enter picks, Escape closes, Backspace removes the last chip of a multiple field.
 - `invalid` also sets `aria-invalid` on the select.

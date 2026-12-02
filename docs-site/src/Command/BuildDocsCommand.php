@@ -407,6 +407,16 @@ final class BuildDocsCommand extends Command
             $registrations[] = sprintf("load('%s', './controllers/%s')", $name, $base);
         }
 
+        // Plain modules of the recipes (assets/modules/*.js) are imported too: they register their own listeners.
+        foreach (glob($root.'/*/assets/modules/*.js') ?: [] as $file) {
+            $base = basename($file);
+            if (!is_dir($outDir.'/modules')) {
+                mkdir($outDir.'/modules', 0777, true);
+            }
+            copy($file, $outDir.'/modules/'.$base);
+            $registrations[] = sprintf("import('./modules/%s').catch((error) => console.error('Module \"%s\" failed to load:', error))", $base, $base);
+        }
+
         file_put_contents(
             $outDir.'/controllers.js',
             <<<'JS'
