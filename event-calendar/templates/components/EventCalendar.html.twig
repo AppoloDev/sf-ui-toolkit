@@ -154,7 +154,7 @@
     data-event-calendar-week-clickable-value="{{ weekClickable ? 'true' : 'false' }}"
     data-event-calendar-max-chips-value="{{ maxChips }}"
     {%- if src %} data-event-calendar-src-value="{{ src }}"{% endif %}
-    data-event-calendar-params-value="{{ params|json_encode|e('html_attr') }}"
+    {%- if params|length %} data-event-calendar-params-value="{{ params|json_encode|e('html_attr') }}"{% endif %}
     {%- if urlPattern %} data-event-calendar-url-pattern-value="{{ urlPattern }}"{% endif %}
     data-event-calendar-timeline-days-value="{{ timelineDays }}"
     data-event-calendar-searchable-value="{{ searchable ? 'true' : 'false' }}"
