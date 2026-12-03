@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T14:47:25.398Z",
- "commit": "ea565fb",
+ "updated": "2026-12-03T15:01:03.181Z",
+ "commit": "dc66c97",
  "recipes": {
   "cascader": {
    "status": "passed",
@@ -234,9 +234,9 @@
   },
   "event-calendar": {
    "status": "passed",
-   "passed": 59,
+   "passed": 65,
    "failed": 0,
-   "total": 59,
+   "total": 65,
    "tests": [
     {
      "suite": "the month grid",
@@ -589,6 +589,42 @@
     {
      "suite": "page items and src",
      "name": "keeps the page items as the only source without src",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "range covered by loadedFrom and loadedTo",
+     "name": "needs the whole grid of the month, neighbouring days included",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "range covered by loadedFrom and loadedTo",
+     "name": "still calls src when the range is the calendar month only",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the timeline and closed days",
+     "name": "marks the closed headers and shades the lanes once",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the timeline and closed days",
+     "name": "refuses to drop on a closed day and does not fire move",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the timeline and closed days",
+     "name": "lets an event that spans a closed day move to open days",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the year view without the month view",
+     "name": "fires event-calendar:month but stays on the year",
      "status": "passed",
      "error": null
     }
