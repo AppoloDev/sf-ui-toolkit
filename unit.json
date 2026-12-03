@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-01T16:06:56.176Z",
- "commit": "cb0ee3f",
+ "updated": "2026-12-03T13:27:42.272Z",
+ "commit": "7df6030",
  "recipes": {
   "cascader": {
    "status": "passed",
@@ -227,6 +227,302 @@
     {
      "suite": "pointing at a branch",
      "name": "does not redraw the columns when its children are already shown",
+     "status": "passed",
+     "error": null
+    }
+   ]
+  },
+  "event-calendar": {
+   "status": "passed",
+   "passed": 48,
+   "failed": 0,
+   "total": 48,
+   "tests": [
+    {
+     "suite": "the month grid",
+     "name": "starts on Monday and shows 6 weeks for a month that needs them",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the month grid",
+     "name": "starts on Sunday when asked",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the month grid",
+     "name": "shows 5 weeks for a regular month",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the month grid",
+     "name": "shows 4 weeks for a February that starts on the first day of the week",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the month grid",
+     "name": "does not drift across the daylight saving changes",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the month grid",
+     "name": "names the days and the month with the locale",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the month grid",
+     "name": "marks today and the tab stop",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "day links",
+     "name": "makes the number a link with dayHref",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "day links",
+     "name": "keeps plain text without dayHref nor dayClickable",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "day links",
+     "name": "fires event-calendar:day and lets a listener cancel the link",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "day links",
+     "name": "goes to the day view by default for a clickable number",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "closed days",
+     "name": "greys closed weekdays and dates and refuses to create there",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "closed days",
+     "name": "applies to the week view too",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "week numbers",
+     "name": "shows the ISO week in a column and links it",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "week numbers",
+     "name": "computes the ISO week around new year",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "week numbers",
+     "name": "fires event-calendar:week with the first day",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "week numbers",
+     "name": "puts a badge in the title of the week view",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "+N",
+     "name": "shows maxChips chips then the link",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "+N",
+     "name": "can be cancelled; by default it opens the day",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "+N",
+     "name": "opens the day view when nobody cancels",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "chips",
+     "name": "is a link when the item has a url and select works without editable",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "chips",
+     "name": "escapes {key} and keeps {html:key} raw in the chip template",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "chips",
+     "name": "applies custom colors as CSS variables",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "loading by range",
+     "name": "asks for the displayed grid, neighbouring days included, with the params",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "loading by range",
+     "name": "caches the ranges already loaded and loads again after refresh",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "loading by range",
+     "name": "cancels the previous request when the period changes",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "loading by range",
+     "name": "shows an error with a retry, then recovers",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "loading by range",
+     "name": "reads JSON too, and keeps the items of the page",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "loading by range",
+     "name": "reloads when the params change",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "url synchronisation",
+     "name": "replaces the path and keeps the query string and the history state",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the year view",
+     "name": "draws 12 months and at most 3 dots per day",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the year view",
+     "name": "opens the month when its name is chosen unless cancelled",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the year view",
+     "name": "goes one year with the arrows",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the year view",
+     "name": "stays quick with a thousand events",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "keyboard on the grids",
+     "name": "moves with arrows, Home, End and the page keys",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "keyboard on the grids",
+     "name": "opens the day with Enter",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the week view without time grid",
+     "name": "stacks cards with a title, a subtitle and a badge",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the week view without time grid",
+     "name": "uses the card template with the keys of the data",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the timeline",
+     "name": "draws one column per day and starts on the first day of the week",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the timeline",
+     "name": "draws only the rows in the viewport",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the timeline",
+     "name": "spans events over columns and stacks overlaps on sub-lines, flagging the double booking",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the timeline",
+     "name": "folds a group and filters by search",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the timeline",
+     "name": "fires select on an empty cell with the resource and the date",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "the timeline",
+     "name": "handles 10000 events on 500 rows over 31 days quickly",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "methods and events",
+     "name": "fires ready and change with the range",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "methods and events",
+     "name": "localizes the title of the week",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "methods and events",
+     "name": "leaves no listener on the document after disconnect",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "methods and events",
+     "name": "keeps no English text of its own",
      "status": "passed",
      "error": null
     }
