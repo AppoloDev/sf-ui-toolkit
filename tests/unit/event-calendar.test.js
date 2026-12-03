@@ -207,8 +207,8 @@ describe('+N', () => {
         expect(mounted.controller.viewValue).toBe('month');
     });
 
-    it('opens the day view when nobody cancels', async () => {
-        await mount({ items: crowded });
+    it('opens the day view when nobody cancels and day is a view', async () => {
+        await mount({ items: crowded, values: { views: ['month', 'day'] } });
         body().querySelector('[data-more]').click();
         await tick();
         expect(mounted.controller.viewValue).toBe('day');
@@ -539,5 +539,132 @@ describe('methods and events', () => {
     it('keeps no English text of its own', async () => {
         await mount({ values: { view: 'agenda', labels: {} } });
         expect(body().textContent).toBe('');
+    });
+});
+
+describe('closed days stay plain', () => {
+    it('never turns the number of a closed day into a link, in any view', async () => {
+        for (const view of ['month', 'year', 'week', 'day']) {
+            for (const timeGrid of [true, false]) {
+                await mount({ values: { view, date: '2026-06-20', 'day-href': '/jour/{date}', 'closed-weekdays': [6], 'time-grid': timeGrid } });
+                const saturday = [...body().querySelectorAll('[data-day-link]')].filter((node) => node.dataset.dayLink === '2026-06-20');
+                expect(saturday, `${view} ${timeGrid}`).toHaveLength(0);
+                expect(body().querySelectorAll('[data-day-link]').length > 0 || view === 'day').toBe(true);
+            }
+        }
+        await mount({ values: { 'day-href': '/jour/{date}', 'closed-weekdays': [6] } });
+        const number = body().querySelector('[data-date="2026-06-20"] span[aria-label]');
+        expect(number.tagName).toBe('SPAN');
+        expect(number.hasAttribute('href') || number.hasAttribute('tabindex')).toBe(false);
+        expect(number.getAttribute('aria-label')).toContain('20');
+        expect(body().querySelector('[data-date="2026-06-19"] a')).not.toBeNull();
+    });
+
+    it('ignores Enter and a direct activation on a closed day, but keeps week numbers', async () => {
+        await mount({ values: { 'day-clickable': true, 'closed-weekdays': [6], 'week-numbers': true, 'week-clickable': true } });
+        const seen = vi.fn();
+        mounted.element.addEventListener('event-calendar:day', seen);
+        const cell = body().querySelector('[data-date="2026-06-20"]');
+        cell.focus();
+        cell.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+        mounted.controller.activateDay('2026-06-20');
+        expect(seen).not.toHaveBeenCalled();
+        expect(mounted.controller.viewValue).toBe('month');
+        expect(body().querySelectorAll('button[data-week-link]').length).toBeGreaterThan(0);
+    });
+});
+
+describe('+N follows dayHref', () => {
+    const crowded = [1, 2, 3].map((n) => item({ title: `E${n}`, start: '2026-06-16T0' + n + ':00', id: n })).join('');
+
+    it('is a link with dayHref, fires the event first and stays cancelable', async () => {
+        await mount({ items: crowded, values: { 'max-chips': 1, 'day-href': '/jour/{date}' } });
+        const more = body().querySelector('[data-more]');
+        expect(more.tagName).toBe('A');
+        expect(more.getAttribute('href')).toBe('/jour/2026-06-16');
+        const seen = vi.fn((event) => event.preventDefault());
+        mounted.element.addEventListener('event-calendar:more', seen);
+        const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+        more.dispatchEvent(click);
+        expect(seen).toHaveBeenCalledTimes(1);
+        expect(click.defaultPrevented).toBe(true);
+        expect(mounted.controller.viewValue).toBe('month');
+    });
+
+    it('does not switch to the day view with dayHref when nobody cancels', async () => {
+        await mount({ items: crowded, values: { 'max-chips': 1, 'day-href': '#x' } });
+        body().querySelector('[data-more]').addEventListener('click', (event) => event.preventDefault());
+        body().querySelector('[data-more]').click();
+        await tick();
+        expect(mounted.controller.viewValue).toBe('month');
+    });
+
+    it('fires the event but stays on the month when day is not a view', async () => {
+        await mount({ items: crowded, values: { 'max-chips': 1, views: ['month'] } });
+        const seen = vi.fn();
+        mounted.element.addEventListener('event-calendar:more', seen);
+        body().querySelector('[data-more]').click();
+        await tick();
+        expect(seen).toHaveBeenCalledTimes(1);
+        expect(mounted.controller.viewValue).toBe('month');
+    });
+
+    it('is plain text on a closed day', async () => {
+        await mount({ items: crowded, values: { 'max-chips': 1, 'closed-dates': ['2026-06-16'] } });
+        const cell = body().querySelector('[data-date="2026-06-16"]');
+        expect(cell.querySelector('[data-more]')).toBeNull();
+        expect(cell.textContent).toContain('+2');
+    });
+});
+
+describe('page items and src', () => {
+    const answer = (html) => ({ ok: true, headers: { get: () => 'text/html' }, text: async () => html });
+
+    it('does not show an event twice when src sends back an item of the page', async () => {
+        const fetcher = vi.fn(async () => answer(item({ title: 'Same', start: '2026-06-16', id: 'a' }) + item({ title: 'Only remote', start: '2026-06-17', id: 'b' })));
+        vi.stubGlobal('fetch', fetcher);
+        await mount({ items: item({ title: 'Same', start: '2026-06-16', id: 'a' }), values: { src: '/events' } });
+        await tick(10);
+        expect(body().textContent.match(/Same/g)).toHaveLength(1);
+        expect(body().textContent).toContain('Only remote');
+        expect(body().querySelectorAll('[data-conflict]')).toHaveLength(0);
+    });
+
+    it('never merges items without an id', async () => {
+        vi.stubGlobal('fetch', vi.fn(async () => answer(item({ title: 'Free', start: '2026-06-16' }))));
+        await mount({ items: item({ title: 'Free', start: '2026-06-16' }), values: { src: '/events' } });
+        await tick(10);
+        expect(body().textContent.match(/Free/g)).toHaveLength(2);
+    });
+
+    it('does not call src for the range the page holds, and calls it for the next one only once', async () => {
+        const fetcher = vi.fn(async () => answer(''));
+        vi.stubGlobal('fetch', fetcher);
+        await mount({ values: { src: '/events', 'loaded-from': '2026-06-01', 'loaded-to': '2026-07-05' } });
+        await tick(10);
+        expect(fetcher).not.toHaveBeenCalled();
+        mounted.controller.next();
+        await tick(10);
+        expect(fetcher).toHaveBeenCalledTimes(1);
+        mounted.controller.previous();
+        await tick(10);
+        expect(fetcher).toHaveBeenCalledTimes(1);
+        mounted.controller.refresh();
+        await tick(10);
+        expect(fetcher).toHaveBeenCalledTimes(2);
+    });
+
+    it('warns once per answer about duplicate ids and merges them', async () => {
+        const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+        vi.stubGlobal('fetch', vi.fn(async () => answer(item({ title: 'One', start: '2026-06-16', id: 'd' }) + item({ title: 'Two', start: '2026-06-17', id: 'd' }))));
+        await mount({ values: { src: '/events' } });
+        await tick(10);
+        expect(warn).toHaveBeenCalledTimes(1);
+        expect(body().querySelectorAll('[data-chip]')).toHaveLength(1);
+    });
+
+    it('keeps the page items as the only source without src', async () => {
+        await mount({ items: item({ title: 'A', start: '2026-06-16', id: 'a' }) + item({ title: 'B', start: '2026-06-16', id: 'a' }) });
+        expect(body().querySelectorAll('[data-chip]')).toHaveLength(2);
     });
 });

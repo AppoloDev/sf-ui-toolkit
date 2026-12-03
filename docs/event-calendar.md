@@ -530,7 +530,7 @@ Selecting an event shows its details next to the calendar.
 
 ### Site Planning (Read Only)
 
-A read-only month for whole days: closed weekdays and dates are greyed and cannot be booked, each day number links to your page (middle and right click work), week numbers link too, and "+N" opens the day. Nothing here is `editable` or `creatable`, and `event-calendar:select` still fires.
+A read-only month for whole days: closed weekdays and dates are greyed and cannot be booked, and the number of a closed day is plain text, never a link or a button (Saturdays and the 17th here). Open days link to your page (middle and right click work), week numbers stay links, and "+N" is a link to the same page. Nothing here is `editable` or `creatable`, and `event-calendar:select` still fires.
 
 <!-- height: 640 -->
 
@@ -868,6 +868,61 @@ The interface is built from small parts: `EventCalendar:Toolbar` is made of `Nav
 </twig:EventCalendar>
 ```
 
+### More Without Day View
+
+Without `dayHref`, "+N" opens the day view only when `day` is one of the `views`. Here it is not: the event is still fired, so the page decides what to do. A closed day shows no "+N" link.
+
+<!-- height: 520 -->
+
+```twig
+{% set m = 'now'|date('Y-m') %}
+<div class="grid gap-2">
+    <p id="ec-more2-out" class="text-sm text-muted-foreground">Click a "+N": the calendar stays on the month.</p>
+    <twig:EventCalendar id="ec-more2" view="month" :views="['month']" :maxChips="1" moreLabel="+{count} more">
+        <twig:EventCalendar:Item title="Kick-off" :start="m ~ '-10'" color="blue" />
+        <twig:EventCalendar:Item title="Review" :start="m ~ '-10'" color="green" />
+        <twig:EventCalendar:Item title="Demo" :start="m ~ '-10'" color="amber" />
+    </twig:EventCalendar>
+</div>
+<script>
+    document.getElementById('ec-more2').addEventListener('event-calendar:more', (event) => {
+        document.getElementById('ec-more2-out').textContent = 'The page opens ' + event.detail.date + ' (' + event.detail.count + ' more)';
+    });
+</script>
+```
+
+### Server-Rendered First Period
+
+The page already holds the items of the period shown, and `loadedFrom` / `loadedTo` say so: `src` is not called for that range, and an event that `src` sends back with the `id` of an item of the page is ignored, so nothing appears twice. Going to another period calls `src`; coming back calls nothing. Every event of `src` needs a unique `id`.
+
+<!-- height: 600 -->
+
+```twig
+{% set m = 'now'|date('Y-m') %}
+{% set payload %}<div data-event-calendar-target="item" data-id="s1" data-title="Server-rendered" data-start="{{ m }}-14" data-color="blue"></div><div data-event-calendar-target="item" data-id="n1" data-title="Next period" data-start="{{ 'first day of next month'|date('Y-m') }}-10" data-color="green"></div>{% endset %}
+<div class="grid gap-2">
+    <p id="ec-first-out" class="text-sm text-muted-foreground">No request yet.</p>
+    <twig:EventCalendar
+        id="ec-first"
+        view="month"
+        :views="['month']"
+        :src="'data:text/html,' ~ payload|url_encode"
+        :loadedFrom="m ~ '-01'"
+        :loadedTo="'last day of this month'|date('Y-m-d')"
+    >
+        <twig:EventCalendar:Item id="s1" title="Server-rendered" :start="m ~ '-14'" color="blue" />
+    </twig:EventCalendar>
+</div>
+<script>
+    let requests = 0;
+    const first = document.getElementById('ec-first');
+    first.addEventListener('event-calendar:loaded', () => {
+        requests++;
+        document.getElementById('ec-first-out').textContent = requests + ' request(s) to src';
+    });
+</script>
+```
+
 ## Accessibility
 
 - Events are buttons (links when they have a `url`) named by their title and time, reachable with the keyboard; Enter fires `event-calendar:select`. The title of the period is a polite live region, so a screen reader announces the new period after the arrows are used.
@@ -889,12 +944,14 @@ The interface is built from small parts: `EventCalendar:Toolbar` is made of `Nav
 - `event-calendar:day` (cancelable): a day number was chosen, `detail.date`. With `dayHref`, `preventDefault()` stops the link.
 - `event-calendar:week` (cancelable): a week number was chosen, `detail.date` (first day) and `detail.week`.
 - `event-calendar:month` (cancelable): the name of a month of the year view was chosen, `detail.date`. The default opens the month view.
-- `event-calendar:more` (cancelable): "+N" was chosen, `detail.date` and `detail.count`. The default opens the day view.
+- `event-calendar:more` (cancelable): "+N" was chosen, `detail.date` and `detail.count`. It is always fired before anything happens. With `dayHref`, "+N" is a link to that page (`preventDefault()` stops it); without it, the default opens the day view when `day` is in `views`, and does nothing otherwise.
 - `event-calendar:loaded` when `src` answered: `detail.from`, `detail.to`, `detail.count`. `event-calendar:error` when it failed: `detail.message`.
 
 Methods of the controller: `goTo(date, view)` (also an action with `data-event-calendar-date-param` and `-view-param`), `refresh()` (forgets what was loaded and asks again), `retry()`, `previous()`, `next()`, `today()`. Changing `data-event-calendar-params-value` reloads the events.
 
 ### Loading from the server
+
+Every event that `src` returns needs a unique `id`: two records with the same `id` are one event (a warning is logged once per answer), and an item written in the page wins over a record with the same `id`. Items without an `id` are never merged. `loadedFrom` and `loadedTo` tell the calendar which range the page already holds, so `src` is not called for it; `refresh()` forgets it like the other ranges.
 
 `src` is called in GET with `?from=YYYY-MM-DD&to=YYYY-MM-DD` (both days included, the neighbouring days of a month grid too) and your `params` (an array becomes `key[]=a&key[]=b`). It answers `EventCalendar:Item` markup (`Content-Type: text/html`) or JSON: `[{id, title, start, end, color, resource, subtitle, badge, url, data}]`, or the same list under `events`. A request is cancelled when the period changes, loaded ranges are kept until `refresh()` or a change of `params`, and the items written in the page stay valid for every period. In Symfony, render the answer with the same Twig component: `<twig:EventCalendar:Item ... />` for each event.
 
@@ -941,7 +998,9 @@ Dates have no time zone: `2026-06-16` is a day of the calendar, and days are cou
 | `weekHref` | string or null | `null` | A link for the week number, with `{date}` (the first day of the week). |
 | `weekClickable` | bool | `false` | Without `weekHref`, make the week number a button that fires `event-calendar:week`. |
 | `maxChips` | integer | `3` | The number of chips of a day of the month before "+N". |
-| `src` | string or null | `null` | The URL that returns the events of the displayed range. |
+| `src` | string or null | `null` | The URL that returns the events of the displayed range. Every event needs a unique `id`. |
+| `loadedFrom` | string or null | `null` | With `loadedTo`: the first day of the range the page already holds (`YYYY-MM-DD`). |
+| `loadedTo` | string or null | `null` | With `loadedFrom`: the last day of that range. `src` is not called while the view stays inside it. |
 | `params` | array | `{}` | Extra query parameters of `src`. |
 | `urlPattern` | string or null | `null` | A path kept in the address bar, with `{view}` and `{date}`. |
 | `timelineDays` | integer | `14` | The days of the timeline: a multiple of 7 starts on the first day of the week, 28 to 31 is the whole month. |

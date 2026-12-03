@@ -116,6 +116,8 @@ export default class extends Controller {
         weekClickable: Boolean,
         maxChips: { type: Number, default: 3 },
         src: String,
+        loadedFrom: String,
+        loadedTo: String,
         params: Object,
         urlPattern: String,
         timelineDays: { type: Number, default: 14 },
@@ -141,6 +143,7 @@ export default class extends Controller {
         this.cleanups = [];
         this.uid = Math.random().toString(36).slice(2, 8);
         this.element.removeAttribute('data-loading');
+        if (this.loadedFromValue && this.loadedToValue) this.ranges.push([this.loadedFromValue, this.loadedToValue]);
         this.observer = new MutationObserver(() => this.schedule());
         if (this.hasItemsTarget) {
             this.observer.observe(this.itemsTarget, { childList: true, subtree: true, attributes: true });
@@ -330,7 +333,11 @@ export default class extends Controller {
     get items() {
         if (!this.cache) {
             const items = this.itemTargets.map((element, index) => this.normalize(this.readElement(element, index), element));
-            this.remote.forEach((raw) => items.push(this.normalize(raw)));
+            // An item written in the page wins over a record of the same `id` that `src` sends back.
+            const known = new Set(this.itemTargets.filter((element) => element.dataset.id !== undefined).map((element) => element.dataset.id));
+            this.remote.forEach((raw) => {
+                if (raw.id === undefined || !known.has(String(raw.id))) items.push(this.normalize(raw));
+            });
             this.cache = { items, byDay: null, byResource: null };
             this.markConflicts(items);
         }
@@ -516,6 +523,10 @@ export default class extends Controller {
             if (!response.ok) throw new Error(`${response.status}`);
             const records = await this.records(response);
             if (this.abort !== controller) return;
+            const ids = records.map((raw) => raw.id).filter((id) => id !== undefined && id !== null).map(String);
+            if (new Set(ids).size !== ids.length) {
+                console.warn('EventCalendar: the answer of `src` holds several events with the same `id`; they are merged into one.');
+            }
             records.forEach((raw, index) => this.remote.set(String(raw.id ?? `${raw.start}|${raw.title}|${index}`), { ...raw, id: raw.id ?? `${raw.start}|${raw.title}|${index}` }));
             this.ranges.push([start, end]);
             this.cache = null;
@@ -636,7 +647,9 @@ export default class extends Controller {
     dayNode(day, className) {
         const iso = isoDate(day);
         let node;
-        if (this.hasDayHrefValue && this.dayHrefValue) {
+        if (this.isClosed(day)) {
+            node = make('span', className);
+        } else if (this.hasDayHrefValue && this.dayHrefValue) {
             node = make('a', className, { href: this.dayHrefValue.replace('{date}', iso) });
         } else if (this.dayClickableValue) {
             node = make('button', className, { type: 'button' });
@@ -809,9 +822,21 @@ export default class extends Controller {
                 const box = make('div', 'grid gap-0.5');
                 list.slice(0, max).forEach((item) => box.append(this.chip(item)));
                 if (list.length > max) {
-                    const more = make('button', 'px-1 text-left text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50', { type: 'button' });
-                    more.dataset.more = iso;
-                    more.dataset.count = String(list.length - max);
+                    const classes = 'px-1 text-left text-xs text-muted-foreground';
+                    const live = 'outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50';
+                    let more;
+                    if (closed) {
+                        // A closed day leads nowhere: same rule as its number.
+                        more = make('span', classes);
+                    } else if (this.hasDayHrefValue && this.dayHrefValue) {
+                        more = make('a', `${classes} ${live}`, { href: this.dayHrefValue.replace('{date}', iso) });
+                    } else {
+                        more = make('button', `${classes} ${live}`, { type: 'button' });
+                    }
+                    if (!closed) {
+                        more.dataset.more = iso;
+                        more.dataset.count = String(list.length - max);
+                    }
                     more.textContent = this.label('more').replace('{count}', String(list.length - max));
                     box.append(more);
                 }
@@ -895,6 +920,7 @@ export default class extends Controller {
 
     /** Enter on a day: follows its link, or fires the same path as a click on its number. */
     openDay(cell) {
+        if ('closed' in cell.dataset) return;
         const link = cell.querySelector('a[data-day-link]');
         if (link) link.click();
         else this.activateDay(cell.dataset.date);
@@ -924,7 +950,12 @@ export default class extends Controller {
         const more = target.closest('[data-more]');
         if (more) {
             const accepted = this.dispatch('more', { detail: { date: more.dataset.more, count: Number(more.dataset.count) }, cancelable: true });
-            if (!accepted.defaultPrevented) this.go(more.dataset.more, 'day');
+            if (accepted.defaultPrevented) {
+                event.preventDefault();
+            } else if (!more.hasAttribute('href') && this.viewsValue.includes('day')) {
+                // With `dayHref` the link goes to your page; without it, the day view is the default only when it exists.
+                this.go(more.dataset.more, 'day');
+            }
 
             return;
         }
@@ -942,6 +973,7 @@ export default class extends Controller {
 
     /** A day was chosen. The link is followed unless a listener cancels the event. */
     activateDay(iso, event) {
+        if (this.isClosed(parse(iso))) return;
         const accepted = this.dispatch('day', { detail: { date: iso }, cancelable: true });
         if (accepted.defaultPrevented) {
             event?.preventDefault();

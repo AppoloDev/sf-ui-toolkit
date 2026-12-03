@@ -54,8 +54,12 @@
     weekClickable = false,
     ## integer The number of chips of a day of the month before "+N".
     maxChips = 3,
-    ## string|null The URL that returns the events of the displayed range: called in GET with `from` and `to`.
+    ## string|null The URL that returns the events of the displayed range, in GET with `from` and `to`. Every event it returns needs a unique `id`: two records with the same `id` are one event, and an item of the page wins over a record with its `id`.
     src = null,
+    ## string|null With `loadedTo`: the first day of the range the page already holds (`YYYY-MM-DD`), so `src` is not called for it.
+    loadedFrom = null,
+    ## string|null With `loadedFrom`: the last day of the range the page already holds.
+    loadedTo = null,
     ## array Extra query parameters of `src` (the filters of your page).
     params = {},
     ## string|null A path pattern kept in the address bar with `history.replaceState`: `/planning/{view}/{date}`.
@@ -154,6 +158,7 @@
     data-event-calendar-week-clickable-value="{{ weekClickable ? 'true' : 'false' }}"
     data-event-calendar-max-chips-value="{{ maxChips }}"
     {%- if src %} data-event-calendar-src-value="{{ src }}"{% endif %}
+    {%- if loadedFrom and loadedTo %} data-event-calendar-loaded-from-value="{{ loadedFrom }}" data-event-calendar-loaded-to-value="{{ loadedTo }}"{% endif %}
     {%- if params|length %} data-event-calendar-params-value="{{ params|json_encode|e('html_attr') }}"{% endif %}
     {%- if urlPattern %} data-event-calendar-url-pattern-value="{{ urlPattern }}"{% endif %}
     data-event-calendar-timeline-days-value="{{ timelineDays }}"
