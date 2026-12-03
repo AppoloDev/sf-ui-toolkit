@@ -943,7 +943,8 @@ export default class extends Controller {
         const monthLink = target.closest('[data-month-link]');
         if (monthLink) {
             const accepted = this.dispatch('month', { detail: { date: monthLink.dataset.monthLink }, cancelable: true });
-            if (!accepted.defaultPrevented) this.go(monthLink.dataset.monthLink, 'month');
+            // Always fired; the month view opens only when it is one of the views.
+            if (!accepted.defaultPrevented && this.viewsValue.includes('month')) this.go(monthLink.dataset.monthLink, 'month');
 
             return;
         }
@@ -1002,6 +1003,12 @@ export default class extends Controller {
     onDragOver(event) {
         const zone = event.target.closest?.('[data-drop]');
         if (!zone || !this.drag || 'closed' in zone.dataset) return;
+        // A timeline lane holds many days: the one under the cursor decides, and a closed one shows the "forbidden" cursor.
+        if (zone.dataset.drop === 'lane' && this.isClosed(this.laneDay(zone, event.clientX))) {
+            zone.removeAttribute('data-over');
+
+            return;
+        }
         event.preventDefault();
         zone.dataset.over = '';
     }
@@ -1028,6 +1035,8 @@ export default class extends Controller {
             }
         } else if (kind === 'lane') {
             const day = this.laneDay(zone, event.clientX);
+            // The day it lands on decides: an event that only spans a closed day is fine, one that starts on it is refused.
+            if (this.isClosed(day)) return;
             const delta = dayNumber(day) - dayNumber(item.start);
             this.move(item, addDays(item.start, delta), addDays(item.allDay ? addDays(item.end, -1) : item.end, delta), zone.dataset.resource);
         }
@@ -1479,12 +1488,15 @@ export default class extends Controller {
             const head = make('div', `grid justify-items-center px-0.5 py-1 data-[closed]:text-muted-foreground/70 ${iso === today ? 'text-primary' : 'text-muted-foreground'}`);
             if (iso === today) head.setAttribute('aria-current', 'date');
             const closed = this.isClosed(day);
-            if (closed) head.dataset.closed = '';
+            if (closed) {
+                head.dataset.closed = '';
+                head.setAttribute('aria-disabled', 'true');
+            }
             head.append(Object.assign(make('span', 'text-[10px] uppercase'), { textContent: weekday.format(day) }), this.dayNode(day, 'rounded px-0.5 text-sm font-medium tabular-nums'));
             dayHeads.append(head);
             const from100 = (index / count) * 100;
             const to100 = ((index + 1) / count) * 100;
-            const color = iso === today ? 'color-mix(in oklab, var(--primary) 10%, transparent)' : closed ? 'color-mix(in oklab, var(--muted) 80%, transparent)' : 'transparent';
+            const color = iso === today ? 'color-mix(in oklab, var(--primary) 10%, transparent)' : closed ? 'color-mix(in oklab, var(--muted) 60%, transparent)' : 'transparent';
             stops.push(`${color} ${from100}% ${to100}%`);
         }
         const gridLines = `repeating-linear-gradient(to right, transparent 0, transparent calc(${100 / count}% - 1px), var(--color-border, #e4e4e7) calc(${100 / count}% - 1px), var(--color-border, #e4e4e7) ${100 / count}%)`;

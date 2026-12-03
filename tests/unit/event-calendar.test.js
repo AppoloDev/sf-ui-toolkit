@@ -668,3 +668,96 @@ describe('page items and src', () => {
         expect(body().querySelectorAll('[data-chip]')).toHaveLength(2);
     });
 });
+
+describe('range covered by loadedFrom and loadedTo', () => {
+    const answer = { ok: true, headers: { get: () => 'text/html' }, text: async () => '' };
+
+    it('needs the whole grid of the month, neighbouring days included', async () => {
+        const fetcher = vi.fn(async () => answer);
+        vi.stubGlobal('fetch', fetcher);
+        await mount({ values: { date: '2026-12-10', src: '/events', 'loaded-from': '2026-11-30', 'loaded-to': '2027-01-03' } });
+        await tick(10);
+        expect(fetcher).not.toHaveBeenCalled();
+        mounted.controller.next();
+        await tick(10);
+        mounted.controller.previous();
+        await tick(10);
+        expect(fetcher).toHaveBeenCalledTimes(1);
+    });
+
+    it('still calls src when the range is the calendar month only', async () => {
+        const fetcher = vi.fn(async () => answer);
+        vi.stubGlobal('fetch', fetcher);
+        await mount({ values: { date: '2026-12-10', src: '/events', 'loaded-from': '2026-12-01', 'loaded-to': '2026-12-31' } });
+        await tick(10);
+        expect(fetcher).toHaveBeenCalledTimes(1);
+        const change = [];
+        mounted.element.addEventListener('event-calendar:change', (event) => change.push(event.detail));
+        mounted.controller.goTo('2026-12-10', 'month');
+        expect(change.at(-1)).toMatchObject({ from: '2026-11-30', to: '2027-01-03' });
+    });
+});
+
+describe('the timeline and closed days', () => {
+    const base = { view: 'time', 'timeline-days': 14, date: '2026-06-16', 'closed-weekdays': [6, 0], editable: true, resources: [{ id: 'e1', title: 'Ada' }] };
+    const drop = (area, clientX) => {
+        const event = new Event('drop', { bubbles: true, cancelable: true });
+        Object.assign(event, { clientX, clientY: 0 });
+        area.dispatchEvent(event);
+
+        return event;
+    };
+    const over = (area, clientX) => {
+        const event = new Event('dragover', { bubbles: true, cancelable: true });
+        Object.assign(event, { clientX, clientY: 0 });
+        area.dispatchEvent(event);
+
+        return event;
+    };
+
+    it('marks the closed headers and shades the lanes once', async () => {
+        await mount({ values: base });
+        expect(body().querySelectorAll('[aria-disabled="true"][data-closed]')).toHaveLength(4);
+        expect(body().querySelector('[data-lane-area]').style.backgroundImage).toContain('var(--muted) 60%');
+    });
+
+    it('refuses to drop on a closed day and does not fire move', async () => {
+        await mount({ values: base, items: item({ title: 'Job', start: '2026-06-16', end: '2026-06-18', resource: 'e1', id: 'j' }) });
+        const area = body().querySelector('[data-lane-area]');
+        area.getBoundingClientRect = () => ({ left: 0, width: 1400, top: 0, height: 36 });
+        mounted.controller.drag = { item: mounted.controller.items[0], grab: 0 };
+        const moved = vi.fn();
+        mounted.element.addEventListener('event-calendar:move', moved);
+        // Day index 5 is Saturday 20 June (the timeline starts on Monday 15), index 3 is Thursday 18.
+        expect(over(area, 5.5 * 100).defaultPrevented).toBe(false);
+        expect(over(area, 3.5 * 100).defaultPrevented).toBe(true);
+        drop(area, 5.5 * 100);
+        expect(moved).not.toHaveBeenCalled();
+        drop(area, 3.5 * 100);
+        expect(moved).toHaveBeenCalledTimes(1);
+        expect(moved.mock.calls[0][0].detail.start).toBe('2026-06-18');
+    });
+
+    it('lets an event that spans a closed day move to open days', async () => {
+        await mount({ values: base, items: item({ title: 'Long', start: '2026-06-18', end: '2026-06-22', resource: 'e1', id: 'l' }) });
+        const area = body().querySelector('[data-lane-area]');
+        area.getBoundingClientRect = () => ({ left: 0, width: 1400, top: 0, height: 36 });
+        mounted.controller.drag = { item: mounted.controller.items[0], grab: 0 };
+        const moved = vi.fn();
+        mounted.element.addEventListener('event-calendar:move', moved);
+        drop(area, 1.5 * 100);
+        expect(moved).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('the year view without the month view', () => {
+    it('fires event-calendar:month but stays on the year', async () => {
+        await mount({ values: { view: 'year', views: ['year'] } });
+        const seen = vi.fn();
+        mounted.element.addEventListener('event-calendar:month', seen);
+        body().querySelectorAll('[data-month-link]')[2].click();
+        await tick();
+        expect(seen).toHaveBeenCalledTimes(1);
+        expect(mounted.controller.viewValue).toBe('year');
+    });
+});

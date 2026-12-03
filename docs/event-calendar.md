@@ -707,7 +707,7 @@ At `timeGrid="false"` the week is seven free-height columns with a stack of card
 
 ### Year
 
-Twelve mini-months with one dot per color and per day (3 at most), closed days greyed, a tooltip with the number of events on hover and focus, and arrows for ±1 year. The name of a month fires `event-calendar:month` (cancelable, the default opens the month view); a day follows the same path as `dayHref` / `event-calendar:day`.
+Twelve mini-months with one dot per color and per day (3 at most), closed days greyed, a tooltip with the number of events on hover and focus, and arrows for ±1 year. The name of a month fires `event-calendar:month` (cancelable; the default opens the month view only if `month` is one of the `views`); a day follows the same path as `dayHref` / `event-calendar:day`.
 
 <!-- height: 620 -->
 
@@ -723,7 +723,7 @@ Twelve mini-months with one dot per color and per day (3 at most), closed days g
 
 ### Resource Timeline
 
-One row per resource, one column per day. Events with a `resource` span the days they cover, two events on the same resource stack on sub-lines, and a double booking carries `data-conflict` (a ring, and `conflictLabel` in the accessible name). Resources are grouped and foldable by `group` with a counter, and `searchable` adds a field that filters the rows. Clicking an empty cell fires `event-calendar:select` with `detail.resource` and `detail.date`.
+One row per resource, one column per day. Events with a `resource` span the days they cover, two events on the same resource stack on sub-lines, and a double booking carries `data-conflict` (a ring, and `conflictLabel` in the accessible name). Resources are grouped and foldable by `group` with a counter, and `searchable` adds a field that filters the rows. Clicking an empty cell fires `event-calendar:select` with `detail.resource` and `detail.date`. Closed days are shaded, their header carries `aria-disabled`, and the events are draggable: drop one on a Saturday or a Sunday and the cursor shows it is forbidden, nothing is moved and no `event-calendar:move` is fired. Only the day the event lands on counts, so an event that merely spans a closed day moves normally.
 
 <!-- height: 620 -->
 
@@ -745,6 +745,7 @@ One row per resource, one column per day. Events with a `resource` span the days
         searchLabel="Search an employee"
         resourcesLabel="Employees"
         :closedWeekdays="[6, 0]"
+        :editable="true"
         :timelineHeight="360"
         :resources="[
             {id: 'e1', title: 'Ada Lovelace', subtitle: 'Welder', group: 'Welders'},
@@ -893,7 +894,7 @@ Without `dayHref`, "+N" opens the day view only when `day` is one of the `views`
 
 ### Server-Rendered First Period
 
-The page already holds the items of the period shown, and `loadedFrom` / `loadedTo` say so: `src` is not called for that range, and an event that `src` sends back with the `id` of an item of the page is ignored, so nothing appears twice. Going to another period calls `src`; coming back calls nothing. Every event of `src` needs a unique `id`.
+The page already holds the items of the period shown, and `loadedFrom` / `loadedTo` say so. They must cover the days actually shown: in the month view the whole grid, from its first to its last cell (here the Monday of the first week to the Sunday of the last), not the calendar month. The `event-calendar:change` event gives that range as `detail.from` and `detail.to`. `src` is not called for that range, and an event that `src` sends back with the `id` of an item of the page is ignored, so nothing appears twice. Going to another period calls `src`; coming back calls nothing. Every event of `src` needs a unique `id`.
 
 <!-- height: 600 -->
 
@@ -907,8 +908,8 @@ The page already holds the items of the period shown, and `loadedFrom` / `loaded
         view="month"
         :views="['month']"
         :src="'data:text/html,' ~ payload|url_encode"
-        :loadedFrom="m ~ '-01'"
-        :loadedTo="'last day of this month'|date('Y-m-d')"
+        :loadedFrom="(m ~ '-01')|date_modify('monday this week')|date('Y-m-d')"
+        :loadedTo="(m ~ '-01')|date_modify('last day of this month')|date_modify('sunday this week')|date('Y-m-d')"
     >
         <twig:EventCalendar:Item id="s1" title="Server-rendered" :start="m ~ '-14'" color="blue" />
     </twig:EventCalendar>
@@ -927,7 +928,7 @@ The page already holds the items of the period shown, and `loadedFrom` / `loaded
 
 - Events are buttons (links when they have a `url`) named by their title and time, reachable with the keyboard; Enter fires `event-calendar:select`. The title of the period is a polite live region, so a screen reader announces the new period after the arrows are used.
 - The month and the year are `role="grid"` with one tab stop: arrows move by day and week, Home and End go to the start and the end of the week, PageUp and PageDown change month, Enter opens the day. Today has `aria-current="date"`. The chips of the focused day join the tab order.
-- Closed days carry `aria-disabled="true"` and `data-closed`; a double booking carries `data-conflict` and `conflictLabel` in its name.
+- Closed days carry `aria-disabled="true"` and `data-closed` (in the timeline, the day headers do, and the lanes are shaded by a single background layer); a double booking carries `data-conflict` and `conflictLabel` in its name.
 - Each day of the year view is named by its date and its number of events, and a tooltip shows the number on hover and focus.
 - The timeline is a scrollable region that can be focused. Its rows are drawn as you scroll, so only the rows in view are reachable with Tab: offer a list or a search for the rest (`searchable` filters them).
 - While `src` loads, the root has `aria-busy="true"`; loading and errors are announced by a live region.
@@ -943,7 +944,7 @@ The page already holds the items of the period shown, and `loadedFrom` / `loaded
 - `event-calendar:change` when the view or the period changes: `detail.view`, `detail.date`, `detail.from` and `detail.to` (the range actually shown).
 - `event-calendar:day` (cancelable): a day number was chosen, `detail.date`. With `dayHref`, `preventDefault()` stops the link.
 - `event-calendar:week` (cancelable): a week number was chosen, `detail.date` (first day) and `detail.week`.
-- `event-calendar:month` (cancelable): the name of a month of the year view was chosen, `detail.date`. The default opens the month view.
+- `event-calendar:month` (cancelable): the name of a month of the year view was chosen, `detail.date`. It is always fired; the default opens the month view only when `month` is in `views`.
 - `event-calendar:more` (cancelable): "+N" was chosen, `detail.date` and `detail.count`. It is always fired before anything happens. With `dayHref`, "+N" is a link to that page (`preventDefault()` stops it); without it, the default opens the day view when `day` is in `views`, and does nothing otherwise.
 - `event-calendar:loaded` when `src` answered: `detail.from`, `detail.to`, `detail.count`. `event-calendar:error` when it failed: `detail.message`.
 
@@ -999,8 +1000,8 @@ Dates have no time zone: `2026-06-16` is a day of the calendar, and days are cou
 | `weekClickable` | bool | `false` | Without `weekHref`, make the week number a button that fires `event-calendar:week`. |
 | `maxChips` | integer | `3` | The number of chips of a day of the month before "+N". |
 | `src` | string or null | `null` | The URL that returns the events of the displayed range. Every event needs a unique `id`. |
-| `loadedFrom` | string or null | `null` | With `loadedTo`: the first day of the range the page already holds (`YYYY-MM-DD`). |
-| `loadedTo` | string or null | `null` | With `loadedFrom`: the last day of that range. `src` is not called while the view stays inside it. |
+| `loadedFrom` | string or null | `null` | With `loadedTo`: the first day of the range the page already holds (`YYYY-MM-DD`). The range must cover the days shown: in the month view from the first to the last cell of the grid (days of the neighbouring months included), in the week view the seven days, in the year view 1 January to 31 December, in the timeline view the period of the timeline. `event-calendar:change` returns `detail.from` and `detail.to` of the range actually shown, to compute both values. |
+| `loadedTo` | string or null | `null` | With `loadedFrom`: the last day of that range. `src` is not called while the view stays inside it; a range that does not cover the grid still calls `src`. |
 | `params` | array | `{}` | Extra query parameters of `src`. |
 | `urlPattern` | string or null | `null` | A path kept in the address bar, with `{view}` and `{date}`. |
 | `timelineDays` | integer | `14` | The days of the timeline: a multiple of 7 starts on the first day of the week, 28 to 31 is the whole month. |
