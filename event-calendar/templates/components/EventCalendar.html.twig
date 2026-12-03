@@ -1,14 +1,18 @@
 {#
- # A calendar of events: month, week, day and agenda views.
+ # A calendar of events: month, week, day, agenda, year and timeline views.
  #
- # Props: view, views, date, weekStart, locale, resources, editable, creatable, startHour, endHour,
- # slotMinutes, hourHeight, showToolbar and the texts (todayLabel, previousLabel, nextLabel, monthLabel, weekLabel,
- # dayLabel, agendaLabel, allDayLabel, noEventsLabel, moreLabel, label).
+ # Built from small parts you can also use on their own: EventCalendar:Toolbar (:Navigation, :Title, :Status, :Search,
+ # :ViewSwitcher), :Body, :Legend and :Item.
+ #
  # Slot `default`: the events, as `EventCalendar:Item`.
- # Slot `chip`: the markup of an event chip, with {title}, {time}, {color}, {resource} and the keys of the event.
+ # Slot `toolbar`: replaces the whole bar (build it from the parts above).
+ # Slot `chip`: the markup of an event chip, with {title}, {time}, {color}, {resource}, {subtitle}, {badge}, {url},
+ # the keys of the event, and {html:key} for a key that holds trusted HTML.
+ # Slot `card`: the markup of an event card of the week view without time grid, same placeholders.
+ # Slot `footer`: under the calendar (a legend, for example).
  #}
 {%- props
-    ## string The view shown: `month`, `week`, `day` or `agenda`.
+    ## string The view shown: `month`, `week`, `day`, `agenda`, `year` or `time`.
     view = 'month',
     ## array The views the user can switch to.
     views = ['month', 'week', 'day', 'agenda'],
@@ -18,7 +22,7 @@
     weekStart = 1,
     ## string The locale of the day and month names.
     locale = 'en',
-    ## array Rooms or people as columns of the day view: `id` and `title`. Events refer to them with `resource`.
+    ## array Rooms, people or sites: `id`, `title`, and for the timeline `subtitle` and `group`. Events refer to them with `resource`. In the day view they are columns.
     resources = [],
     ## bool Events can be dragged to another day or time.
     editable = false,
@@ -32,6 +36,38 @@
     slotMinutes = 30,
     ## integer The height of one hour, in pixels.
     hourHeight = 48,
+    ## bool Week and day views draw an hour grid. At `false` they are free-height columns with a stack of cards per day.
+    timeGrid = true,
+    ## array Days of the week that are closed, 0 is Sunday: `[6, 0]`.
+    closedWeekdays = [],
+    ## array Dates that are closed, as `YYYY-MM-DD`.
+    closedDates = [],
+    ## string|null A link for the day number, with `{date}`: `/planning/day/{date}`. The number becomes an `<a>`.
+    dayHref = null,
+    ## bool Without `dayHref`, make the day number a button that fires `event-calendar:day`.
+    dayClickable = false,
+    ## bool Show the ISO week numbers: a column in the month view, a badge in the title of the week view.
+    weekNumbers = false,
+    ## string|null A link for the week number, with `{date}` (the first day of the week).
+    weekHref = null,
+    ## bool Without `weekHref`, make the week number a button that fires `event-calendar:week`.
+    weekClickable = false,
+    ## integer The number of chips of a day of the month before "+N".
+    maxChips = 3,
+    ## string|null The URL that returns the events of the displayed range: called in GET with `from` and `to`.
+    src = null,
+    ## array Extra query parameters of `src` (the filters of your page).
+    params = {},
+    ## string|null A path pattern kept in the address bar with `history.replaceState`: `/planning/{view}/{date}`.
+    urlPattern = null,
+    ## integer The number of days of the timeline (7, 14... a multiple of 7 starts on the first day of the week; 28 to 31 is the whole month).
+    timelineDays = 14,
+    ## bool Show the search field of the timeline.
+    searchable = false,
+    ## integer The height of one lane of events of the timeline, in pixels.
+    laneHeight = 28,
+    ## integer The height of the timeline body, in pixels.
+    timelineHeight = 480,
     ## bool Show the bar with the arrows, today, the title and the view switcher.
     showToolbar = true,
     ## string The text of the today button.
@@ -48,21 +84,57 @@
     dayLabel = 'Day',
     ## string The name of the agenda view.
     agendaLabel = 'Agenda',
+    ## string The name of the year view.
+    yearLabel = 'Year',
+    ## string The name of the timeline view.
+    timeLabel = 'Timeline',
     ## string The label of the all-day row.
     allDayLabel = 'All day',
     ## string The text of an empty agenda.
     noEventsLabel = 'No events',
     ## string The text of the link to the events that do not fit a day of the month, with {count}.
     moreLabel = '+{count} more',
+    ## string The text shown on a closed day, empty for none.
+    closedLabel = '',
+    ## string The header of the week number column, and its accessible prefix.
+    weekNumberLabel = 'Wk',
+    ## string The week number badge of the title, with {week}.
+    weekTitleLabel = 'Week {week}',
+    ## string The tooltip of a day of the year view, with {count}.
+    eventsLabel = '{count} events',
+    ## string The accessible name of a double booking.
+    conflictLabel = 'Double booking',
+    ## string The text shown when `src` fails.
+    errorLabel = 'Could not load the events',
+    ## string The text of the retry button.
+    retryLabel = 'Retry',
+    ## string The text announced while `src` loads.
+    loadingLabel = 'Loading',
+    ## string The name and placeholder of the timeline search field.
+    searchLabel = 'Search',
+    ## string The text of a timeline without a matching resource.
+    noResourcesLabel = 'No results',
+    ## string The accessible name of the button that folds a group of the timeline, with {group}.
+    toggleGroupLabel = 'Toggle {group}',
+    ## string The header of the first column of the timeline.
+    resourcesLabel = '',
     ## string The accessible name of the calendar.
     label = 'Calendar'
 -%}
 {%- set chip %}{% block chip %}{% endblock %}{% endset -%}
-{%- set names = {month: monthLabel, week: weekLabel, day: dayLabel, agenda: agendaLabel} -%}
+{%- set card %}{% block card %}{% endblock %}{% endset -%}
+{%- set toolbar %}{% block toolbar %}{% endblock %}{% endset -%}
+{%- set footer %}{% block footer %}{% endblock %}{% endset -%}
+{%- set labels = {
+    allDay: allDayLabel, noEvents: noEventsLabel, more: moreLabel, closed: closedLabel, weekNumber: weekNumberLabel,
+    weekTitle: weekTitleLabel, events: eventsLabel, conflict: conflictLabel, error: errorLabel, search: searchLabel,
+    noResources: noResourcesLabel, toggleGroup: toggleGroupLabel, resources: resourcesLabel
+} -%}
 <section
     data-slot="event-calendar"
     data-controller="event-calendar"
     data-event-calendar-view-value="{{ view }}"
+    data-event-calendar-views-value="{{ views|json_encode|e('html_attr') }}"
     data-event-calendar-week-start-value="{{ weekStart }}"
     data-event-calendar-locale-value="{{ locale }}"
     data-event-calendar-resources-value="{{ resources|json_encode|e('html_attr') }}"
@@ -72,33 +144,42 @@
     data-event-calendar-end-hour-value="{{ endHour }}"
     data-event-calendar-slot-minutes-value="{{ slotMinutes }}"
     data-event-calendar-hour-height-value="{{ hourHeight }}"
-    data-event-calendar-labels-value="{{ {allDay: allDayLabel, noEvents: noEventsLabel, more: moreLabel}|json_encode|e('html_attr') }}"
+    data-event-calendar-time-grid-value="{{ timeGrid ? 'true' : 'false' }}"
+    data-event-calendar-closed-weekdays-value="{{ closedWeekdays|json_encode|e('html_attr') }}"
+    data-event-calendar-closed-dates-value="{{ closedDates|json_encode|e('html_attr') }}"
+    {%- if dayHref %} data-event-calendar-day-href-value="{{ dayHref }}"{% endif %}
+    data-event-calendar-day-clickable-value="{{ dayClickable ? 'true' : 'false' }}"
+    data-event-calendar-week-numbers-value="{{ weekNumbers ? 'true' : 'false' }}"
+    {%- if weekHref %} data-event-calendar-week-href-value="{{ weekHref }}"{% endif %}
+    data-event-calendar-week-clickable-value="{{ weekClickable ? 'true' : 'false' }}"
+    data-event-calendar-max-chips-value="{{ maxChips }}"
+    {%- if src %} data-event-calendar-src-value="{{ src }}"{% endif %}
+    data-event-calendar-params-value="{{ params|json_encode|e('html_attr') }}"
+    {%- if urlPattern %} data-event-calendar-url-pattern-value="{{ urlPattern }}"{% endif %}
+    data-event-calendar-timeline-days-value="{{ timelineDays }}"
+    data-event-calendar-searchable-value="{{ searchable ? 'true' : 'false' }}"
+    data-event-calendar-lane-height-value="{{ laneHeight }}"
+    data-event-calendar-timeline-height-value="{{ timelineHeight }}"
+    data-event-calendar-labels-value="{{ labels|json_encode|e('html_attr') }}"
     {%- if date %} data-event-calendar-date-value="{{ date }}"{% endif %}
     aria-label="{{ label }}"
-    {{ attributes.defaults({class: 'grid gap-3'|tailwind_classes}) }}
+    {{ attributes.defaults({class: 'group/calendar grid gap-3'|tailwind_classes}) }}
 >
     {%- if showToolbar %}
-        <div class="flex flex-wrap items-center gap-2">
-            <div class="flex items-center gap-1">
-                <button type="button" data-action="event-calendar#previous" aria-label="{{ previousLabel }}" class="inline-flex size-8 items-center justify-center rounded-md border bg-background outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50">
-                    <twig:ux:icon name="lucide:chevron-left" class="size-4" />
-                </button>
-                <button type="button" data-action="event-calendar#next" aria-label="{{ nextLabel }}" class="inline-flex size-8 items-center justify-center rounded-md border bg-background outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50">
-                    <twig:ux:icon name="lucide:chevron-right" class="size-4" />
-                </button>
-                <button type="button" data-action="event-calendar#today" class="inline-flex h-8 items-center rounded-md border bg-background px-3 text-sm font-medium outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50">{{ todayLabel }}</button>
-            </div>
-            <h2 data-event-calendar-target="title" aria-live="polite" class="flex-1 text-sm font-semibold"></h2>
-            {%- if views|length > 1 %}
-                <div role="group" aria-label="{{ label }}" class="inline-flex rounded-md border bg-muted p-0.5">
-                    {%- for name in views %}
-                        <button type="button" data-event-calendar-target="viewButton" data-action="event-calendar#setView" data-event-calendar-view-param="{{ name }}" aria-pressed="false" class="h-7 rounded px-2.5 text-xs font-medium text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm">{{ names[name] }}</button>
-                    {%- endfor %}
-                </div>
-            {%- endif %}
-        </div>
+        {%- if toolbar|trim is not empty %}
+            {{ toolbar|raw }}
+        {%- else %}
+            <twig:EventCalendar:Toolbar
+                :views="views" :searchable="searchable" :label="label" :todayLabel="todayLabel" :previousLabel="previousLabel"
+                :nextLabel="nextLabel" :monthLabel="monthLabel" :weekLabel="weekLabel" :dayLabel="dayLabel"
+                :agendaLabel="agendaLabel" :yearLabel="yearLabel" :timeLabel="timeLabel" :searchLabel="searchLabel"
+                :errorLabel="errorLabel" :retryLabel="retryLabel" :loadingLabel="loadingLabel"
+            />
+        {%- endif %}
     {%- endif %}
     <div hidden data-event-calendar-target="items">{% block content %}{% endblock %}</div>
-    <div data-event-calendar-target="body" class="overflow-hidden rounded-lg border bg-card"></div>
+    <twig:EventCalendar:Body />
+    {%- if footer|trim is not empty %}{{ footer|raw }}{% endif %}
     {%- if chip|trim is not empty %}<template data-event-calendar-target="chip">{{ chip|raw }}</template>{% endif %}
+    {%- if card|trim is not empty %}<template data-event-calendar-target="card">{{ card|raw }}</template>{% endif %}
 </section>

@@ -1,0 +1,22 @@
+{#
+ # The previous, next and today buttons of an EventCalendar.
+ #
+ # Props: previousLabel, nextLabel, todayLabel.
+ #}
+{%- props
+    ## string The accessible name of the previous arrow.
+    previousLabel = 'Previous',
+    ## string The accessible name of the next arrow.
+    nextLabel = 'Next',
+    ## string The text of the today button.
+    todayLabel = 'Today'
+-%}
+<div {{ attributes.defaults({class: 'flex items-center gap-1'|tailwind_classes}) }}>
+    <button type="button" data-action="event-calendar#previous" aria-label="{{ previousLabel }}" class="inline-flex size-8 items-center justify-center rounded-md border bg-background outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50">
+        <twig:ux:icon name="lucide:chevron-left" class="size-4" />
+    </button>
+    <button type="button" data-action="event-calendar#next" aria-label="{{ nextLabel }}" class="inline-flex size-8 items-center justify-center rounded-md border bg-background outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50">
+        <twig:ux:icon name="lucide:chevron-right" class="size-4" />
+    </button>
+    <button type="button" data-action="event-calendar#today" class="inline-flex h-8 items-center rounded-md border bg-background px-3 text-sm font-medium outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50">{{ todayLabel }}</button>
+</div>

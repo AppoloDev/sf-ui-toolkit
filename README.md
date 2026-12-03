@@ -80,7 +80,7 @@ The props of each component are listed in its documentation.
 | Component | Description | Docs |
 |---|---|---|
 | `date-selector` | One control to pick a day, a week, a month, a year or a custom period: previous and next arrows, a mode switcher, a readable label, and hidden start and end dates for a form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/date-selector.html) |
-| `event-calendar` | A calendar of events with month, week, day and agenda views, rooms as columns, drag and drop to reschedule, drag to book a slot, and custom event chips. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/event-calendar.html) |
+| `event-calendar` | A calendar of events with month, week, day, agenda, year and resource timeline views, closed days, week numbers, day links, range loading, drag and drop, and custom chips and cards. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/event-calendar.html) |
 | `mini-calendar` | A strip of consecutive days to pick a date: five or seven days around the chosen one, arrows to page, today and event counts, min and max dates, and a value for the form. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/mini-calendar.html) |
 | `relative-time` | A date shown as a relative time such as "3 minutes ago", kept up to date while the page stays open. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/relative-time.html) |
 | `time-picker` | Typed time field with a popover of scrollable columns (hours, minutes, seconds, AM/PM), steps, min/max and 12/24h display. | [Documentation](https://appolodev.github.io/sf-ui-toolkit/time-picker.html) |

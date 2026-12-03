@@ -1,0 +1,24 @@
+{#
+ # A legend of colors for an EventCalendar, written by you: one entry per color.
+ #
+ # Props: entries (list of `label` and `color`: blue, green, red, amber, violet, slate, or a CSS color for a custom one).
+ #}
+{%- props
+    ## array The entries: `label` and `color`.
+    entries = []
+-%}
+{%- set swatches = {
+    blue: 'bg-blue-400', green: 'bg-green-400', red: 'bg-red-400', amber: 'bg-amber-400', violet: 'bg-violet-400', slate: 'bg-muted-foreground'
+} -%}
+<ul {{ attributes.defaults({class: 'flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground'|tailwind_classes}) }}>
+    {%- for entry in entries %}
+        <li class="inline-flex items-center gap-1.5">
+            {%- if swatches[entry.color] is defined %}
+                <span class="size-2.5 rounded-full {{ swatches[entry.color] }}" aria-hidden="true"></span>
+            {%- else %}
+                <span class="size-2.5 rounded-full" style="background: {{ entry.color }}" aria-hidden="true"></span>
+            {%- endif %}
+            {{ entry.label }}
+        </li>
+    {%- endfor %}
+</ul>

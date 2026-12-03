@@ -1,0 +1,31 @@
+{#
+ # The buttons that switch the view of an EventCalendar.
+ #
+ # Props: views, label and the name of each view (monthLabel, weekLabel, dayLabel, agendaLabel, yearLabel, timeLabel).
+ #}
+{%- props
+    ## array The views offered: `month`, `week`, `day`, `agenda`, `year`, `time`.
+    views = ['month', 'week', 'day', 'agenda'],
+    ## string The accessible name of the group.
+    label = 'Calendar',
+    ## string The name of the month view.
+    monthLabel = 'Month',
+    ## string The name of the week view.
+    weekLabel = 'Week',
+    ## string The name of the day view.
+    dayLabel = 'Day',
+    ## string The name of the agenda view.
+    agendaLabel = 'Agenda',
+    ## string The name of the year view.
+    yearLabel = 'Year',
+    ## string The name of the timeline view.
+    timeLabel = 'Timeline'
+-%}
+{%- set names = {month: monthLabel, week: weekLabel, day: dayLabel, agenda: agendaLabel, year: yearLabel, time: timeLabel} -%}
+{%- if views|length > 1 %}
+<div role="group" aria-label="{{ label }}" {{ attributes.defaults({class: 'inline-flex rounded-md border bg-muted p-0.5'|tailwind_classes}) }}>
+    {%- for name in views %}
+        <button type="button" data-event-calendar-target="viewButton" data-action="event-calendar#setView" data-event-calendar-view-param="{{ name }}" aria-pressed="false" class="h-7 rounded px-2.5 text-xs font-medium text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm">{{ names[name] ?? name }}</button>
+    {%- endfor %}
+</div>
+{%- endif %}

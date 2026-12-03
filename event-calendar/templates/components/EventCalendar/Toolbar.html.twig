@@ -1,0 +1,36 @@
+{#
+ # The bar of an EventCalendar: navigation, title, search, status and view switcher.
+ #
+ # Slot `default`: replaces the whole content, built from EventCalendar:Navigation, :Title, :Search, :Status and :ViewSwitcher.
+ # Props: views, searchable and every label of those parts.
+ #}
+{%- props
+    views = ['month', 'week', 'day', 'agenda'],
+    searchable = false,
+    label = 'Calendar',
+    todayLabel = 'Today',
+    previousLabel = 'Previous',
+    nextLabel = 'Next',
+    monthLabel = 'Month',
+    weekLabel = 'Week',
+    dayLabel = 'Day',
+    agendaLabel = 'Agenda',
+    yearLabel = 'Year',
+    timeLabel = 'Timeline',
+    searchLabel = 'Search',
+    errorLabel = 'Could not load the events',
+    retryLabel = 'Retry',
+    loadingLabel = 'Loading'
+-%}
+{%- set custom %}{% block content %}{% endblock %}{% endset -%}
+<div {{ attributes.defaults({class: 'flex flex-wrap items-center gap-2'|tailwind_classes}) }}>
+    {%- if custom|trim is not empty %}
+        {{ custom|raw }}
+    {%- else %}
+        <twig:EventCalendar:Navigation :previousLabel="previousLabel" :nextLabel="nextLabel" :todayLabel="todayLabel" />
+        <twig:EventCalendar:Title />
+        <twig:EventCalendar:Status :errorLabel="errorLabel" :retryLabel="retryLabel" :loadingLabel="loadingLabel" />
+        {%- if searchable %}<twig:EventCalendar:Search :label="searchLabel" />{% endif %}
+        <twig:EventCalendar:ViewSwitcher :views="views" :label="label" :monthLabel="monthLabel" :weekLabel="weekLabel" :dayLabel="dayLabel" :agendaLabel="agendaLabel" :yearLabel="yearLabel" :timeLabel="timeLabel" />
+    {%- endif %}
+</div>

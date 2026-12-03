@@ -1,7 +1,7 @@
 {
     "type": "component",
     "name": "EventCalendar",
-    "description": "A calendar of events with month, week, day and agenda views, rooms as columns, drag and drop to reschedule, drag to book a slot, and custom event chips.",
+    "description": "A calendar of events with month, week, day, agenda, year and resource timeline views, closed days, week numbers, day links, range loading, drag and drop, and custom chips and cards.",
     "copy-files": {
         "assets/controllers/": "%CONTROLLERS_DIR%/",
         "templates/components/": "%COMPONENTS_DIR%/"

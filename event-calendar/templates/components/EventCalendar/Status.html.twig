@@ -1,0 +1,20 @@
+{#
+ # The loading and error state of an EventCalendar fed by `src`: a live region with a retry button.
+ #
+ # Props: errorLabel, retryLabel, loadingLabel.
+ #}
+{%- props
+    ## string The text shown when a request fails.
+    errorLabel = 'Could not load the events',
+    ## string The text of the retry button.
+    retryLabel = 'Retry',
+    ## string The text announced while loading.
+    loadingLabel = 'Loading'
+-%}
+<div data-event-calendar-target="status" role="status" aria-live="polite" hidden {{ attributes.defaults({class: 'flex items-center gap-2 text-sm text-muted-foreground'|tailwind_classes}) }}>
+    <span data-event-calendar-target="loading" hidden>{{ loadingLabel }}</span>
+    <span data-event-calendar-target="error" hidden class="flex items-center gap-2 text-destructive">
+        {{ errorLabel }}
+        <button type="button" data-action="event-calendar#retry" class="rounded-md border bg-background px-2 py-0.5 text-xs font-medium text-foreground outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50">{{ retryLabel }}</button>
+    </span>
+</div>
