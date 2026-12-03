@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-03T13:27:42.272Z",
- "commit": "7df6030",
+ "updated": "2026-12-03T14:47:25.398Z",
+ "commit": "ea565fb",
  "recipes": {
   "cascader": {
    "status": "passed",
@@ -234,9 +234,9 @@
   },
   "event-calendar": {
    "status": "passed",
-   "passed": 48,
+   "passed": 59,
    "failed": 0,
-   "total": 48,
+   "total": 59,
    "tests": [
     {
      "suite": "the month grid",
@@ -354,7 +354,7 @@
     },
     {
      "suite": "+N",
-     "name": "opens the day view when nobody cancels",
+     "name": "opens the day view when nobody cancels and day is a view",
      "status": "passed",
      "error": null
     },
@@ -523,6 +523,72 @@
     {
      "suite": "methods and events",
      "name": "keeps no English text of its own",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "closed days stay plain",
+     "name": "never turns the number of a closed day into a link, in any view",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "closed days stay plain",
+     "name": "ignores Enter and a direct activation on a closed day, but keeps week numbers",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "+N follows dayHref",
+     "name": "is a link with dayHref, fires the event first and stays cancelable",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "+N follows dayHref",
+     "name": "does not switch to the day view with dayHref when nobody cancels",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "+N follows dayHref",
+     "name": "fires the event but stays on the month when day is not a view",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "+N follows dayHref",
+     "name": "is plain text on a closed day",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "page items and src",
+     "name": "does not show an event twice when src sends back an item of the page",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "page items and src",
+     "name": "never merges items without an id",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "page items and src",
+     "name": "does not call src for the range the page holds, and calls it for the next one only once",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "page items and src",
+     "name": "warns once per answer about duplicate ids and merges them",
+     "status": "passed",
+     "error": null
+    },
+    {
+     "suite": "page items and src",
+     "name": "keeps the page items as the only source without src",
      "status": "passed",
      "error": null
     }
